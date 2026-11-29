@@ -219,10 +219,20 @@
               <option value="props">Accessori e attrezzi per lo yoga</option>
               <option value="rollers">Rulli in schiuma e massaggi</option>
               <option value="bands">Fasce elastiche e Pilates</option>
+              <option value="pilates">Attrezzature Pilates</option>
               <option value="fitness">Attrezzature per il fitness</option>
               <option value="other">Altro / Non so</option>
             </select>
           </div>
+          <div class="field" data-pilates-field hidden>
+            <label for="inq-model">Codice modello o serie</label>
+            <input type="text" id="inq-model" name="model" maxlength="60" disabled />
+          </div>
+          <div class="field" data-pilates-field hidden>
+            <label for="inq-destination">Paese o porto di destinazione</label>
+            <input type="text" id="inq-destination" name="destination" maxlength="100" disabled />
+          </div>
+          <input type="hidden" name="source_page" disabled />
           <div class="field">
             <label for="inq-qty">Quantità stimata</label>
             <input type="text" name="qty" placeholder="ad es. 1.000 pezzi" id="inq-qty" />
@@ -279,6 +289,6 @@
     <div class="container footer-bottom">© 2026 FUJIAN SANFAN Sports Products Co., Ltd. Tutti i diritti riservati.</div>
   </footer>
 
-  <script src="../assets/js/main.js?v20261026a"></script>
+  <script src="../assets/js/main.js?v20261129pilates"></script>
 </body>
 </html>

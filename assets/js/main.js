@@ -658,7 +658,7 @@ document.querySelectorAll('[data-setlang]').forEach(el => {
     setLangPref(L);
     const href = el.getAttribute('href');
     if (href) {
-      location.href = href;
+      location.href = withPilatesInquiry(href);
     } else {
       applyLang(L);
       // 同步高亮：当前项标记为 active
@@ -687,16 +687,54 @@ document.querySelectorAll('[data-setlang]').forEach(el => {
   var link = document.querySelector('.lang-menu a[hreflang="' + pref + '"]');
   if (!link) return;                                  // 本页没有该语言版 → 不跳（防 404）
   var target = link.getAttribute('href');
-  if (target && target !== p) location.replace(target);
+  if (target && target !== p) location.replace(withPilatesInquiry(target));
 })();
 // 沿用访客上次选择的语言；没选过（或选过但存储不可用）则默认英文。
 applyLang(getLangPref() === 'zh' ? 'zh' : 'en');
+
+function withPilatesInquiry(href) {
+  const contactPath = /^\/(?:de\/|es\/|fr\/|it\/|ja\/|ko\/)?contact\.html$/;
+  const params = new URLSearchParams(location.search);
+  if (!contactPath.test(location.pathname) || !contactPath.test(href) || params.get('product') !== 'pilates') {
+    return href;
+  }
+  return href + location.search;
+}
 
 // ---------- Inquiry form (Formspree) ----------
 const form = document.getElementById('inquiry-form');
 if (form) {
   const okBox = document.getElementById('form-ok');
   const submitBtn = form.querySelector('button[type="submit"]');
+  const product = form.elements.namedItem('product');
+  const model = form.elements.namedItem('model');
+  const sourcePage = form.elements.namedItem('source_page');
+  const params = new URLSearchParams(location.search);
+  if (product && model && sourcePage) {
+    const updateFields = () => {
+      const show = product.value === 'pilates';
+      form.querySelectorAll('[data-pilates-field]').forEach(field => {
+        field.hidden = !show;
+        field.querySelector('input').disabled = !show;
+      });
+      sourcePage.disabled = !show || !sourcePage.value;
+    };
+    if (params.get('product') === 'pilates') {
+      product.value = 'pilates';
+      product.selectedOptions[0].defaultSelected = true;
+      const modelCode = params.get('model') || '';
+      if (/^[A-Za-z0-9][A-Za-z0-9 .+()-]{0,59}$/.test(modelCode)) {
+        model.defaultValue = modelCode;
+      }
+      const source = params.get('source') || '';
+      if (/^\/(?:de\/|es\/|fr\/|it\/|ja\/|ko\/)?(?:pilates\/(?:[a-z0-9-]+\.html)?|blog\/[a-z0-9-]+\.html)$/.test(source)) {
+        sourcePage.value = source;
+      }
+    }
+    product.addEventListener('change', updateFields);
+    form.addEventListener('reset', () => queueMicrotask(updateFields));
+    updateFields();
+  }
   // 页面语言对应的「发送中」文案（表单页有 7 个语言版本，而 I18N 只有 en/zh）
   const SENDING = {
     en: 'Sending…', de: 'Wird gesendet…', ja: '送信中…', ko: '전송 중…',
@@ -734,7 +772,8 @@ if (form) {
           form_name: 'inquiry',
           product_interest: data.get('product') || 'unspecified',
           page_language: document.documentElement.lang || 'en',
-          page_path: location.pathname
+          page_path: location.pathname,
+          ...(sourcePage && data.get('source_page') ? { inquiry_source_page: data.get('source_page') } : {})
         });
       }
       form.reset();
@@ -780,10 +819,32 @@ if (form) {
     it: "Ciao SANFAN, ho trovato il vostro sito e sono interessato ai vostri tappetini yoga. Potete indicarmi MOQ, prezzo e tempi di campionatura?",
     es: "Hola SANFAN, encontré su web y me interesan sus esterillas de yoga. ¿Pueden indicarme MOQ, precio y plazo de muestras?"
   };
-  var body = MSG[lang.slice(0, 2)] || MSG.en;
-  var tail = '\n\n— sent from ' + location.href;
+  var PILATES_MSG = {
+    en: 'Hi SANFAN, I would like a quote for Pilates equipment. Please confirm model options, minimum order and lead time.',
+    de: 'Hallo SANFAN, ich möchte ein Angebot für Pilates-Geräte. Welche Modelle, Mindestmengen und Lieferzeiten sind möglich?',
+    ja: 'SANFAN様、ピラティス機器の見積もりをお願いします。モデル、最小発注数、納期を教えてください。',
+    ko: '안녕하세요 SANFAN, 필라테스 기구 견적을 부탁드립니다. 모델, 최소 주문 수량과 납기를 알려주세요.',
+    fr: 'Bonjour SANFAN, je souhaite un devis pour du matériel de Pilates. Pouvez-vous préciser les modèles, le minimum de commande et les délais ?',
+    it: 'Buongiorno SANFAN, vorrei un preventivo per attrezzature Pilates. Quali modelli, quantità minime e tempi di consegna proponete?',
+    es: 'Hola SANFAN, quisiera un presupuesto para equipos de pilates. ¿Qué modelos, cantidades mínimas y plazos ofrecen?'
+  };
+  var quoteForm = document.getElementById('inquiry-form');
+  var isPilates = /^(?:\/(?:de|es|fr|it|ja|ko))?\/pilates\//.test(location.pathname) || document.body.hasAttribute('data-pilates-article');
+  var isPilatesQuote = quoteForm && new URLSearchParams(location.search).get('product') === 'pilates';
+  var quoteModel = isPilatesQuote && quoteForm.elements.namedItem('model');
+  var localMessages = isPilates || isPilatesQuote ? PILATES_MSG : MSG;
+  var body = localMessages[lang.slice(0, 2)] || localMessages.en;
+  var selectedModel = document.body.dataset.pilatesModel || (quoteModel && quoteModel.defaultValue);
+  var sourceUrl = isPilates || isPilatesQuote ? location.origin + location.pathname : location.href;
+  var tail = (selectedModel ? '\n\nModel: ' + selectedModel : '') + '\n\n— sent from ' + sourceUrl;
   var waHref = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(body + tail);
   var mailHref = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Inquiry from fjsanfan.com') + '&body=' + encodeURIComponent(body + tail);
+  if (isPilatesQuote) {
+    var whatsappLink = document.querySelector('.r-wa');
+    var emailLink = document.querySelector('.r-mail');
+    if (whatsappLink) whatsappLink.href = waHref;
+    if (emailLink) emailLink.href = mailHref;
+  }
 
   var ICON_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.95 1.16-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.79-1.68-2.09-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.19 5.06 4.47.71.3 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.6 2 2.18 6.42 2.18 11.86c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.86 9.86 0 0 0 4.68 1.19h.01c5.43 0 9.85-4.42 9.85-9.86 0-2.63-1.02-5.1-2.88-6.96A9.77 9.77 0 0 0 12.04 2zm0 18.02h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.81.83-3.02-.2-.31a8.15 8.15 0 0 1-1.25-4.36c0-4.52 3.68-8.19 8.2-8.19 2.19 0 4.25.85 5.8 2.4a8.15 8.15 0 0 1 2.4 5.8c0 4.52-3.68 8.19-8.19 8.19z"/></svg>';
   var ICON_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 4.8-8-4.8V6l8 4.8L20 6v2.24z"/></svg>';
@@ -1479,6 +1540,7 @@ if (form) {
   var FOLDED = 'is-folded', GRID = 'cat-grid-mode';
   var bars = document.querySelectorAll('.cat-fold-bar[data-fold]');
   if (!bars.length) return;
+  var modelAnchor = document.getElementById(location.hash.slice(1));
 
   Array.prototype.forEach.call(bars, function (bar) {
     var body = document.getElementById(bar.getAttribute('data-fold'));
@@ -1488,8 +1550,11 @@ if (form) {
     var toggle = bar.querySelector('.cat-fold-toggle');
     // 缩略图墙（data-fold-grid）默认直接显示（用户设定：画册浏览区默认可见），
     // 按钮用于收起/再展开；其余折叠体（规格对比表）默认收起、按需展开
-    body.classList.add(grid ? GRID : FOLDED);
-    if (toggle) toggle.setAttribute('aria-expanded', grid ? 'true' : 'false');
+    var initiallyOpen = grid || bar.hasAttribute('data-fold-open');
+    var showModel = modelAnchor && modelAnchor.matches('.model-card') && body.contains(modelAnchor);
+    if (grid && !showModel) body.classList.add(GRID);
+    if (!initiallyOpen) body.classList.add(FOLDED);
+    if (toggle) toggle.setAttribute('aria-expanded', initiallyOpen ? 'true' : 'false');
 
     // 按钮文案随状态切换：非默认态显示「收起」，回到默认态显示原文案
     var labEN = toggle ? toggle.querySelector('.lang-en') : null;
@@ -1499,9 +1564,9 @@ if (form) {
     function setLabel(collapsed) {
       if (!labEN) return;
       labEN.textContent = collapsed ? initEN : 'Collapse';
-      labZH.textContent = collapsed ? initZH : '\u6536\u8d77';
+      if (labZH) labZH.textContent = collapsed ? initZH : '\u6536\u8d77';
     }
-    setLabel(!grid);
+    setLabel(!initiallyOpen);
 
     bar._expand = function () {
       body.classList.remove(FOLDED);
@@ -1519,6 +1584,9 @@ if (form) {
       if (body.classList.contains(FOLDED)) bar._expand(); else bar._fold();
     });
   });
+  if (modelAnchor && modelAnchor.matches('.model-card')) {
+    modelAnchor.scrollIntoView({ block: 'start' });
+  }
 
   document.addEventListener('click', function (e) {
     if (!e.target || !e.target.closest) return;

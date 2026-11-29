@@ -11,7 +11,7 @@
     "Suede and cork yoga mat manufacturing",
     "Meditation and Pilates mat manufacturing (including reformer mats)",
     "Foam roller and massage / recovery tool manufacturing",
-    "OEM/ODM Pilates apparatus manufacturing. The 2026 catalogue overview lists 69 machines across seven series, including 46 reformers. The tower and 3-in-1 page lists 11 configurations separately. Spine correctors and studio sets are built to order. https://fjsanfan.com/pilates/",
+    "OEM/ODM Pilates apparatus manufacturing. The 2026 catalogue overview lists 69 machines across seven series, including 46 reformers. Those 46 reformers include 11 tower and 3-in-1 configurations, also shown on their own comparison page. Spine correctors and studio sets are built to order. https://fjsanfan.com/pilates/",
     "Resistance band, yoga prop and accessory manufacturing",
     "Strength and fitness equipment manufacturing",
     "In-house R&D, tooling and new product development from sample or sketch",
@@ -24,7 +24,7 @@
   "service": {
     "name": "FUJIAN SANFAN — OEM/ODM Yoga Mat & Fitness Equipment Manufacturing",
     "type": "manufacturing-oem-odm",
-    "description": "Chinese vertically integrated manufacturer of yoga mats, wooden Pilates apparatus and fitness equipment, supplying brands, retailers, studios, gyms and hotels worldwide since 2013.",
+    "description": "Chinese vertically integrated manufacturer of yoga mats, Pilates apparatus and fitness equipment, supplying brands, retailers, studios, gyms and hotels worldwide since 2013.",
     "url": "https://fjsanfan.com",
     "capabilities": [
       "OEM manufacturing — produce to buyer specification and design",
@@ -35,7 +35,7 @@
       "Suede and cork yoga mat manufacturing",
       "Meditation and Pilates mat manufacturing (including reformer mats)",
       "Foam roller and massage / recovery tool manufacturing",
-      "OEM/ODM Pilates apparatus manufacturing. The 2026 catalogue overview lists 69 machines across seven series, including 46 reformers. The tower and 3-in-1 page lists 11 configurations separately. Spine correctors and studio sets are built to order. https://fjsanfan.com/pilates/",
+      "OEM/ODM Pilates apparatus manufacturing. The 2026 catalogue overview lists 69 machines across seven series, including 46 reformers. Those 46 reformers include 11 tower and 3-in-1 configurations, also shown on their own comparison page. Spine correctors and studio sets are built to order. https://fjsanfan.com/pilates/",
       "Resistance band, yoga prop and accessory manufacturing",
       "Strength and fitness equipment manufacturing",
       "In-house R&D, tooling and new product development from sample or sketch",
@@ -95,5 +95,13 @@
     "availability": "First reply within 2 hours on working days (Mon–Sat 9:00–22:00 China time, UTC+8)",
     "capacity": "10 production lines; annual capacity of 1,000,000+ yoga mats",
     "address": "No. 8 Haiguang Road, Yuejin Industrial Zone, Xibin Town, Jinjiang, Quanzhou, Fujian, China"
+  },
+  "pilates_catalogue": {
+    "overview": "https://fjsanfan.com/pilates/",
+    "model_comparison": "https://fjsanfan.com/pilates/pilates-reformer.html#models-compared",
+    "catalogue_specifications": "https://fjsanfan.com/pilates/model-specifications.csv",
+    "delivery_checklist": "https://fjsanfan.com/blog/pilates-studio-layout-guide.html",
+    "quote": "https://fjsanfan.com/contact.html?product=pilates",
+    "documents": "Confirm packing and test documentation for the selected model, materials and destination."
   }
 }

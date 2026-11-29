@@ -1331,6 +1331,8 @@ html.show-zh .app-card h4 { font-weight: 600; }
    匿名表格按内容收缩，列不再拉伸填满容器（桌面右侧留白、移动端滚动区右半空）。
    这里必须显式恢复 display:table。 */
 table.pl-spec { display: table; width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 860px; }
+table.pl-spec.pl-model-facts { min-width: 0; }
+.pl-spec-wrap#spec-all { max-height: min(62vh, 540px); overflow: auto; }
 table.pl-spec th, table.pl-spec td {
   padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--pl-line);
   vertical-align: top;
