@@ -456,26 +456,17 @@ HEAD = """<!DOCTYPE html>
 """
 
 
-def build_head_jsonld(p, title, desc, url, imgs, base_price):
+def build_head_jsonld(title, desc, url, imgs):
     g = [{
-        "@type": "Product",
-        "name": title,
+        "@type": "WebPage",
+        "@id": url + "#webpage",
+        "headline": title,
         "description": desc,
         "image": imgs,
-        "brand": {"@type": "Brand", "name": "SANFAN"},
-        "category": CATEGORY,
+        "publisher": {"@type": "Organization", "@id": DOMAIN + "/#organization", "name": "FUJIAN SANFAN Sports Products Co., Ltd."},
+        "keywords": ["SANFAN", CATEGORY],
         "url": url,
     }]
-    if base_price:
-        lo = round(base_price * 0.7, 2)
-        hi = round(base_price * 1.3, 2)
-        g[0]["offers"] = {
-            "@type": "AggregateOffer",
-            "lowPrice": lo,
-            "highPrice": hi,
-            "priceCurrency": "USD",
-            "url": DOMAIN + "/contact.html",
-        }
     g.append({
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -648,8 +639,8 @@ def main():
             ("@@DESC@@", esc(meta_desc)),
             ("@@URL@@", url),
             ("@@OGIMG@@", DOMAIN + "/assets/img/" + names[0]),
-            ("@@JSONLD@@", build_head_jsonld(it, it["title_en"], desc_en, url,
-                                             [DOMAIN + "/assets/img/" + n for n in names], it["base"])),
+            ("@@JSONLD@@", build_head_jsonld(it["title_en"], desc_en, url,
+                                             [DOMAIN + "/assets/img/" + n for n in names])),
             ("@@IMG1@@", names[0]),
             ("@@THUMBS@@", "\n          ".join(thumbs)),
             ("@@DESCEN@@", esc(desc_en)),

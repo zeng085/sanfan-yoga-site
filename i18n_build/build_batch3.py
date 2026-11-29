@@ -248,25 +248,18 @@ ROWS = [
 ]
 
 
-def build_jsonld(title_en, desc_en, url, imgs, base, sect_key):
+def build_jsonld(title_en, desc_en, url, imgs, sect_key):
     cat_en = SECT[sect_key][0].replace("&amp;", "&")
     g = [{
-        "@type": "Product",
-        "name": title_en,
+        "@type": "WebPage",
+        "@id": url + "#webpage",
+        "headline": title_en,
         "description": desc_en,
         "image": imgs,
-        "brand": {"@type": "Brand", "name": "SANFAN"},
-        "category": cat_en,
+        "publisher": {"@type": "Organization", "@id": DOMAIN + "/#organization", "name": "FUJIAN SANFAN Sports Products Co., Ltd."},
+        "keywords": ["SANFAN", cat_en],
         "url": url,
     }]
-    if base:
-        g[0]["offers"] = {
-            "@type": "AggregateOffer",
-            "lowPrice": round(base * 0.7, 2),
-            "highPrice": round(base * 1.3, 2),
-            "priceCurrency": "USD",
-            "url": DOMAIN + "/contact.html",
-        }
     g.append({
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -407,7 +400,7 @@ def main():
             ("@@OGIMG@@", DOMAIN + "/assets/img/" + names[0]),
             ("@@JSONLD@@", build_jsonld(it["title_en"], desc_en, url,
                                         [DOMAIN + "/assets/img/" + n for n in names],
-                                        it["base"], sect)),
+                                        sect)),
             ("@@IMG1@@", names[0]),
             ("@@THUMBS@@", "\n          ".join(thumbs)),
             ("@@DESCEN@@", esc(desc_en)),
