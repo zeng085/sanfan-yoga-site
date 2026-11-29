@@ -709,19 +709,36 @@ if (form) {
   const product = form.elements.namedItem('product');
   const model = form.elements.namedItem('model');
   const sourcePage = form.elements.namedItem('source_page');
+  const inquiryUse = form.elements.namedItem('inquiry_use');
+  const quantity = form.elements.namedItem('qty');
+  const customization = form.elements.namedItem('customization');
   const params = new URLSearchParams(location.search);
   if (product && model && sourcePage) {
     const updateFields = () => {
       const show = product.value === 'pilates';
       form.querySelectorAll('[data-pilates-field]').forEach(field => {
         field.hidden = !show;
-        field.querySelector('input').disabled = !show;
+        field.querySelector('input, select').disabled = !show;
       });
       sourcePage.disabled = !show || !sourcePage.value;
+      if (customization && inquiryUse) {
+        const showCustomization = !show || inquiryUse.value === 'private-label';
+        customization.closest('.field').hidden = !showCustomization;
+        customization.disabled = !showCustomization;
+      }
     };
     if (params.get('product') === 'pilates') {
       product.value = 'pilates';
       product.selectedOptions[0].defaultSelected = true;
+      if (inquiryUse) {
+        const use = params.get('use');
+        const option = Array.from(inquiryUse.options).find(option => option.value === use);
+        if (option) {
+          option.defaultSelected = true;
+          inquiryUse.value = use;
+        }
+        if (use === 'home' && params.get('quantity') === '1' && quantity) quantity.defaultValue = '1';
+      }
       const modelCode = params.get('model') || '';
       if (/^[A-Za-z0-9][A-Za-z0-9 .+()-]{0,59}$/.test(modelCode)) {
         model.defaultValue = modelCode;
@@ -732,6 +749,7 @@ if (form) {
       }
     }
     product.addEventListener('change', updateFields);
+    if (inquiryUse) inquiryUse.addEventListener('change', updateFields);
     form.addEventListener('reset', () => queueMicrotask(updateFields));
     updateFields();
   }
