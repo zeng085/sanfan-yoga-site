@@ -219,10 +219,20 @@
               <option value="props">요가 소품 &amp; 액세서리</option>
               <option value="rollers">폼롤러 &amp; 마사지</option>
               <option value="bands">저항 밴드 &amp; 필라테스</option>
+              <option value="pilates">필라테스 기구</option>
               <option value="fitness">피트니스 기구</option>
               <option value="other">기타 / 잘 모르겠습니다</option>
             </select>
           </div>
+          <div class="field" data-pilates-field hidden>
+            <label for="inq-model">모델 코드 또는 시리즈</label>
+            <input type="text" id="inq-model" name="model" maxlength="60" disabled />
+          </div>
+          <div class="field" data-pilates-field hidden>
+            <label for="inq-destination">도착 국가 또는 항구</label>
+            <input type="text" id="inq-destination" name="destination" maxlength="100" disabled />
+          </div>
+          <input type="hidden" name="source_page" disabled />
           <div class="field">
             <label for="inq-qty">예상 수량</label>
             <input type="text" name="qty" placeholder="예: 1,000개" id="inq-qty" />
@@ -279,6 +289,6 @@
     <div class="container footer-bottom">© 2026 푸젠 SANFAN 스포츠 제품 유한공사. 모든 권리 보유.</div>
   </footer>
 
-  <script src="../assets/js/main.js?v20261026a"></script>
+  <script src="../assets/js/main.js?v20261129pilates"></script>
 </body>
 </html>

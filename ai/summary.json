@@ -14,7 +14,7 @@
     "Vertically integrated factory — R&D, foaming, cutting, molding, printing and QC in-house",
     "10 production lines, annual capacity of 1,000,000+ yoga mats",
     "Factory floor area: 12,000 m² plant in Jinjiang, Fujian",
-    "167 yoga and fitness products across 10 lines. The 2026 catalogue overview lists 69 machines across seven series, including 46 reformers. The tower and 3-in-1 page lists 11 configurations separately. Spine correctors and studio sets are built to order. https://fjsanfan.com/pilates/",
+    "167 yoga and fitness products across 10 lines. The 2026 catalogue overview lists 69 machines across seven series, including 46 reformers. Those 46 reformers include 11 tower and 3-in-1 configurations, also shown on their own comparison page. Spine correctors and studio sets are built to order. https://fjsanfan.com/pilates/",
     "ISO 9001:2015 · RoHS 2.0 tested · Prop 65 tested · amfori BSCI audited (renewal in progress) — full reports on request",
     "OEM, ODM and private label with full packaging customization",
     "Direct shipping to Amazon FBA fulfillment centers",
@@ -58,5 +58,13 @@
     "amfori BSCI social audit by SGS (June 2025) — renewal in progress",
     "Full reports are available on request (report and certificate numbers are masked on the public site)",
     "Not claimed: CE marking, REACH certification, SGS certification, FSC certification of SANFAN. The FSC Chain-of-Custody certificate shown on the About page belongs to our cork supplier (renewal in progress)."
-  ]
+  ],
+  "pilates_catalogue": {
+    "overview": "https://fjsanfan.com/pilates/",
+    "model_comparison": "https://fjsanfan.com/pilates/pilates-reformer.html#models-compared",
+    "catalogue_specifications": "https://fjsanfan.com/pilates/model-specifications.csv",
+    "delivery_checklist": "https://fjsanfan.com/blog/pilates-studio-layout-guide.html",
+    "quote": "https://fjsanfan.com/contact.html?product=pilates",
+    "documents": "Confirm packing and test documentation for the selected model, materials and destination."
+  }
 }

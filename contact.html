@@ -205,10 +205,20 @@
               <option value="props" data-i18n="form.opt.props">Yoga Props &amp; Accessories</option>
               <option value="rollers" data-i18n="form.opt.rollers">Foam Rollers &amp; Massage</option>
               <option value="bands" data-i18n="form.opt.bands">Resistance Bands &amp; Pilates</option>
+              <option value="pilates">Pilates Equipment</option>
               <option value="fitness" data-i18n="form.opt.fit">Fitness Equipment</option>
               <option value="other" data-i18n="form.opt.other">Other / Not sure</option>
             </select>
           </div>
+          <div class="field" data-pilates-field hidden>
+            <label for="inq-model">Model code or series</label>
+            <input type="text" id="inq-model" name="model" maxlength="60" disabled />
+          </div>
+          <div class="field" data-pilates-field hidden>
+            <label for="inq-destination">Destination country or port</label>
+            <input type="text" id="inq-destination" name="destination" maxlength="100" disabled />
+          </div>
+          <input type="hidden" name="source_page" disabled />
           <div class="field">
             <label for="inq-custom">Customization</label>
             <select name="customization" id="inq-custom">
@@ -274,6 +284,6 @@
     <div class="container footer-bottom" data-i18n="foot.copyright">© 2026 FUJIAN SANFAN Sports Products Co., Ltd. All rights reserved.</div>
   </footer>
 
-  <script src="assets/js/main.js?v20261026a"></script>
+  <script src="assets/js/main.js?v20261129pilates"></script>
 </body>
 </html>

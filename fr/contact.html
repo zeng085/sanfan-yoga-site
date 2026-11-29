@@ -219,10 +219,20 @@
               <option value="props">Accessoires et matériel de yoga</option>
               <option value="rollers">Rouleaux en mousse et massage</option>
               <option value="bands">Bandes de résistance et Pilates</option>
+              <option value="pilates">Appareils de Pilates</option>
               <option value="fitness">Matériel de fitness</option>
               <option value="other">Autre / Je ne sais pas</option>
             </select>
           </div>
+          <div class="field" data-pilates-field hidden>
+            <label for="inq-model">Code modèle ou série</label>
+            <input type="text" id="inq-model" name="model" maxlength="60" disabled />
+          </div>
+          <div class="field" data-pilates-field hidden>
+            <label for="inq-destination">Pays ou port de destination</label>
+            <input type="text" id="inq-destination" name="destination" maxlength="100" disabled />
+          </div>
+          <input type="hidden" name="source_page" disabled />
           <div class="field">
             <label for="inq-qty">Quantité estimée</label>
             <input type="text" name="qty" placeholder="par exemple : 1 000 pièces" id="inq-qty" />
@@ -279,6 +289,6 @@
     <div class="container footer-bottom">© 2026 FUJIAN SANFAN Sports Products Co., Ltd. Tous droits réservés.</div>
   </footer>
 
-  <script src="../assets/js/main.js?v20261026a"></script>
+  <script src="../assets/js/main.js?v20261129pilates"></script>
 </body>
 </html>
