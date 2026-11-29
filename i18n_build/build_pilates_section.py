@@ -236,25 +236,20 @@ def footer():
 
 
 def jsonld_product_family(fam, url, img):
-    """器械族页用 Product + ItemList（列出该族全部型号）+ BreadcrumbList。"""
+    """器械族页用 WebPage + ItemList（列出该族全部型号）+ BreadcrumbList。"""
     items = [{"@type": "ListItem", "position": i + 1,
               "name": "%s %s" % (m["code"], m["en"])}
              for i, m in enumerate(fam["models"])]
     return json.dumps({
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "Product",
-             "name": fam["en"],
+            {"@type": "WebPage", "@id": url + "#webpage",
+             "headline": fam["en"],
              "description": fam["lead_en"][:300],
              "image": [img] if img else [],
-             "brand": {"@type": "Brand", "name": "SANFAN"},
-             "category": "Pilates Equipment",
-             "url": url,
-             "material": sorted({m["wood_en"] for m in fam["models"]}),
-             "offers": {"@type": "AggregateOffer", "priceCurrency": "USD",
-                        "url": SITE + "/contact.html",
-                        "availability": "https://schema.org/InStock",
-                        "offerCount": len(fam["models"])}},
+             "publisher": {"@type": "Organization", "@id": SITE + "/#organization", "name": "FUJIAN SANFAN Sports Products Co., Ltd."},
+             "keywords": ["SANFAN", "Pilates Equipment"] + sorted({m["wood_en"] for m in fam["models"]}),
+             "url": url},
             {"@type": "ItemList", "name": fam["en"] + " — model range",
              "numberOfItems": len(items), "itemListElement": items},
             {"@type": "BreadcrumbList", "itemListElement": [

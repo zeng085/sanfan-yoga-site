@@ -194,12 +194,13 @@ SECT_PAGE = {                       # 分类页文件 → 用于抓同分类的 
 def build_jsonld(title_en, desc_en, url, imgs, sect_key):
     cat_en = SECT[sect_key][0].replace("&amp;", "&")
     g = [{
-        "@type": "Product",
-        "name": title_en,
+        "@type": "WebPage",
+        "@id": url + "#webpage",
+        "headline": title_en,
         "description": desc_en,
         "image": imgs,
-        "brand": {"@type": "Brand", "name": "SANFAN"},
-        "category": cat_en,
+        "publisher": {"@type": "Organization", "@id": DOMAIN + "/#organization", "name": "FUJIAN SANFAN Sports Products Co., Ltd."},
+        "keywords": ["SANFAN", cat_en],
         "url": url,
     }]
     g.append({

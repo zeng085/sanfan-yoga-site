@@ -1,7 +1,7 @@
 // Static product-page generator for SANFAN site
 // Reads products-data.js (data) + main.js I18N (titles/descs), emits one static
 // HTML file per product into products/<id>.html — crawlable, dual-language (EN/zh),
-// with canonical + Open Graph + Product/BreadcrumbList JSON-LD.
+// with canonical + Open Graph + WebPage/BreadcrumbList JSON-LD.
 const fs = require('fs');
 const path = require('path');
 
@@ -152,14 +152,14 @@ function buildPage(id) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Product',
-        name: enTitle,
+        '@type': 'WebPage',
+        '@id': url + '#webpage',
+        headline: enTitle,
         description: enDesc,
         image: galleryAbs,
-        brand: { '@type': 'Brand', name: 'SANFAN' },
-        category: catEn,
-        url: url,
-        offers: { '@type': 'Offer', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: url }
+        publisher: { '@type': 'Organization', '@id': BASE + '/#organization', name: 'FUJIAN SANFAN Sports Products Co., Ltd.' },
+        keywords: ['SANFAN', catEn],
+        url: url
       },
       {
         '@type': 'BreadcrumbList',
