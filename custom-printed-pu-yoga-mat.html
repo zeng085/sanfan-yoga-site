@@ -98,7 +98,7 @@
           "name": "How do I get a quote for a custom-printed mat?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use the printed sample quote form, email sales@fjsanfan.com or contact us on WhatsApp. Send your quantity and destination, and include an artwork link if available."
+            "text": "Email sales@fjsanfan.com or contact us on WhatsApp. Include your quantity, destination country and any customisation details. You can attach your artwork or share a link if you have one."
           }
         }
       ]
@@ -193,16 +193,11 @@
     .print-quote-actions { display:flex; flex-wrap:wrap; gap:12px; margin:0 0 24px; }
     .print-quote-card { margin:32px 0; padding:clamp(18px,4vw,32px); background:#f4f8f5; border:1px solid #c6d8cb; border-radius:14px; scroll-margin-top:110px; }
     .print-quote-card h2 { margin-top:0; }
-    .print-quote-fields { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; margin:18px 0; }
-    .print-quote-wide { grid-column:1 / -1; }
-    .print-quote-card label { display:block; margin-bottom:5px; font-weight:650; color:#183b2c; }
-    .print-quote-fields input, .print-quote-fields textarea { box-sizing:border-box; width:100%; padding:10px 12px; border:1px solid #9aac9f; border-radius:6px; background:#fff; color:#162a21; font:inherit; }
-    .print-quote-card textarea { min-height:88px; resize:vertical; }
+    .print-quote-options { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:16px 0; }
+    .print-quote-copy { padding:10px 14px; border:1px solid #809b89; border-radius:6px; background:#fff; color:#183b2c; font:inherit; cursor:pointer; }
     .print-quote-card :focus-visible { outline:2px solid #23664d; outline-offset:2px; }
-    .print-quote-hp { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-    .print-quote-status:not(:empty) { margin-top:12px; padding:10px 12px; border-radius:6px; background:#e1f0e5; color:#1a4b35; }
-    .print-quote-status[data-error="true"] { background:#f9e9e9; color:#8f2020; }
-    @media(max-width:550px) { .print-quote-fields { grid-template-columns:minmax(0,1fr); } }
+    .print-quote-status:empty { display:none; }
+    .print-quote-status { color:#1a4b35; }
   </style>
 </head>
 <body>
@@ -404,41 +399,13 @@
 
           <section class="print-quote-card" id="printed-sample-quote" aria-labelledby="printed-sample-title">
             <h2 id="printed-sample-title">Request a Printed Sample Quote</h2>
-            <p>Start with one mat or tell us how many you need. We will quote based on your actual quantity. An artwork link is optional.</p>
-            <form id="printed-sample-form" action="https://formspree.io/f/maewkpvo" method="POST">
-              <input type="hidden" name="subject" value="SANFAN | Printed sample quote | {{ destination }} | Qty {{ qty }}" />
-              <input type="hidden" name="product" value="custom_printed_pu_mat" />
-              <input type="hidden" name="inquiry_type" value="printed_sample_quote" />
-              <input type="hidden" name="source_page" value="/custom-printed-pu-yoga-mat.html" />
-              <div class="print-quote-hp" aria-hidden="true">
-                <label for="print-quote-check">Leave this field empty</label>
-                <input type="text" name="_gotcha" id="print-quote-check" tabindex="-1" autocomplete="off" />
-              </div>
-              <div class="print-quote-fields">
-                <div>
-                  <label for="print-quote-qty">Quantity</label>
-                  <input id="print-quote-qty" name="qty" type="number" min="1" step="1" value="1" inputmode="numeric" required />
-                </div>
-                <div>
-                  <label for="print-quote-country">Destination country</label>
-                  <input id="print-quote-country" name="destination" type="text" maxlength="100" autocomplete="country-name" placeholder="e.g. United Kingdom" required />
-                </div>
-                <div class="print-quote-wide">
-                  <label for="print-quote-email">Email</label>
-                  <input id="print-quote-email" name="email" type="email" maxlength="254" autocomplete="email" required />
-                </div>
-                <div class="print-quote-wide">
-                  <label for="print-quote-art">Artwork link (optional)</label>
-                  <input id="print-quote-art" name="artwork_link" type="url" maxlength="1000" placeholder="https://…" />
-                </div>
-                <div class="print-quote-wide">
-                  <label for="print-quote-message">Design notes (optional)</label>
-                  <textarea id="print-quote-message" name="message" maxlength="1000" placeholder="Logo, alignment lines, mat size or preferred colours"></textarea>
-                </div>
-              </div>
-              <button class="btn btn-primary" type="submit">Send Sample Enquiry</button>
-              <div id="print-quote-status" class="print-quote-status" role="status" aria-live="polite" aria-atomic="true"></div>
-            </form>
+            <p>Start with one mat or tell us how many you need. We will quote based on your actual quantity. You can attach your logo or artwork to the email, or share a link if available.</p>
+            <div class="print-quote-options">
+              <a class="btn btn-primary" href="mailto:sales@fjsanfan.com?subject=SANFAN%20%7C%20Printed%20sample%20quote&amp;body=Hello%20SANFAN%2C%0D%0A%0D%0AI%27d%20like%20a%20quote%20for%20a%20custom-printed%20yoga%20mat.%0D%0A%0D%0AQuantity%3A%201%0D%0ADestination%20country%3A%0D%0ACustomisation%20(logo%20%2F%20artwork%2C%20mat%20size%20or%20design%20notes)%3A%0D%0A%0D%0AI%20can%20attach%20my%20artwork%20or%20provide%20a%20link%20if%20available.%0D%0A%0D%0AThank%20you!">Email for a Sample Quote</a>
+              <button class="print-quote-copy" id="print-quote-copy" type="button" hidden>Copy email address</button>
+            </div>
+            <p>Using webmail? Send your quantity, destination country and customisation details to <a id="print-quote-email" href="mailto:sales@fjsanfan.com">sales@fjsanfan.com</a>.</p>
+            <p id="print-quote-status" class="print-quote-status" role="status"></p>
             <p>For a full OEM project with a different mat specification, use our <a href="contact.html">general quote form</a>.</p>
           </section>
 
@@ -452,7 +419,7 @@
             <h3>What is the MOQ for bulk OEM PU rubber yoga mats?</h3>
             <p>Bulk OEM and private-label PU / rubber yoga mats are still 300 pcs, as set out in our MOQ policy. The 1-piece option applies to custom-printed PU rubber mats.</p>
             <h3>How do I get a quote for a custom-printed mat?</h3>
-            <p>Use the printed sample quote form, email sales@fjsanfan.com or contact us on WhatsApp. Send your quantity and destination, and include an artwork link if available.</p>
+            <p>Email sales@fjsanfan.com or contact us on WhatsApp. Include your quantity, destination country and any customisation details. You can attach your artwork or share a link if you have one.</p>
 
           <div class="article-cta">
             <h3>Have a design in mind?</h3>
@@ -513,6 +480,6 @@
 
   <script src="assets/js/main.js?v20261026a"></script>
   <script src="assets/js/factory-media.js?v20261024b" defer></script>
-  <script src="assets/js/printed-sample-quote.js?v20261204a" defer></script>
+  <script src="assets/js/printed-sample-quote.js?v20261204b" defer></script>
 </body>
 </html>
