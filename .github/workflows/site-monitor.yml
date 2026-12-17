@@ -1,0 +1,35 @@
+name: SANFAN website monitoring
+on:
+  schedule:
+    - cron: '17 * * * *'
+    - cron: '30 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Check the entire sitemap
+        type: boolean
+        default: false
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/site-monitor.yml', '.github/site_monitor.py']
+  push:
+    branches: [main]
+    paths: ['.github/workflows/site-monitor.yml', '.github/site_monitor.py']
+permissions:
+  contents: read
+concurrency:
+  group: sanfan-watch-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    name: Check live URLs and search access
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run production checks
+        env:
+          FULL: ${{ github.event.schedule == '30 3 * * 1' || github.event_name == 'push' || inputs.full }}
+        run: python3 .github/site_monitor.py
