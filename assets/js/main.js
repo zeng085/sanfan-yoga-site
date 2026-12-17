@@ -108,7 +108,7 @@ const I18N = {
     'cat.yoga.title': 'Yoga Mats', 'cat.yoga.sub': 'TPE · PU/Rubber · Foldable',
     'cat.props.title': 'Yoga Props & Accessories', 'cat.props.sub': 'Aerial Yoga · Wheel · Blocks · Cushion · Knee Pad',
     'cat.rollers.title': 'Foam Rollers & Massage', 'cat.rollers.sub': 'Rollers · Electric Roller · Massage Ball',
-    'cat.bands.title': 'Resistance Bands & Pilates', 'cat.bands.sub': 'Bands · Yoga Balls · Balance Board',
+    'cat.bands.title': 'Resistance Bands & Pilates Accessories', 'cat.bands.sub': 'Bands · Yoga Balls · Balance Board',
     'cat.fit.title': 'Fitness Equipment', 'cat.fit.sub': 'Dumbbells · Kettlebells · Jump Rope',
     'ym1.t': 'TPE Yoga Mat', 'ym1.d': 'Eco TPE (single / double layer), non-slip textured surface, widths 61 / 66 / 80 / 90 cm (24" / 26" / 31.5" / 35.5"), thickness 6–12 mm (1/4"–1/2"). Solid, economy and special grades.',
     'ym2.t': 'Wide TPE Yoga Mat', 'ym2.d': 'Extra-wide 80 / 90 cm TPE mat for dynamic and partner practice; same eco TPE grip.',
@@ -179,7 +179,7 @@ const I18N = {
     'form.ok': 'Thanks! Your inquiry has been sent.',
     'form.fail': 'Something went wrong. Please email us directly.',
     'form.opt.yoga': 'Yoga Mats', 'form.opt.props': 'Yoga Props & Accessories',
-    'form.opt.rollers': 'Foam Rollers & Massage', 'form.opt.bands': 'Resistance Bands & Pilates',
+    'form.opt.rollers': 'Foam Rollers & Massage', 'form.opt.bands': 'Resistance Bands & Pilates Accessories',
     'form.opt.fit': 'Fitness Equipment', 'form.opt.other': 'Other / Not sure',
 
     // Footer
@@ -266,7 +266,7 @@ const I18N = {
     'faq.q23': 'How do I verify a supplier is a real factory, not a trading company?',
     'faq.a23': 'Request a factory video call, business license, audit reports (BSCI/ISO) and production photos. SANFAN welcomes scheduled factory tours (in person or virtual) and shares verifiable credentials.',
     'faq.q24': 'What makes SANFAN different from other yoga mat suppliers?',
-    'faq.a24': '12+ years focused on yoga and fitness gear, 600+ workers, low 100-pcs MOQ, 7-day sampling, full customization and certified quality — backed by a direct factory, not a middleman.',
+    'faq.a24': 'Yoga and fitness manufacturing since 2013, 600+ workers, TPE mats from 100 pieces, 7-day sampling, full customization and certified quality — backed by a direct factory, not a middleman.',
   },
 
   zh: {
@@ -513,7 +513,7 @@ const I18N = {
     'faq.q23': '如何辨别供应商是真实工厂而非贸易商？',
     'faq.a23': '要求工厂视频连线、营业执照、审核报告（BSCI/ISO）与生产实景。三梵欢迎预约验厂（实地或线上），并出具可验证资质。',
     'faq.q24': '三梵和其他瑜伽垫供应商有什么不同？',
-    'faq.a24': '12 年专注瑜伽与健身器材、600+ 员工、100 片低起订、7 天打样、全定制与认证品质——背后是源头工厂，而非中间商。',
+    'faq.a24': '自 2013 年起专注瑜伽与健身器材、600+ 员工、TPE 垫 100 片起订、7 天打样、全定制与认证品质——背后是源头工厂，而非中间商。',
   }
 };
 window.I18N = I18N;
@@ -593,13 +593,7 @@ function applyLang(lang) {
   });
   const btn = document.querySelector('.lang-btn');
   if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
-  // ⚠️ 这里**不要**写 setLangPref（2026-10-03 移除）。
-  //   原因：`applyLang()` 每次页面加载都会被调用（见下方 `applyLang(getLangPref()...)`），
-  //   在这里写偏好等于把「默认值」冒充成「用户的选择」——后果有两个：
-  //     ① 新增的「按系统语言自动进对应语言站」永远判成"已选过"，直接失效；
-  //     ② 每个访客每次浏览都被种一颗 siteLang Cookie，哪怕他从未点过切换器
-  //        （既没意义，又和刚做完的同意机制自相矛盾）。
-  //   偏好只应在**用户真的点了切换器**时写入（见 `[data-setlang]` 的点击处理）。
+  // Persist preferences only when a visitor selects a language.
   window.dispatchEvent(new Event('sanfan-langchange'));
 }
 
@@ -648,58 +642,65 @@ if (langBtn) {
   });
 })();
 
-// 语言切换器 data-setlang：
-//  - 带 href（如 /de/ /ja/ /ko/ 页面上的"中文"）→ 先记下偏好，再跳转到对应页面
-//  - 不带 href（英文页上的"中文"按钮）→ 记下偏好并同页切换，不跳转
-document.querySelectorAll('[data-setlang]').forEach(el => {
-  el.addEventListener('click', e => {
-    e.preventDefault();
-    const L = el.getAttribute('data-setlang');
-    setLangPref(L);
-    const href = el.getAttribute('href');
-    if (href) {
-      location.href = withPilatesInquiry(href);
-    } else {
-      applyLang(L);
-      // 同步高亮：当前项标记为 active
-      document.querySelectorAll('.lang-menu a, .lang-menu button').forEach(x => {
-        x.classList.remove('active');
-      });
-      el.classList.add('active');
-    }
-  });
-});
-// 多语言"跟随"：访客此前选过 6 国之一，进入根页（英文/中文同页）时，
-// 自动跳到对应语言站的同页，保证"选了 de 整站一路德文，直到手动改"。
-// 例：siteLang=de 访问 /blog.html → 跳 /de/blog.html；/products/ym1.html → 跳 /de/products/ym1.html。
-//
-// ⭐ 2026-10-03 修正：旧实现直接拼 '/' + pref + pathname。对**没有语言版的页面**
-//   （全站只有 product.html 这一张：孤立页、noindex、不在 sitemap）
-//   会跳到 /de/product.html 这种不存在的地址 → 客户吃一个 404。
-//   现在改成取**本页语言切换器里指向该语言的真实链接**：目标必然存在，顺带天然支持
-//   目录形态（/de/ 而不是 /de/index.html）。
-(function followPreferredLang() {
-  var pref = getLangPref();
-  var LANGS = ['de', 'ja', 'ko', 'fr', 'it', 'es'];
-  if (LANGS.indexOf(pref) === -1) return;            // 仅 6 国需要跟随跳转
-  var p = location.pathname;
-  if (p.indexOf('/' + pref + '/') === 0) return;     // 已在对应语言站内则不跳
-  var link = document.querySelector('.lang-menu a[hreflang="' + pref + '"]');
-  if (!link) return;                                  // 本页没有该语言版 → 不跳（防 404）
-  var target = link.getAttribute('href');
-  if (target && target !== p) location.replace(withPilatesInquiry(target));
-})();
-// 沿用访客上次选择的语言；没选过（或选过但存储不可用）则默认英文。
-applyLang(getLangPref() === 'zh' ? 'zh' : 'en');
-
-function withPilatesInquiry(href) {
-  const contactPath = /^\/(?:de\/|es\/|fr\/|it\/|ja\/|ko\/)?contact\.html$/;
-  const params = new URLSearchParams(location.search);
-  if (!contactPath.test(location.pathname) || !contactPath.test(href) || params.get('product') !== 'pilates') {
-    return href;
+// Entry URLs (including links from search, product sheets and shared campaigns) are authoritative.
+// Suggest a language inside the existing control. Navigate only after an explicit choice.
+applyLang('en');
+(function () {
+  const preferred = (getLangPref() || navigator.language || '').slice(0, 2).toLowerCase();
+  const available = Array.from(document.querySelectorAll('.lang-menu a[hreflang]'));
+  const suggestion = available.find(a => a.hreflang === preferred);
+  const trigger = document.querySelector('.lang-current');
+  if (trigger && suggestion && preferred !== document.documentElement.lang && preferred !== 'zh') {
+    trigger.title = suggestion.title;
+    suggestion.style.fontWeight = '700';
+    suggestion.append(document.createTextNode(' · ' + suggestion.title));
   }
-  return href + location.search;
-}
+  const notices = {
+    en: 'This section is unavailable in that language. Your original link is still open.',
+    de: 'Dieser Abschnitt ist in der gewählten Sprache nicht verfügbar.',
+    es: 'Esta sección no está disponible en el idioma seleccionado.',
+    fr: 'Cette rubrique est indisponible dans la langue choisie.',
+    it: 'Questa sezione non è disponibile nella lingua selezionata.',
+    ja: '選択した言語には該当するセクションがありません。',
+    ko: '선택한 언어로는 이 섹션을 볼 수 없습니다.'
+  };
+  let attempt = 0;
+  document.querySelectorAll('.lang-menu a, .lang-menu button[data-setlang]').forEach(el => {
+    el.addEventListener('click', async e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault();
+      const serial = ++attempt;
+      const lang = el.dataset.setlang || el.hreflang;
+      if (!el.getAttribute('href')) { setLangPref(lang); applyLang(lang); return; }
+      const target = new URL(el.href, location.href);
+      if (target.origin !== location.origin) return;
+      if (location.search) target.search = location.search;
+      if (location.hash) target.hash = location.hash;
+      if (target.hash && target.pathname !== location.pathname) {
+        try {
+          const res = await fetch(target.pathname);
+          if (!res.ok || res.redirected) throw Error('No matching page');
+          const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+          const id = decodeURIComponent(target.hash.slice(1));
+          if (!doc.getElementById(id) && !doc.getElementsByName(id).length) throw Error('No matching fragment');
+        } catch {
+          if (serial === attempt) window.alert(notices[document.documentElement.lang] || notices.en);
+          return;
+        }
+      }
+      if (serial !== attempt) return;
+      setLangPref(lang);
+      location.assign(target.href);
+    });
+  });
+})();
+
+// Count direct contact links once. The floating contact bar has its own handlers.
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="mailto:"], a[href^="https://wa.me/"]');
+  if (!link || link.closest('.cbar') || typeof gtag !== 'function') return;
+  gtag('event','contact_click',{channel:link.protocol === 'mailto:' ? 'email' : 'whatsapp', page_path:location.pathname});
+});
 
 // ---------- Inquiry form (Formspree) ----------
 const form = document.getElementById('inquiry-form');
@@ -765,6 +766,13 @@ if (form) {
     //    静默丢弃（不给反馈，否则脚本会换招），但要把焦点还给真人能填的字段。
     const hp = form.querySelector('.form-hp');
     if (hp && hp.value) { form.reset(); return; }
+    if (form.dataset.sending) return;
+    if (['localhost','127.0.0.1','[::1]'].includes(location.hostname) || location.protocol === 'file:') {
+      okBox.style.display = 'block';
+      okBox.textContent = 'Preview only. No enquiry was sent.';
+      return;
+    }
+    form.dataset.sending = '1';
     // ② 提交期间禁用按钮：否则采购商网络慢时会连点，Formspree 会收到重复询盘
     if (submitBtn) {
       submitBtn.disabled = true;
@@ -810,8 +818,10 @@ if (form) {
       }
     } catch (err) {
       const fb = I18N[document.documentElement.lang.startsWith('zh') ? 'zh' : 'en'];
+      if (typeof gtag === 'function') gtag('event','inquiry_error',{page_path:location.pathname});
       say(okBox, (okBox && okBox.dataset.msgFail) || fb['form.fail'], true);
     } finally {
+      delete form.dataset.sending;
       // ③ 无论成败都恢复按钮，否则失败后客户无法重试
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -1657,10 +1667,12 @@ if (form) {
   var GA_ID = 'G-RMSNDR5S06';
   var KEY = 'sanfan_consent';            // 'granted' | 'denied'
   var loaded = false;
+  var optedIn = false;
 
   // 同意后才加载 GA；重复调用只生效一次
   function loadGA() {
-    if (loaded) return;
+    if (loaded || !['fjsanfan.com', 'www.fjsanfan.com'].includes(location.hostname)) return;
+    if (!optedIn && readConsent() !== 'granted') return;
     loaded = true;
     window.dataLayer = window.dataLayer || [];
     // 桩写法**必须**与 Google 官方一致：`dataLayer.push(arguments)`。
@@ -1716,16 +1728,14 @@ if (form) {
   function decide(v) {
     saveConsent(v);
     closeBar();
-    if (v === 'granted') loadGA();
+    optedIn = v === 'granted';
+    if (optedIn) loadGA();
   }
 
   var state = readConsent();
   if (state === 'granted') { loadGA(); return; }
   if (state === 'denied') return;      // 已拒绝：不再打扰（GDPR 允许不再询问）
-  // 2026-10-23：只有欧洲（GDPR/英国）访客需要先同意；其他地区直接统计，否则几乎收不到数据
-  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-  if (tz && !/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(tz)) { loadGA(); return; }
-
+  if (location.hostname === '127.0.0.1' || location.hostname === 'localhost' || location.protocol === 'file:') return;
   // 未选择 → 插横幅。延迟到 DOM 就绪后，且不阻塞首屏渲染
   function mount() {
     var bar = document.createElement('div');
@@ -1765,43 +1775,6 @@ if (form) {
   m.name = 'theme-color';
   m.content = '#ffffff';
   document.head.appendChild(m);
-})();
-
-/* ---------- 按访客「系统语言」自动进入对应语言站（2026-10-03） ----------
-   客户视角的缺口：第一次从 Google 或直接输网址进来的人，**看到的永远是英文**
-   （老逻辑只有「访客点过切换器」才会跟随）。德国买家要自己找到 DE 才看到德文，
-   这一步流失很实在。
-
-   为什么用 navigator.languages（浏览器系统语言）而不是查 IP 定位：
-     · 静态托管拿不到「客户端 IP 属于哪个国家」——Vercel 只把 geo 头给 Edge/Serverless，
-       不给静态文件；要 IP 定位就得引入 Edge 中间件或第三方查询服务
-     · 第三方 IP 查询 = 又把刚做完的 DSGVO 同意机制推翻（又引入第三方 Cookie 风险）
-     · 系统语言是**纯本地信息**：零网络请求、零 Cookie、零隐私成本，
-       而且更贴近「他此刻想读哪种语言」
-   目标地址取自**本页自己的语言切换器链接** → 零硬编码、目标必然存在（不会 404）。
-
-   三道保护，避免任何意外：
-     ① 访客点过切换器（localStorage / cookie 里有 siteLang）→ 完全不干预
-     ② 只在英文页生效（语言页本身就是目标语言）
-     ③ 单次会话最多自动跳一次（sessionStorage 标记）→ 即使有异常也不会来回弹
-   中文用户不跳：留在英文页用现有的「中文」对照切换（站内没有 /zh/ 站，跳过去反而 404）。 */
-(function autoLangBySystem() {
-  var LANGS = ['de', 'ja', 'ko', 'fr', 'it', 'es'];
-  if (getLangPref()) return;                                  // ① 已明确选过
-  var cur = (document.documentElement.lang || 'en').toLowerCase();
-  if (cur && cur.indexOf('en') !== 0) return;                 // ② 已在语言站
-  try { if (sessionStorage.getItem('autoLangDone')) return; } catch (e) {}   // ③ 本会话已自动处理过
-  var nav = (navigator.languages && navigator.languages.length)
-    ? navigator.languages[0] : (navigator.language || '');
-  nav = (nav || '').toLowerCase();
-  var m = nav.match(/^(de|ja|ko|fr|it|es)(-[a-z0-9]+)?$/);
-  if (!m) return;                                             // 中文 / 其它语言：不动
-  var link = document.querySelector('.lang-menu a[hreflang="' + m[1] + '"]');
-  if (!link) return;                                          // 本页没有该语言版 → 不跳
-  var target = link.getAttribute('href');
-  if (!target || target === location.pathname) return;
-  try { sessionStorage.setItem('autoLangDone', '1'); } catch (e) {}
-  location.replace(target);                                   // 替换历史，避免后退又跳
 })();
 
 /* 手机页脚折叠（2026-10-24）：带链接列表的页脚栏加 .fcol，标题可点开/收起（样式只在 ≤640px 生效）。 */

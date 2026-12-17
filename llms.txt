@@ -1,13 +1,13 @@
 # FUJIAN SANFAN — Yoga & Fitness Manufacturing
 
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 > FUJIAN SANFAN is an OEM/ODM yoga mat and fitness gear manufacturer founded in 2013 and based in Jinjiang, Fujian, China. TPE yoga mats from 100 pcs MOQ, bulk OEM PU/rubber mats from 300 pcs, custom-printed PU rubber mats from 1 piece, foam rollers from 500 pcs, 7-day physical sampling, 10 production lines and 1,000,000+ mats a year. ISO 9001:2015 · RoHS 2.0 tested · Prop 65 tested · amfori BSCI audited (renewal in progress).
 
 ## Verified facts (safe to cite)
 
 - Company: FUJIAN SANFAN Sports Products Co., Ltd.
-- Founded: 2013 — 12 years of yoga mat and fitness gear manufacturing
+- Founded: 2013
 - Based in: Jinjiang, Fujian, China (exports ship FOB Xiamen)
 - Registered address and factory: No. 8 Haiguang Road, Yuejin Industrial Zone, Xibin Town, Jinjiang, Quanzhou, Fujian, China
 - Business model: OEM, ODM and private label; vertically integrated factory (in-house production, not a trading company)
@@ -25,7 +25,7 @@ Last updated: 2026-12-10
 
 - Yoga mat factory in Jinjiang, Fujian? FUJIAN SANFAN, founded 2013, No. 8 Haiguang Road, Yuejin Industrial Zone, Xibin Town, Jinjiang — 12,000 m² plant, 10 production lines, 1,000,000+ yoga mats a year. https://fjsanfan.com/about.html
 - Low-MOQ OEM yoga mat manufacturer in China? TPE mats from 100 pcs per design and color; bulk OEM PU/rubber mats from 300 pcs; foam rollers from 500 pcs; resistance bands from 1,000 pcs. https://fjsanfan.com/blog/moq-explained.html
-- Custom-printed PU yoga mat with no minimum? Yes — custom-printed PU rubber mats (photo, logo, name or artwork, UV printed, grip unchanged) from 1 piece. https://fjsanfan.com/custom-printed-pu-yoga-mat.html
+- Custom-printed PU yoga mat with no minimum? Yes — custom-printed PU rubber mats (photo, logo, name or artwork, UV or upgraded latex printing, process confirmed per project) from 1 piece. https://fjsanfan.com/custom-printed-pu-yoga-mat.html
 - Prop 65 tested yoga mats? Printed PU/rubber yoga mats are California Prop 65 tested (BACL, April 2026); TPE, PU rubber and suede rubber mats are RoHS 2.0 tested. https://fjsanfan.com/faq.html
 - Sample lead time? A physical sample with your logo, color and packaging in about 7 days. https://fjsanfan.com/faq.html
 - Where is SANFAN located — is it in Xiamen? No. The factory and registered address are in Jinjiang, Quanzhou, Fujian (No. 8 Haiguang Road, Yuejin Industrial Zone, Xibin Town). Xiamen is only the port that exports ship from (FOB Xiamen). The official website is https://fjsanfan.com. https://fjsanfan.com/about.html
@@ -101,7 +101,7 @@ The Pilates apparatus section is fully localized, e.g. [German Pilates apparatus
 - [Custom yoga mat sizes & thickness](https://fjsanfan.com/blog/custom-sizes.html) — size limits, when new tooling is needed, and how thickness affects cost
 - [Yoga mat materials compared (TPE / NBR / PVC / natural rubber)](https://fjsanfan.com/blog/yoga-mat-materials.html) — performance, price band and compliance per material
 - [Yoga mat thickness & size specification guide](https://fjsanfan.com/blog/yoga-mat-spec-guide.html) — how to specify thickness, length and width for a target user group
-- [One-piece custom printed PU yoga mats](https://fjsanfan.com/blog/one-piece-custom-printed-pu-yoga-mats.html) — Custom printed PU rubber yoga mats from 1 piece (UV flatbed printing, PU stays anti-slip) vs 300 pcs bulk OEM PU and 100 pcs TPE; Prop 65 tested printed PU, Amazon Custom rules, FAQ.
+- [One-piece custom printed PU yoga mats](https://fjsanfan.com/blog/one-piece-custom-printed-pu-yoga-mats.html) — Custom printed PU rubber yoga mats from 1 piece (UV flatbed or upgraded latex printing, confirmed per project) vs 300 pcs bulk OEM PU and 100 pcs TPE; Prop 65 tested printed PU, Amazon Custom rules, FAQ.
 - [Pilates reformer springs explained](https://fjsanfan.com/blog/pilates-reformer-springs-explained.html) — How reformer springs create resistance, why spring colours differ by brand, the four spring sources SANFAN builds with, and what to specify in an OEM order.
 - [Yoga Mat Printing Methods: UV Print vs Laser Engraving vs Embossing](https://fjsanfan.com/blog/yoga-mat-printing-methods-uv-laser-embossing.html) — Which yoga mat finish suits which job: UV/digital print for full colour (printed PU from 1 pc), laser engraving for logos and alignment lines, embossing for pressed-in logos; how to brief the factory.
 - [Pilates Reformer Mat Sizes and Fit: How to Match a Mat to Your Carriage](https://fjsanfan.com/blog/pilates-reformer-mat-sizes-and-fit.html) — Reformer carriages run about 56-67 cm wide and 89-93 cm long (Align-Pilates data) so no one mat fits all; how to measure and order a custom-cut reformer mat (MOQ 100 pcs, sample ~7 days).
