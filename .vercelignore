@@ -40,3 +40,4 @@ outputs/
 # GEO：ai/、.well-known/、llms.txt、llms-full.txt
 # 检索：robots.txt、sitemap.xml、rss.xml
 # 部署：vercel.json
+.github/

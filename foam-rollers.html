@@ -166,6 +166,8 @@
   </script>
   <!-- /orgref:v1 -->
 
+  <link rel="stylesheet" href="assets/css/buyers.css" />
+  <script defer src="assets/js/buyers.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -207,7 +209,19 @@
     </div>
   </section>
 
-  <div class="container cat-nav-wrap">
+  <div class="container"><section id="roller-brief" class="sf-tool" aria-labelledby="roller-heading">
+      <div class="sf-head"><div><span class="sf-kicker">OEM selection</span><h2 id="roller-heading">Specify your foam roller</h2></div>
+      <p>Compare EVA and EPP, then tell us how you want the roller to feel. We’ll check which combinations are available and confirm the sample specification.</p></div>
+      <div class="sf-guide"><div><strong>EVA</strong>Consider the feel under pressure and the finish of the outer surface.</div><div><strong>EPP</strong>Consider low weight and a resilient solid core for a portable range.</div></div>
+      <div data-item="Foam rollers" data-group="rollers" hidden>
+      <div class="sf-fields"><label>Material<select data-spec="Material"><option value="">Please advise</option><option>EVA</option><option>EPP</option></select></label><label>Construction<select data-spec="Construction"><option value="">Please advise</option><option>Solid</option><option>Hollow</option><option>Vibrating</option></select></label><label>Hardness<select data-spec="Hardness"><option value="">Please advise</option><option>Softer</option><option>Medium</option><option>Firmer</option></select></label>
+          <label>Length<input maxlength="36" data-spec="Length" placeholder="e.g. 45 cm" /></label>
+          <label>Packaging<input data-spec="Packaging" maxlength="60" placeholder="Optional" /></label>
+          <label>Quantity<input data-spec="Quantity" inputmode="numeric" maxlength="8" placeholder="Units" /></label>
+      </div>
+      <div class="sf-buttons"><a class="btn btn-primary" href="contact.html" data-forward>Request a roller quote</a><button type="button" class="sf-copy" data-copy>Copy enquiry</button><span role="status"></span></div>
+      </div></section></div>
+<div class="container cat-nav-wrap">
     <nav class="cat-nav cat-nav-grouped" aria-label="Product categories">
       <div class="cg-col">
         <p class="cg-cap"><span class="lang-en">Mats</span></p>

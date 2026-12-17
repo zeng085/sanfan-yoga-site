@@ -117,6 +117,8 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="../assets/css/buyers.css" />
+  <script defer src="../assets/js/buyers.js"></script>
 </head>
 <body>
 
@@ -212,7 +214,19 @@
               <li>Ask for the sample fee, sample shipping and lead time to be written into the quote.</li>
             </ul>
 
-            <h2>Key facts</h2>
+            <details id="quote-checklist" class="sf-brief"><summary>Copy a brief for comparable quotes</summary>
+      <label>Adjust the details before copying<textarea rows="5" maxlength="1800" data-template>Please quote the following specification.
+Material and surface —
+Dimensions, thickness, finished weight and tolerances —
+Artwork, print area and colours —
+Units per colour and design —
+Packaging and test report requirements —
+Delivery location and trade term —
+Please separate sample, setup, unit and freight costs.</textarea></label>
+      <button type="button" class="sf-copy" data-copy hidden>Copy enquiry</button>
+      <span role="status"></span>
+    </details>
+<h2>Key facts</h2>
             <ul>
               <li>SANFAN MOQ for TPE mats is 100 pcs per design and colour; PU or rubber bulk OEM is 300 pcs; printed PU can start from 1 piece.</li>
               <li>SANFAN does not publish a price list; cost depends on the written spec and is confirmed in the quote.</li>
