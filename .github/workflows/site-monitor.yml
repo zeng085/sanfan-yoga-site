@@ -1,8 +1,8 @@
 name: SANFAN website monitoring
 on:
   schedule:
-    - cron: '17 * * * *'
-    - cron: '30 3 * * 1'
+    # Monday 06:17 Asia/Shanghai. Frequent checks run separately in Apps Script.
+    - cron: '17 22 * * 0'
   workflow_dispatch:
     inputs:
       full:
@@ -31,5 +31,5 @@ jobs:
           persist-credentials: false
       - name: Run production checks
         env:
-          FULL: ${{ github.event.schedule == '30 3 * * 1' || github.event_name == 'push' || inputs.full }}
+          FULL: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.full }}
         run: python3 .github/site_monitor.py
