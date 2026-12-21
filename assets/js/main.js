@@ -720,7 +720,7 @@ document.addEventListener('click', e => {
 
 // ---------- Inquiry form (Formspree) ----------
 const form = document.getElementById('inquiry-form');
-if (form) {
+if (form && !form.hasAttribute('data-cn-local')) {
   const okBox = document.getElementById('form-ok');
   const submitBtn = form.querySelector('button[type="submit"]');
   const product = form.elements.namedItem('product');
@@ -855,6 +855,7 @@ if (form) {
 
 // ---------- Floating contact bar: 全站一键联系（WhatsApp / Email / 复制号码） ----------
 (function () {
+  if (document.documentElement.lang.startsWith('zh')) return;
   var WA_NUM = '8615959029082';
   var TEL_TXT = '+86 15959029082';
   var MAIL = 'sales@fjsanfan.com';
@@ -934,13 +935,6 @@ if (form) {
     '<a class="cb-mail" href="' + mailHref + '" aria-label="Send us an email">' + ICON_MAIL + '<span class="cb-lab">Email</span></a>' +
     '<button class="cb-wechat" type="button" aria-label="WeChat">' + ICON_WECHAT + '<span class="cb-lab">WeChat</span></button>' +
     '<button class="cb-copy" type="button" aria-label="Copy phone number">' + ICON_COPY + '<span class="cb-lab">Copy</span></button>';
-  if (lang.startsWith('zh')) {
-    const labels = ['WhatsApp', '邮件', '微信', '复制号码'];
-    Array.from(bar.children).forEach((item, i) => {
-      item.setAttribute('aria-label', labels[i]);
-      item.querySelector('.cb-lab').textContent = labels[i];
-    });
-  }
   document.body.appendChild(bar);
 
   // WeChat QR modal (site-wide, reused by any [data-wx-open] trigger)
@@ -1398,11 +1392,22 @@ if (form) {
     items = search(q);
     hintsEl.style.display = 'none';
     if (!items.length) {
+      if (isZh()) {
+        const empty = document.createElement('div');
+        empty.className = 'sr-empty';
+        empty.textContent = '没有找到「' + q + '」。试试材质或型号，或';
+        const contact = document.createElement('a');
+        contact.href = '/zh/contact.html';
+        contact.textContent = '加微信咨询三梵';
+        empty.appendChild(contact);
+        resultsEl.replaceChildren(empty);
+        return;
+      }
       resultsEl.innerHTML = '<div class="sr-empty">' +
         T('empty',
           'No match for “' + q + '”. Tell us the spec and we will build it — ' +
           'or ask us directly on WhatsApp.',
-          '没有匹配「' + q + '」的结果。把规格发给我们，我们来做 —— 或直接 WhatsApp 联系我们。',
+          '请换个关键词，或加微信咨询三梵。',
           { q: q }) +
         '</div>';
       active = -1;
