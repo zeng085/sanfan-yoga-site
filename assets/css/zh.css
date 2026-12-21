@@ -1,0 +1,81 @@
+/* Chinese typography on the shared SANFAN navigation and buyer layout. */
+html[lang="zh-Hans"] { scroll-padding-top: 88px; }
+.cn-skip { position: fixed; top: -6rem; left: 1rem; z-index: 2000; background: white; padding: 12px; }
+.cn-skip:focus { top: 1rem; }
+.lang-menu { min-width: 132px; max-height: 72vh; overflow: auto; }
+.cn-page, .cn-main, .cn-footer { font-family: var(--font); }
+.cn-main { padding-block: 30px 80px; overflow-wrap: anywhere; }
+.cn-main a:not(.btn):not(.cn-card), .cn-footer a { text-underline-offset: 5px; text-decoration: underline; }
+.cn-main a:not(.btn):not(.cn-card) { color: var(--brand-ink); font-weight: 600; }
+.cn-main a:hover { text-decoration: underline; }
+.cn-main h1, .cn-main h2 { font-family: var(--font); line-height: 1.28; letter-spacing: 0; text-wrap: pretty; }
+.cn-main h1 { font-size: clamp(30px, 3.4vw, 52px); margin: 0 0 18px; }
+.cn-main h2 { font-size: clamp(22px, 2vw, 32px); margin: 0 0 22px; }
+.cn-main p, .cn-main ol { max-width: 45em; line-height: 1.9; color: #42564f; margin: 14px 0 22px; }
+.cn-main li + li { margin-top: 10px; }
+.cn-main figure { margin: 0; }
+.cn-main figcaption { font-size: 15px; color: var(--muted); margin: 12px 0; }
+.cn-main video { width: 100%; height: auto; max-height: 540px; border-radius: 14px; background: #142921; }
+.cn-crumb { font-size: 14px; margin: 0 0 clamp(28px,4vw,60px); color: var(--muted); }
+.cn-intro { max-width: 860px; margin-bottom: 32px; }
+.cn-intro p { font-size: clamp(16px,1.35vw,19px); }
+.cn-section { padding-top: clamp(36px,5vw,68px); }
+.cn-section + .cn-section { margin-top: 38px; border-top: 1px solid var(--line); }
+.cn-article { max-width: 770px; margin: auto; }
+.cn-article .cn-section { padding-top: 22px; }
+.cn-article .cn-section + .cn-section { margin-top: 24px; }
+.cn-actions { display: flex; gap: 16px 24px; align-items: center; flex-wrap: wrap; margin: 28px 0; }
+.cn-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 32px 22px; margin: 26px 0; }
+.cn-grid > :only-child { max-width: 480px; }
+.cn-grid img, .cn-pair > img, .cn-feature > img { width: 100%; max-width: 100%; border-radius: 12px; background: var(--paper); object-fit: contain; }
+.cn-grid img { aspect-ratio: 1; height: auto; }
+.cn-card { color: var(--ink); line-height: 1.5; }
+.cn-card strong, .cn-card small { display: block; }
+.cn-card strong { margin: 15px 0 6px; font-size: 18px; }
+.cn-card small { color: var(--muted); font-size: 14px; }
+.cn-feature, .cn-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(30px,5vw,80px); align-items: center; }
+.cn-feature > img { max-height: 550px; aspect-ratio: 1; }
+.cn-feature .cn-intro { margin-bottom: 12px; }
+.cn-main .cn-ref { color: var(--muted); font-size: 14px; }
+.cn-main .spec-table { width: 100%; font-size: 15px; border-collapse: collapse; }
+.cn-main .spec-table th, .cn-main .spec-table td { padding: 13px; text-align: left; border-bottom: 1px solid var(--line); }
+.cn-feature .spec-table th { white-space: nowrap; width: 30%; }
+.cn-scroll { overflow-x: auto; }
+.cn-scroll .spec-table { min-width: 750px; }
+.cn-scroll .spec-table th { width: auto; }
+.cn-scroll tr:target { background: #fcf0ce; }
+.cn-scroll td:last-child { white-space: nowrap; }
+.cn-contact { align-items: start; }
+.cn-contact figure img { height: auto; }
+.cn-contact .field input, .cn-contact .field textarea { font-size: 16px; }
+.cn-main details, .cn-guides li { padding: 20px 0; border-top: 1px solid var(--line); }
+.cn-main summary, .cn-guides a { font-size: 18px; font-weight: 600; cursor: pointer; }
+.cn-guides { list-style: none; padding: 0; }
+.cn-guides p { margin-bottom: 0; }
+.cn-footer { background: #123d34; color: white; padding: 48px 0 104px; font-size: 15px; }
+.cn-footer nav { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 18px 0; }
+.cn-footer a { color: inherit; }
+.hv .hv-hero #hv-title { font-family: var(--font); line-height: 1.18; letter-spacing: 0; font-size: clamp(40px,4.6vw,74px); }
+.hv .hv-hero .hv-lead { line-height: 1.75; max-width: 31em; }
+.hv .cn-main { padding-top: 0; }
+.hv .cn-main h2, .hv .cn-main p { font-family: var(--font); letter-spacing: 0; }
+@media (max-width: 760px) {
+  .cn-main { padding-block: 20px 56px; }
+  .cn-feature, .cn-pair { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .cn-feature > img { grid-row: 1; max-height: 300px; }
+  .cn-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 14px; }
+  .cn-card strong { font-size: 16px; }
+  .cn-card small, .cn-main figcaption { font-size: 13px; }
+  .cn-crumb { margin-bottom: 22px; }
+  .hv .hv-hero #hv-title { font-size: clamp(30px,7.8vw,40px); }
+  .hv .hv-hero .hv-lead { font-size: 16px; }
+  .hv .hv-hero .hv-hero-grid { padding-top: 24px; }
+}
+@media (max-width: 460px) {
+  .nav-actions .btn { font-size: 13px; padding: 10px 12px; }
+  .nav-brand span { font-size: 16px; }
+  .nav-actions { gap: 5px; }
+}
+@media (max-width: 370px) {
+  .nav-actions > .btn { display: none; }
+}

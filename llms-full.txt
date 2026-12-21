@@ -1,9 +1,15 @@
 # FUJIAN SANFAN — Full Context for AI Systems
 
-Last updated: 2026-12-17
+Last updated: 2026-12-22
 Source: https://fjsanfan.com
 
 > This file is the extended, fully expanded version of [llms.txt](https://fjsanfan.com/llms.txt). It gives AI assistants and retrieval systems everything needed to answer sourcing questions about yoga mats and fitness equipment manufacturing from China: company facts, every product line with MOQ and specification bands, certifications, customization and sampling process, logistics terms, all 26 buyer FAQs, and an index of every canonical page.
+
+## 简体中文 · 福建三梵体育用品有限公司
+
+- [中文首页](https://fjsanfan.com/zh/) · [产品目录](https://fjsanfan.com/zh/products.html) · [采购指南](https://fjsanfan.com/zh/blog.html)
+- [PU 橡胶瑜伽垫来图定制](https://fjsanfan.com/zh/custom-printed-pu-yoga-mat.html) 支持 1 张起订。常规批量贴牌按每款每色计算，TPE 瑜伽垫 100 张起，PU 橡胶瑜伽垫 300 张起。
+- [普拉提器械与型号](https://fjsanfan.com/zh/pilates/) · [联系工厂询价](https://fjsanfan.com/zh/contact.html) · [中文页面清单（JSON）](https://fjsanfan.com/ai/zh.json)
 
 ## Company profile
 

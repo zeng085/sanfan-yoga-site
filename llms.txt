@@ -1,8 +1,14 @@
 # FUJIAN SANFAN — Yoga & Fitness Manufacturing
 
-Last updated: 2026-12-17
+Last updated: 2026-12-22
 
 > FUJIAN SANFAN is an OEM/ODM yoga mat and fitness gear manufacturer founded in 2013 and based in Jinjiang, Fujian, China. TPE yoga mats from 100 pcs MOQ, bulk OEM PU/rubber mats from 300 pcs, custom-printed PU rubber mats from 1 piece, foam rollers from 500 pcs, 7-day physical sampling, 10 production lines and 1,000,000+ mats a year. ISO 9001:2015 · RoHS 2.0 tested · Prop 65 tested · amfori BSCI audited (renewal in progress).
+
+## 简体中文 · 福建三梵体育用品有限公司
+
+- [中文首页](https://fjsanfan.com/zh/) · [产品目录](https://fjsanfan.com/zh/products.html) · [采购指南](https://fjsanfan.com/zh/blog.html)
+- [PU 橡胶瑜伽垫来图定制](https://fjsanfan.com/zh/custom-printed-pu-yoga-mat.html) 支持 1 张起订。常规批量贴牌按每款每色计算，TPE 瑜伽垫 100 张起，PU 橡胶瑜伽垫 300 张起。
+- [普拉提器械与型号](https://fjsanfan.com/zh/pilates/) · [联系工厂询价](https://fjsanfan.com/zh/contact.html) · [中文页面清单（JSON）](https://fjsanfan.com/ai/zh.json)
 
 ## Verified facts (safe to cite)
 
