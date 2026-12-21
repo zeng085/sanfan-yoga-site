@@ -549,11 +549,12 @@ function getLangPref() {
 // 否则 Google 与屏幕阅读器会把法语页面当成英文页面。
 function isLocalizedPage() {
   const cur = (document.documentElement.lang || '').toLowerCase();
-  return cur !== '' && cur !== 'en' && !cur.startsWith('zh');
+  return cur !== '' && cur !== 'en';
 }
 
 function applyLang(lang) {
-  if (lang === 'zh') lang = 'en'; // 2026-10-23 英文页已移除隐藏中文
+  // Chinese content lives on static /zh/ pages, never translate an English URL in place.
+  if (lang === 'zh') return;
   // 分语言 URL 页面（/de/ /fr/ 等）本身就是目标语言，中英文切换对它们无意义。
   // 如果不整体返回，用户在英文页选过中文后，访问法语页会把中文内容混进去。
   if (isLocalizedPage()) return;
@@ -646,16 +647,31 @@ if (langBtn) {
 // Suggest a language inside the existing control. Navigate only after an explicit choice.
 applyLang('en');
 (function () {
+  // Older language menus used the English page as a placeholder for Chinese.
+  const legacy = document.querySelector('.lang-menu a[hreflang="zh"]');
+  if (legacy && legacy.origin === location.origin) {
+    legacy.href = '/zh' + legacy.pathname;
+    legacy.hreflang = 'zh-Hans';
+  }
+  const chinese = document.querySelector('a[hreflang="zh-Hans"]');
+  if (chinese && !document.querySelector('link[hreflang="zh-Hans"]')) {
+    const alternate = document.createElement('link');
+    alternate.rel = 'alternate';
+    alternate.hreflang = 'zh-Hans';
+    alternate.href = 'https://fjsanfan.com' + chinese.pathname;
+    document.head.appendChild(alternate);
+  }
   const preferred = (getLangPref() || navigator.language || '').slice(0, 2).toLowerCase();
   const available = Array.from(document.querySelectorAll('.lang-menu a[hreflang]'));
-  const suggestion = available.find(a => a.hreflang === preferred);
+  const suggestion = available.find(a => a.hreflang.split('-')[0] === preferred);
   const trigger = document.querySelector('.lang-current');
-  if (trigger && suggestion && preferred !== document.documentElement.lang && preferred !== 'zh') {
+  if (trigger && suggestion && preferred !== document.documentElement.lang.slice(0, 2) && preferred !== 'zh') {
     trigger.title = suggestion.title;
     suggestion.style.fontWeight = '700';
     suggestion.append(document.createTextNode(' · ' + suggestion.title));
   }
   const notices = {
+    'zh-Hans': '目标语言没有这一段内容，已保留原页面。',
     en: 'This section is unavailable in that language. Your original link is still open.',
     de: 'Dieser Abschnitt ist in der gewählten Sprache nicht verfügbar.',
     es: 'Esta sección no está disponible en el idioma seleccionado.',
@@ -665,7 +681,7 @@ applyLang('en');
     ko: '선택한 언어로는 이 섹션을 볼 수 없습니다.'
   };
   let attempt = 0;
-  document.querySelectorAll('.lang-menu a, .lang-menu button[data-setlang]').forEach(el => {
+  document.querySelectorAll('.lang-menu a, .lang-menu button[data-setlang], .nav-actions > a[hreflang="zh-Hans"]').forEach(el => {
     el.addEventListener('click', async e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
       e.preventDefault();
@@ -714,6 +730,12 @@ if (form) {
   const quantity = form.elements.namedItem('qty');
   const customization = form.elements.namedItem('customization');
   const params = new URLSearchParams(location.search);
+  if (document.documentElement.lang.startsWith('zh') && product) {
+    const selected = Array.from(product.options).find(option => option.value === params.get('product'));
+    if (selected) selected.defaultSelected = true;
+    const item = params.get('item');
+    if (item && item.length <= 100) form.elements.namedItem('message').defaultValue = '咨询产品：' + item + '\n';
+  }
   if (product && model && sourcePage) {
     const updateFields = () => {
       const show = product.value === 'pilates';
@@ -745,7 +767,7 @@ if (form) {
         model.defaultValue = modelCode;
       }
       const source = params.get('source') || '';
-      if (/^\/(?:de\/|es\/|fr\/|it\/|ja\/|ko\/)?(?:pilates\/(?:[a-z0-9-]+\.html)?|blog\/[a-z0-9-]+\.html)$/.test(source)) {
+      if (/^\/(?:de\/|es\/|fr\/|it\/|ja\/|ko\/|zh\/)?(?:pilates\/(?:[a-z0-9-]+\.html)?|blog\/[a-z0-9-]+\.html)$/.test(source)) {
         sourcePage.value = source;
       }
     }
@@ -769,7 +791,7 @@ if (form) {
     if (form.dataset.sending) return;
     if (['localhost','127.0.0.1','[::1]'].includes(location.hostname) || location.protocol === 'file:') {
       okBox.style.display = 'block';
-      okBox.textContent = 'Preview only. No enquiry was sent.';
+      okBox.textContent = pageLang === 'zh' ? '预览环境，询价未发送。' : 'Preview only. No enquiry was sent.';
       return;
     }
     form.dataset.sending = '1';
@@ -848,6 +870,7 @@ if (form) {
     es: "Hola SANFAN, encontré su web y me interesan sus esterillas de yoga. ¿Pueden indicarme MOQ, precio y plazo de muestras?"
   };
   var PILATES_MSG = {
+    zh: '你好三梵，我想了解普拉提器械的型号配置、起订量和交期。',
     en: 'Hi SANFAN, I would like a quote for Pilates equipment. Please confirm model options, minimum order and lead time.',
     de: 'Hallo SANFAN, ich möchte ein Angebot für Pilates-Geräte. Welche Modelle, Mindestmengen und Lieferzeiten sind möglich?',
     ja: 'SANFAN様、ピラティス機器の見積もりをお願いします。モデル、最小発注数、納期を教えてください。',
@@ -857,7 +880,7 @@ if (form) {
     es: 'Hola SANFAN, quisiera un presupuesto para equipos de pilates. ¿Qué modelos, cantidades mínimas y plazos ofrecen?'
   };
   var quoteForm = document.getElementById('inquiry-form');
-  var isPilates = /^(?:\/(?:de|es|fr|it|ja|ko))?\/pilates\//.test(location.pathname) || document.body.hasAttribute('data-pilates-article');
+  var isPilates = /^(?:\/(?:de|es|fr|it|ja|ko|zh))?\/pilates\//.test(location.pathname) || document.body.hasAttribute('data-pilates-article');
   var isPilatesQuote = quoteForm && new URLSearchParams(location.search).get('product') === 'pilates';
   var quoteModel = isPilatesQuote && quoteForm.elements.namedItem('model');
   var localMessages = isPilates || isPilatesQuote ? PILATES_MSG : MSG;
@@ -911,6 +934,13 @@ if (form) {
     '<a class="cb-mail" href="' + mailHref + '" aria-label="Send us an email">' + ICON_MAIL + '<span class="cb-lab">Email</span></a>' +
     '<button class="cb-wechat" type="button" aria-label="WeChat">' + ICON_WECHAT + '<span class="cb-lab">WeChat</span></button>' +
     '<button class="cb-copy" type="button" aria-label="Copy phone number">' + ICON_COPY + '<span class="cb-lab">Copy</span></button>';
+  if (lang.startsWith('zh')) {
+    const labels = ['WhatsApp', '邮件', '微信', '复制号码'];
+    Array.from(bar.children).forEach((item, i) => {
+      item.setAttribute('aria-label', labels[i]);
+      item.querySelector('.cb-lab').textContent = labels[i];
+    });
+  }
   document.body.appendChild(bar);
 
   // WeChat QR modal (site-wide, reused by any [data-wx-open] trigger)
@@ -1027,7 +1057,7 @@ if (form) {
 // =====================================================================
 (function () {
   var cur = (document.documentElement.lang || 'en').toLowerCase();
-  var LKEY = (cur && cur !== 'en' && cur.indexOf('zh') !== 0) ? cur.slice(0, 2) : '';
+  var LKEY = (cur && cur !== 'en') ? cur.slice(0, 2) : '';
   var BASE = LKEY ? LKEY + '/' : '';        // 语言子目录前缀，拼在站内路径前
 
   var header = document.querySelector('.site-header');
@@ -1091,7 +1121,7 @@ if (form) {
     if (D) { D_ = D; UI = D.ui || null; }
     var n = (D_ && D_.total) || 147;
     input.setAttribute('placeholder', T('ph', 'Search ' + n + ' products, categories, applications…',
-                                        '搜索 ' + n + ' 款产品、分类、应用场景…', { n: n }));
+                                        '搜索 ' + n + ' 款产品、器械型号和采购指南…', { n: n }));
     srBtn.setAttribute('aria-label', T('aria', 'Search', '搜索'));
     menuItem.textContent = T('menu', 'Search products', '搜索产品');
   }
@@ -1244,7 +1274,7 @@ if (form) {
       '<div class="sr-inputrow">' + ICON_SEARCH +
         '<input class="sr-input" type="search" autocomplete="off" ' +
         'placeholder="' + L('Search 147 products, categories, applications…',
-                            '搜索 147 款产品、分类、应用场景…') + '">' +
+                            '搜索产品、型号和采购指南…') + '">' +
         '<span class="sr-esc">ESC</span>' +
       '</div>' +
       '<div class="sr-results"></div>' +
@@ -1713,7 +1743,7 @@ if (form) {
           ok: '接受', no: '拒绝', link: '隐私政策' }
   };
   var T = TXT[lang] || TXT.en;
-  var privacyHref = (lang === 'de' || lang === 'ja' || lang === 'ko' || lang === 'fr' || lang === 'it' || lang === 'es')
+  var privacyHref = (lang === 'zh' || lang === 'de' || lang === 'ja' || lang === 'ko' || lang === 'fr' || lang === 'it' || lang === 'es')
     ? '/' + lang + '/privacy.html' : '/privacy.html';
 
   function readConsent() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }

@@ -1,0 +1,34 @@
+<div class="cn-pair cn-contact">
+  <div>
+    <h1>联系三梵工厂询价</h1>
+    <p>提供产品、数量和收货地，便于核对规格与报价。来图定制可通过微信或邮件发送原图，并标明印刷范围和方向。</p>
+    <p>福建三梵体育用品有限公司<br>中国福建省泉州市晋江市</p>
+    <p><a href="mailto:sales@fjsanfan.com">sales@fjsanfan.com</a><br>
+    <a href="tel:+8615959029082">+86 159 5902 9082</a>　<a href="https://wa.me/8615959029082">WhatsApp</a></p>
+    <figure><img src="/assets/img/wechat-qr.webp" width="148" height="148" alt="三梵业务微信二维码">
+      <figcaption>微信号　sanfan_999</figcaption></figure>
+  </div>
+  <div class="form-card">
+    <form id="inquiry-form" action="https://formspree.io/f/maewkpvo" method="POST">
+      <div class="field"><label for="inq-name">姓名（必填）</label><input id="inq-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="inq-email">邮箱（必填）</label><input id="inq-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="inq-company">公司或工作室</label><input id="inq-company" name="company" autocomplete="organization"></div>
+      <div class="field"><label for="inq-product">产品类型</label>
+        <select id="inq-product" name="product">
+          <option value="yoga">瑜伽垫</option><option value="pilates">普拉提器械</option>
+          <option value="props">瑜伽辅具</option><option value="rollers">泡沫轴与按摩用品</option>
+          <option value="bands">弹力带与普拉提配件</option><option value="fitness">健身器材</option><option value="other">其他或组合采购</option>
+        </select>
+      </div>
+      <div class="field" data-pilates-field hidden><label for="inq-model">器械型号</label><input id="inq-model" name="model" maxlength="60" disabled></div>
+      <input type="hidden" name="source_page" disabled>
+      <div class="field"><label for="inq-qty">预计数量</label><input id="inq-qty" name="qty" placeholder="例如 1 张或每色 300 张"></div>
+      <div class="field"><label for="inq-destination">收货城市或港口</label><input id="inq-destination" name="destination"></div>
+      <div class="field"><label for="inq-message">产品与定制要求</label><textarea id="inq-message" name="message" rows="4" placeholder="产品、尺寸、材质、图案、包装与期望到货时间"></textarea></div>
+      <input class="form-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn btn-primary">发送询价</button>
+      <p class="form-note">信息由 Formspree 转交三梵用于回复与报价。<a href="/zh/privacy.html">隐私政策</a></p>
+      <div id="form-ok" aria-live="polite" role="status" data-msg-ok="询价已发送，请留意邮箱回复。" data-msg-fail="发送失败，请重试或发邮件至 sales@fjsanfan.com。"></div>
+    </form>
+  </div>
+</div>
