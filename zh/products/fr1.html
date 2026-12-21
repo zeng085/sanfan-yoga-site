@@ -18,8 +18,13 @@
   <link rel="icon" href="/assets/img/logo.webp">
   <link rel="stylesheet" href="/assets/css/styles.css?v20261221">
 
-  <link rel="stylesheet" href="/assets/css/zh.css">
-  <link rel="stylesheet" href="/assets/css/zh-business.css">
+  <!-- The CDN caches assets for seven days. Keep the stable paths as fallbacks. -->
+  <template id="cn-css-fallback">
+    <link rel="stylesheet" href="/assets/css/zh.css">
+    <link rel="stylesheet" href="/assets/css/zh-business.css">
+  </template>
+  <link rel="stylesheet" href="/assets/css/zh.css?v=20261222" onerror="this.onerror=null;this.href=document.getElementById('cn-css-fallback').content.firstElementChild.href">
+  <link rel="stylesheet" href="/assets/css/zh-business.css?v=20261222" onerror="this.onerror=null;this.href=document.getElementById('cn-css-fallback').content.lastElementChild.href">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -183,7 +188,8 @@
   <button class="btn btn-primary" type="button" data-cn-copy="wx">复制微信号</button>
   <a href="/zh/contact.html" data-cn-summary>单独查看二维码 →</a>
 </dialog>
-<script src="/assets/js/zh-business.js"></script>
+<script type="module" src="/assets/js/zh-business.js?v=20261222"></script>
+<script nomodule src="/assets/js/zh-business.js"></script>
 <script src="/assets/js/main.js?v20261221zh"></script>
 </body>
 </html>
