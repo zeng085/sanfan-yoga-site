@@ -1,0 +1,14 @@
+<div class="cn-calculator" hidden>
+<h3>代发单笔收支试算</h3>
+<p>按每单金额填写，单位为元。未填费用按零计算，已含在供货价中的费用不要重复填。</p>
+<div class="cn-fields">
+<label>实际销售额<input type="number" min="0" step="0.01" inputmode="decimal" placeholder="扣除优惠后" required></label>
+<label>单件供货价<input type="number" min="0" step="0.01" inputmode="decimal" placeholder="工厂报价" required></label>
+<label>包装与运费<input type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></label>
+<label>平台费与达人佣金<input type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></label>
+<label>投流与售后预留<input type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></label>
+<label>其他单笔成本<input type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></label>
+</div>
+<output aria-live="polite">填写销售额与供货价，查看单笔结余</output>
+<small>仅在本机试算，结余只扣除已填费用，不代表实际净利润。</small>
+</div>
