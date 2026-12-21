@@ -1,47 +1,25 @@
-<div class="cn-contact">
-  <section class="cn-welcome" id="wechat">
+<section class="cn-contact" id="wechat">
+  <!-- Old quote bookmarks all land at the WeChat card. -->
+  <div class="cn-aliases" aria-hidden="true">
+    <span id="inquiry-form" data-cn-local></span><span id="inq-email"></span><span id="cn-service"></span><span id="cn-channel"></span>
+    <span id="inq-product"></span><span id="inq-model"></span><span id="inq-qty"></span><span id="inq-destination"></span>
+    <span id="inq-message"></span><span id="inq-name"></span><span id="inq-company"></span><span id="form-ok"></span>
+  </div>
+  <div class="cn-welcome">
     <div class="cn-overline">福建三梵体育用品有限公司</div>
-    <h1>微信联系三梵</h1>
-    <p>长按识别或用微信扫一扫。也可以复制微信号，到微信「添加朋友」中搜索。</p>
-    <img src="/assets/img/wechat-qr.webp" width="196" height="234" alt="三梵业务微信二维码，微信号 sanfan_999">
+    <h1>加微信，直接聊采购</h1>
+    <p>一件代发、批量采购、外贸供货或来图定制，都可以直接和我们聊。看中了哪一款？把产品截图发到微信就好。</p>
+    <p data-cn-topic hidden></p>
+    <a href="/zh/privacy.html">隐私政策</a>
+  </div>
+  <div class="cn-wx-card">
+    <div class="cn-code"><img src="/assets/img/wechat-qr.webp" width="261" height="312" alt="三梵业务微信二维码，微信号 sanfan_999"></div>
+    <p>微信扫一扫，或长按保存二维码</p>
     <div class="cn-id">微信号　<b>sanfan_999</b></div>
     <button type="button" class="btn btn-primary" data-cn-copy="wx" hidden>复制微信号</button>
-  </section>
-  <section class="cn-helper">
-    <h2>加微信后，怎么问价？</h2>
-    <p id="inq-email">无需填写邮箱。请先选合作方式，准备产品与数量。外贸询价可隐去客户信息，代发询价只需大致收货地区。</p>
-    <form id="inquiry-form" data-cn-local action="https://formspree.io/f/maewkpvo" method="dialog" hidden>
-      <div class="field"><label for="cn-service">合作方式</label>
-        <select id="cn-service" name="service">
-          <option value="dropship">一件代发 · 抖音与私域</option><option value="bulk">批量采购 · 品牌与场馆</option>
-          <option value="export">外贸供货 · 跨境与商超</option><option value="custom">来图定制 · 样品与其他</option>
-        </select>
-      </div>
-      <div class="field"><label for="cn-channel">渠道或平台</label><input id="cn-channel" name="channel" maxlength="80" placeholder="如 抖音小店、私域团购"></div>
-      <div class="field"><label for="inq-product">想了解什么</label>
-        <select id="inq-product" name="product">
-          <option value="yoga">瑜伽垫</option><option value="pilates">普拉提器械</option>
-          <option value="props">瑜伽辅具</option><option value="rollers">泡沫轴与按摩用品</option>
-          <option value="bands">弹力带与普拉提配件</option><option value="fitness">健身器材</option><option value="other">其他或组合采购</option>
-        </select>
-      </div>
-      <div class="field" data-pilates-field hidden><label for="inq-model">器械型号</label><input id="inq-model" name="model" maxlength="60" placeholder="如 AL 19-F"></div>
-      <div class="cn-fields">
-        <div class="field"><label for="inq-qty">数量</label><input id="inq-qty" name="qty" placeholder="如 1 张" maxlength="40"></div>
-        <div class="field"><label for="inq-destination">收货地区</label><input id="inq-destination" name="destination" placeholder="如 杭州" maxlength="60"></div>
-      </div>
-      <div class="field"><label for="inq-message">产品与要求</label><textarea id="inq-message" name="message" rows="3" placeholder="如 想用自己的画定制一张瑜伽垫" maxlength="700"></textarea></div>
-      <details><summary>补充称呼和单位（选填）</summary>
-        <div class="cn-fields">
-          <div class="field"><label for="inq-name">称呼</label><input id="inq-name" name="name" maxlength="40"></div>
-          <div class="field"><label for="inq-company">公司或工作室</label><input id="inq-company" name="company" maxlength="100"></div>
-        </div>
-      </details>
-      <button type="button" class="btn btn-primary" data-cn-copy="message">复制询价内容</button>
-      <div id="form-ok" role="status" aria-live="polite"></div>
-      <p class="form-note">仅在本机整理，复制后请自行粘贴到微信发送。<a href="/zh/privacy.html">隐私政策</a></p>
-    </form>
-  </section>
-</div>
+  </div>
+</section>
+<!-- Inert legacy URL only. No form or fields are mounted. -->
+<template><form action="https://formspree.io/f/maewkpvo" method="dialog"></form></template>
 <!-- Retain published international targets without rendering them on the Chinese site. -->
 <template lang="en"><a href="mailto:sales@fjsanfan.com">Email</a><a href="tel:+8615959029082">Phone</a><a href="https://wa.me/8615959029082">International chat</a></template>

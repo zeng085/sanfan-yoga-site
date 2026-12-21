@@ -1,81 +1,156 @@
-/* Chinese typography on the shared SANFAN navigation and buyer layout. */
-html[lang="zh-Hans"] { scroll-padding-top: 88px; }
-.cn-skip { position: fixed; top: -6rem; left: 1rem; z-index: 2000; background: white; padding: 12px; }
-.cn-skip:focus { top: 1rem; }
-.lang-menu { min-width: 132px; max-height: 72vh; overflow: auto; }
-.cn-page, .cn-main, .cn-footer { font-family: var(--font); }
-.cn-main { padding-block: 30px 80px; overflow-wrap: anywhere; }
-.cn-main a:not(.btn):not(.cn-card), .cn-footer a { text-underline-offset: 5px; text-decoration: underline; }
-.cn-main a:not(.btn):not(.cn-card) { color: var(--brand-ink); font-weight: 600; }
-.cn-main a:hover { text-decoration: underline; }
-.cn-main h1, .cn-main h2 { font-family: var(--font); line-height: 1.28; letter-spacing: 0; text-wrap: pretty; }
-.cn-main h1 { font-size: clamp(30px, 3.4vw, 52px); margin: 0 0 18px; }
-.cn-main h2 { font-size: clamp(22px, 2vw, 32px); margin: 0 0 22px; }
-.cn-main p, .cn-main ol { max-width: 45em; line-height: 1.9; color: #42564f; margin: 14px 0 22px; }
-.cn-main li + li { margin-top: 10px; }
-.cn-main figure { margin: 0; }
-.cn-main figcaption { font-size: 15px; color: var(--muted); margin: 12px 0; }
-.cn-main video { width: 100%; height: auto; max-height: 540px; border-radius: 14px; background: #142921; }
-.cn-crumb { font-size: 14px; margin: 0 0 clamp(28px,4vw,60px); color: var(--muted); }
-.cn-intro { max-width: 860px; margin-bottom: 32px; }
-.cn-intro p { font-size: clamp(16px,1.35vw,19px); }
-.cn-section { padding-top: clamp(36px,5vw,68px); }
-.cn-section + .cn-section { margin-top: 38px; border-top: 1px solid var(--line); }
-.cn-article { max-width: 770px; margin: auto; }
-.cn-article .cn-section { padding-top: 22px; }
-.cn-article .cn-section + .cn-section { margin-top: 24px; }
-.cn-actions { display: flex; gap: 16px 24px; align-items: center; flex-wrap: wrap; margin: 28px 0; }
-.cn-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 32px 22px; margin: 26px 0; }
-.cn-grid > :only-child { max-width: 480px; }
-.cn-grid img, .cn-pair > img, .cn-feature > img { width: 100%; max-width: 100%; border-radius: 12px; background: var(--paper); object-fit: contain; }
-.cn-grid img { aspect-ratio: 1; height: auto; }
-.cn-card { color: var(--ink); line-height: 1.5; }
-.cn-card strong, .cn-card small { display: block; }
-.cn-card strong { margin: 15px 0 6px; font-size: 18px; }
-.cn-card small { color: var(--muted); font-size: 14px; }
-.cn-feature, .cn-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(30px,5vw,80px); align-items: center; }
-.cn-feature > img { max-height: 550px; aspect-ratio: 1; }
-.cn-feature .cn-intro { margin-bottom: 12px; }
-.cn-main .cn-ref { color: var(--muted); font-size: 14px; }
-.cn-main .spec-table { width: 100%; font-size: 15px; border-collapse: collapse; }
-.cn-main .spec-table th, .cn-main .spec-table td { padding: 13px; text-align: left; border-bottom: 1px solid var(--line); }
-.cn-feature .spec-table th { white-space: nowrap; width: 30%; }
-.cn-scroll { overflow-x: auto; }
-.cn-scroll .spec-table { min-width: 750px; }
-.cn-scroll .spec-table th { width: auto; }
-.cn-scroll tr:target { background: #fcf0ce; }
-.cn-scroll td:last-child { white-space: nowrap; }
-.cn-contact { align-items: start; }
-.cn-contact figure img { height: auto; }
-.cn-contact .field input, .cn-contact .field textarea { font-size: 16px; }
-.cn-main details, .cn-guides li { padding: 20px 0; border-top: 1px solid var(--line); }
-.cn-main summary, .cn-guides a { font-size: 18px; font-weight: 600; cursor: pointer; }
-.cn-guides { list-style: none; padding: 0; }
-.cn-guides p { margin-bottom: 0; }
-.cn-footer { background: #123d34; color: white; padding: 48px 0 104px; font-size: 15px; }
-.cn-footer nav { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 18px 0; }
-.cn-footer a { color: inherit; }
-.hv .hv-hero #hv-title { font-family: var(--font); line-height: 1.18; letter-spacing: 0; font-size: clamp(40px,4.6vw,74px); }
-.hv .hv-hero .hv-lead { line-height: 1.75; max-width: 31em; }
-.hv .cn-main { padding-top: 0; }
-.hv .cn-main h2, .hv .cn-main p { font-family: var(--font); letter-spacing: 0; }
-@media (max-width: 760px) {
-  .cn-main { padding-block: 20px 56px; }
-  .cn-feature, .cn-pair { grid-template-columns: minmax(0,1fr); gap: 20px; }
-  .cn-feature > img { grid-row: 1; max-height: 300px; }
-  .cn-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 14px; }
-  .cn-card strong { font-size: 16px; }
-  .cn-card small, .cn-main figcaption { font-size: 13px; }
-  .cn-crumb { margin-bottom: 22px; }
-  .hv .hv-hero #hv-title { font-size: clamp(30px,7.8vw,40px); }
-  .hv .hv-hero .hv-lead { font-size: 16px; }
-  .hv .hv-hero .hv-hero-grid { padding-top: 24px; }
+/* Shared rhythm and typography for the Simplified Chinese storefront. */
+body {
+  --font:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --ink:#18372f; --brand:#145a47; --brand-ink:#0d3f33; --muted:#61716b;
+  --line:#dfe6e1; --paper:#f5f6f3; --soft:#f0f5f0;
+  --maxw:1380px; --gutter:clamp(28px,6vw,88px); --gap:clamp(36px,4.5vw,68px);
+  font:400 16px/1.75 var(--font); color:var(--ink); background:#fff;
 }
-@media (max-width: 460px) {
-  .nav-actions .btn { font-size: 13px; padding: 10px 12px; }
-  .nav-brand span { font-size: 16px; }
-  .nav-actions { gap: 5px; }
+body [hidden],.cbar,.wx-modal { display:none!important; }
+.container,.site-header > .container.nav { max-width:var(--maxw); padding-inline:var(--gutter); }
+.cn-skip { position:fixed; top:-6rem; left:1rem; z-index:2000; background:white; padding:12px; }
+.cn-skip:focus { top:1rem; }
+:focus-visible { outline:3px solid #b28248; outline-offset:3px; }
+body .btn { font:500 15px/1.45 var(--font); border-radius:8px; padding:13px 24px; justify-content:center; }
+body .btn-primary { background:var(--brand); color:white; }
+body .btn-primary:hover { background:var(--brand-ink); }
+.cn-outline { border-color:#5c746a; background:#ffffff32; }
+.cn-outline:hover { background:#fff; }
+.cn-actions { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; margin-top:28px; }
+.cn-actions:empty { display:none; }
+.cn-actions svg,.cn-routes svg,.nav svg { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; width:20px; height:20px; }
+.site-header { background:#fffffff5; }
+.site-header .nav { height:76px; }
+.site-header .nav-brand { white-space:nowrap; gap:9px; color:var(--brand-ink); }
+.nav-brand .cn-symbol { display:block; width:40px; height:30px; overflow:hidden; position:relative; }
+.cn-symbol img { position:absolute; width:80px; height:80px; max-width:none; top:-18px; left:-23px; }
+@supports (mask-mode:luminance) {
+  .cn-symbol { background:var(--brand); mask:url(/assets/img/logo.webp) -23px -18px/80px 80px no-repeat; mask-mode:luminance; }
+  .cn-symbol img { opacity:0; }
 }
-@media (max-width: 370px) {
-  .nav-actions > .btn { display: none; }
+.nav-brand .cn-wordmark { display:flex; align-items:center; font-size:18px; gap:7px; font-weight:600; }
+.cn-wordmark b { font:800 20px/1 Arial,sans-serif; letter-spacing:-.025em; }
+.site-header .nav-links { gap:clamp(18px,1.95vw,34px); }
+.site-header .nav-links a { font-size:15px; }
+.nav-links a[aria-current] { color:var(--brand); font-weight:600; }
+.nav-links a[aria-current]::after { width:100%; bottom:-9px; }
+.nav-actions .btn { font-size:14px; padding:10px 20px; }
+.lang-menu { min-width:132px; max-height:72vh; overflow:auto; }
+.cn-main { padding-block:24px 86px; overflow-wrap:anywhere; }
+.cn-crumb { color:var(--muted); font-size:14px; margin-bottom:clamp(22px,3vw,44px); }
+.cn-crumb a { margin-right:5px; }
+.cn-main :is(h1,h2,h3),#cn-wx h2 { font-family:var(--font); font-weight:600; line-height:1.42; letter-spacing:.01em; margin:0; text-wrap:balance; }
+.cn-main h1 { font-size:clamp(30px,3vw,44px); margin-bottom:18px; line-height:1.34; }
+.cn-main h2 { font-size:clamp(23px,2.05vw,32px); margin-bottom:22px; }
+.cn-main h3 { font-size:clamp(18px,1.45vw,22px); }
+.cn-main :is(p,ol,ul) { margin:14px 0 20px; color:#475d55; line-height:1.9; max-width:48em; text-wrap:pretty; }
+.cn-main li + li { margin-top:10px; }
+.cn-main ol { padding-left:1.65em; }
+.cn-main li::marker { color:var(--brand); font-weight:600; }
+.cn-main a:not(.btn,.cn-card), .cn-footer a { text-underline-offset:5px; }
+.cn-main a:not(.btn,.cn-card) { color:var(--brand); font-weight:500; }
+.cn-main a:not(.btn,.cn-card):hover,.cn-footer a:hover,.cn-main p a { text-decoration:underline; }
+.cn-intro { max-width:860px; margin-bottom:34px; }
+.cn-intro p { font-size:clamp(16px,1.22vw,18px); }
+.cn-section { margin-top:var(--gap); }
+.cn-section + .cn-section { padding-top:var(--gap); border-top:1px solid var(--line); }
+.cn-section > :last-child { margin-bottom:0; }
+.cn-article { max-width:760px; margin:auto; }
+.cn-article .cn-section { margin-top:32px; }
+.cn-article .cn-section + .cn-section { padding-top:32px; }
+.cn-feature,.cn-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap); align-items:center; }
+.cn-feature > img,.cn-pair > img,.cn-main video { border-radius:16px; background:var(--paper); width:100%; object-fit:contain; }
+.cn-feature > img { aspect-ratio:1.35; max-height:540px; }
+.cn-feature .cn-intro { margin-bottom:16px; }
+.cn-product .cn-feature > img { grid-area:1/1; aspect-ratio:1; }
+.cn-product .cn-feature h1 { font-size:clamp(28px,2.6vw,38px); }
+.cn-main .cn-ref,.cn-main figcaption { font-size:14px; color:var(--muted); line-height:1.65; }
+.cn-main figure { margin:0; }
+.cn-main figcaption { margin-top:10px; }
+.cn-main video { height:auto; max-height:490px; background:#142921; }
+.cn-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px 22px; margin:26px 0; }
+.cn-home .cn-grid,.cn-catalog .cn-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.cn-grid img { width:100%; aspect-ratio:1; object-fit:contain; border-radius:12px; background:var(--paper); }
+.cn-card { display:block; line-height:1.5; color:var(--ink); }
+.cn-card img { box-shadow:0 0 0 1px #233e3210; transition:transform .22s ease; }
+.cn-card strong,.cn-card small { display:block; }
+.cn-card strong { font-weight:600; margin:15px 0 4px; font-size:17px; }
+.cn-card small { color:var(--muted); font-size:14px; }
+.cn-card:hover { color:var(--brand); }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .cn-card:hover img { transform:translateY(-4px); }
+}
+.cn-main .spec-table { width:100%; font-size:15px; border-collapse:collapse; line-height:1.65; }
+.cn-main .spec-table :is(th,td) { padding:12px 16px; text-align:left; border-bottom:1px solid var(--line); }
+.cn-main .spec-table th { width:26%; font-weight:500; background:var(--paper); }
+.cn-scroll { overflow-x:auto; }
+.cn-scroll .spec-table { min-width:750px; }
+.cn-scroll .spec-table th { width:auto; }
+.cn-scroll tr:target { background:#fcf0ce; }
+.cn-scroll td:last-child { white-space:nowrap; }
+.cn-main details,.cn-guides li { padding:20px 0; border-top:1px solid var(--line); }
+.cn-main summary,.cn-guides a { font-size:18px; font-weight:500; cursor:pointer; }
+.cn-main summary { display:flex; align-items:center; justify-content:space-between; gap:15px; list-style:none; }
+.cn-main summary::-webkit-details-marker { display:none; }
+.cn-main summary::after { content:"+"; color:var(--brand); font:400 24px/1 Arial,sans-serif; }
+.cn-main details[open] summary::after { content:"−"; }
+.cn-main ul.cn-guides { list-style:none; padding:0; }
+.cn-guides p,.cn-main details p { margin-bottom:0; }
+.cn-footer { background:#13392f; color:white; padding:48px 0 100px; font-size:15px; }
+.cn-footer strong { font-size:19px; font-weight:500; }
+.cn-footer nav { display:flex; flex-wrap:wrap; gap:12px 28px; margin:22px 0; color:#d5e3dc; }
+@media(max-width:1279px) {
+  .site-header .nav { height:68px; }
+  .site-header .nav-links.open { max-height:calc(100dvh - 128px); overflow:auto; gap:0; padding-inline:var(--gutter); }
+  .nav-links a[aria-current]::after { display:none; }
+}
+@media(max-width:1040px) {
+  body { --gutter:4vw; }
+  .cn-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:840px) {
+  .cn-feature,.cn-pair { grid-template-columns:minmax(0,1fr); gap:24px; }
+  .cn-feature > img { grid-row:1; max-height:310px; }
+  .cn-home .cn-grid,.cn-catalog .cn-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:660px) {
+  body { --gutter:5vw; font-size:15px; }
+  .site-header .nav { height:62px; }
+  .site-header .nav-links.open { top:62px; }
+  .nav-brand .cn-wordmark { font-size:16px; }
+  .cn-wordmark b { font-size:17px; }
+  .site-header .nav-brand { gap:4px; }
+  .cn-symbol { transform:scale(.82); margin-left:-4px; }
+  .nav-actions { gap:4px; }
+  .nav-actions .btn { padding:9px 12px; font-size:13px; }
+  .cn-main { padding-block:16px 56px; }
+  .cn-main h1,.cn-product .cn-feature h1 { font-size:26px; margin-bottom:12px; }
+  .cn-main h2 { font-size:21px; margin-bottom:16px; }
+  .cn-main summary,.cn-guides a,.cn-intro p { font-size:16px; }
+  .cn-main .cn-crumb { margin-bottom:20px; font-size:13px; }
+  .cn-feature > img { max-height:260px; }
+  .cn-product .cn-feature > img { background:white; }
+  .cn-actions { gap:14px; margin-top:22px; }
+  .cn-grid,.cn-home .cn-grid,.cn-catalog .cn-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 14px; margin-top:20px; }
+  .cn-card strong { font-size:15px; margin:10px 0 4px; }
+  .cn-card small,.cn-main figcaption { font-size:13px; }
+  .cn-main .spec-table :is(th,td) { font-size:14px; padding:10px; }
+  .cn-footer nav { gap:12px 20px; }
+}
+
+/* Keep every model link, photo and WeChat action in view on narrow screens. */
+@media(max-width:760px) {
+  .cn-scroll .spec-table { display:block; min-width:0; }
+  .cn-scroll thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .cn-scroll tbody { display:grid; gap:14px; }
+  .cn-scroll tbody tr { display:grid; grid-template-columns:1fr auto; padding:14px 16px; border:1px solid var(--line); border-radius:12px; }
+  .cn-scroll .spec-table :is(th,td) { border:0; padding:4px 0; background:none; }
+  .cn-scroll .spec-table th { grid-area:1/1; align-self:center; font-size:16px; font-weight:600; }
+  .cn-scroll td:not(:last-child) { display:grid; grid-column:1/-1; grid-template-columns:5em 1fr; }
+  .cn-scroll td::before { color:var(--muted); }
+  .cn-scroll td:nth-child(2)::before { content:"材料"; }
+  .cn-scroll td:nth-child(3)::before { content:"包装尺寸"; }
+  .cn-scroll td:nth-child(4)::before { content:"毛重"; }
+  .cn-scroll td:last-child { grid-area:1/2; }
+  .cn-scroll td:last-child a:last-child { display:inline-block; padding:7px 10px; color:white; background:var(--brand); border-radius:6px; }
 }

@@ -88,16 +88,15 @@ def nav(path):
             if path in services:
                 dest = 'products.html'
             langs.append(f'<a href="/{dest}" hreflang="{code}" title="{label}">{label}</a>')
-    return '''<header class="site-header">
+    header = '''<header class="site-header">
   <div class="container nav">
-    <a href="/zh/" class="nav-brand"><img src="/assets/img/logo.webp" width="500" height="500" alt="">
-      <span>三梵 <b class="accent">SANFAN</b></span></a>
+    <a href="/zh/" class="nav-brand"><span class="cn-symbol"><img src="/assets/img/logo.webp" width="500" height="500" alt=""></span>
+      <span class="cn-wordmark"><b>SANFAN</b> 三梵</span></a>
     <nav class="nav-links" aria-label="主导航">
-      <a href="/zh/">首页</a><a href="/zh/dropshipping.html">一件代发</a>
+      <a href="/zh/">首页</a><a href="/zh/products.html">产品目录</a><a href="/zh/dropshipping.html">一件代发</a>
       <a href="/zh/wholesale.html">批量采购</a><a href="/zh/export-supply.html">外贸供货</a>
-      <a href="/zh/products.html">产品目录</a><a href="/zh/pilates/">普拉提器械</a>
+      <a href="/zh/pilates/">普拉提器械</a>
       <a href="/zh/custom-printed-pu-yoga-mat.html">来图定制</a>
-      <a href="/zh/about.html">工厂介绍</a><a href="/zh/blog.html">采购指南</a><a href="/zh/faq.html">常见问题</a>
     </nav>
     <div class="nav-actions">
       <div class="lang-switch">
@@ -109,12 +108,15 @@ def nav(path):
     <button class="menu-toggle" aria-label="主菜单">☰</button>
   </div>
 </header>'''
+    active = CATALOG if path.startswith('products/') else 'pilates/' if path.startswith('pilates/') else path
+    return header.replace(f'<a href="/zh/{active}">', f'<a aria-current="page" href="/zh/{active}">')
 
 
 FOOT = '''<footer class="cn-footer">
   <div class="container">
     <strong>福建三梵体育用品有限公司</strong>
     <nav aria-label="网站信息">
+      <a href="/zh/about.html">工厂介绍</a><a href="/zh/blog.html">采购指南</a><a href="/zh/faq.html">常见问题</a>
       <a href="/zh/factory-capabilities.html">生产能力</a><a href="/zh/materials.html">材质对比</a>
       <a href="/zh/applications/">采购场景</a><a href="/zh/contact.html">联系我们</a>
       <a href="/zh/privacy.html">隐私政策</a><a href="/zh/impressum.html">企业信息</a>
@@ -128,6 +130,13 @@ FOOT = '''<footer class="cn-footer">
 def page(path, title, desc, body, img='assets/img/home/hero-v4.webp', parent=None, entity=None):
     assert (path in english or path in services) and path not in pages and title not in pages.values(), path
     pages[path] = title
+    layout = 'cn-home' if not path else 'cn-page'
+    if path in services:
+        layout += ' cn-service'
+    elif path.startswith('products/'):
+        layout += ' cn-product'
+    elif path == CATALOG:
+        layout += ' cn-catalog'
     url = HOST + '/zh/' + path
     display = e(title + ' | ' + BRAND)
     crumbs = [('', '首页')]
@@ -179,10 +188,10 @@ def page(path, title, desc, body, img='assets/img/home/hero-v4.webp', parent=Non
   <link rel="stylesheet" href="/assets/css/zh-business.css">
   <script type="application/ld+json">{schema}</script>
 </head>
-<body class="{'home-v2' if not path else 'cn-page'}">
+<body class="{layout}">
 <a href="#main" class="cn-skip">跳至正文</a>
 {nav(path)}
-<main id="main" class="{'hv' if not path else 'container cn-main'}">
+<main id="main" class="{'cn-landing' if not path else 'container cn-main'}">
 {body}
 </main>
 {FOOT}
@@ -192,11 +201,11 @@ def page(path, title, desc, body, img='assets/img/home/hero-v4.webp', parent=Non
 </div>
 <dialog id="cn-wx" aria-labelledby="cn-wx-label">
   <button type="button" class="cn-close" aria-label="关闭">×</button>
-  <h2 id="cn-wx-label">微信咨询三梵</h2>
-  <img src="/assets/img/wechat-qr.webp" loading="lazy" width="188" height="225" alt="三梵业务微信二维码">
-  <p>微信扫一扫，或在微信中搜索 <b>sanfan_999</b></p>
+  <h2 id="cn-wx-label">加微信聊采购</h2>
+  <div class="cn-code"><img src="/assets/img/wechat-qr.webp" width="261" height="312" alt="三梵业务微信二维码"></div>
+  <p>微信扫一扫，或长按保存二维码<br>微信号　<b>sanfan_999</b></p>
   <button class="btn btn-primary" type="button" data-cn-copy="wx">复制微信号</button>
-  <a href="/zh/contact.html" data-cn-summary>整理询价内容 →</a>
+  <a href="/zh/contact.html" data-cn-summary>单独查看二维码 →</a>
 </dialog>
 <script src="/assets/js/zh-business.js"></script>
 <script src="/assets/js/main.js?v20261221zh"></script>
@@ -225,10 +234,11 @@ def faq(pairs):
 
 def home():
     desc = '福建三梵瑜伽垫工厂使用聚水潭对接多平台订单，云仓备货，为抖音小店、私域团购提供无需囤货的一件代发，为品牌商、外贸公司、亚马逊卖家、海外批发商、经销商和商超提供批量采购、贴牌定制与出口供货。'
-    hero = (directory/'home.html').read_text()
+    hero, more = (directory/'home.html').read_text().split('<nav class="cn-choices"', 1)
     body = section('按品类选产品', '<p>目录展示工厂可供产品，具体云仓代发款式和可发数量请先咨询。</p>'+catalog_grid())
+    body += '<nav class="cn-choices"' + more
     body += section('从图稿到成品', '<div class="cn-pair">'+video('pu-yoga-mat-latex-printing','车间实拍 · PU 瑜伽垫乳胶印')+
-                    '<div><p>'+desc+'</p><p>先看成品构图，再比较工艺和起订量。准备好尺寸、图案和收货地，就可以向工厂询价。</p>'+
+                    '<div><p>从照片、插画到品牌标志和体位线，标准 PU 橡胶瑜伽垫一张起印。</p><p>先看成品构图，再比较工艺和起订量。准备好尺寸、图案和收货地，就可以向工厂询价。</p>'+
                     link(PRINT, '查看定制流程 →')+'　'+link('factory-capabilities.html', '走进工厂 →')+'</div></div>')
     body += section('采购常见问题', faq(trade_questions+questions[:4])+link('blog.html', '查看采购指南 →'))
     page('', '瑜伽垫云仓一件代发、批量采购与外贸供货工厂', desc, hero+'<div class="container cn-main">'+body+'</div>', 'assets/img/home/step-stock-v2.webp')
@@ -283,8 +293,8 @@ def information():
     title = '隐私政策'
     desc = '福建三梵体育用品有限公司负责本网站的运营与询价信息处理。如需查询或处理个人信息，请通过微信 sanfan_999 联系我们。'
     body = intro(title,desc)
-    body += section('询价信息','<p>中文版询价单仅在浏览器内生成，点击复制后由你在微信中发送。请勿填入终端买家的姓名、电话和详细地址。你在微信中主动发来的需求用于答复咨询及准备报价。我们不出售、出租或交易个人信息，也不与广告网络分享这些信息。</p>')
-    body += section('访问统计和本地存储','<p>只有选择接受后才加载 Google Analytics 4，以了解页面使用情况。拒绝统计仍可正常使用网站。本地存储保存统计选择，语言偏好保存在本地及 Cookie 中。询价过程中，当前标签页可能短暂保存产品、来源路径、规格和数量，供表单一次性读取，五分钟后忽略。可通过浏览器清除网站数据。</p>')
+    body += section('询价信息','<p>中文版通过微信直接沟通。请勿发送终端买家的姓名、电话和详细地址。你在微信中主动发来的需求用于答复咨询及准备报价。我们不出售、出租或交易个人信息，也不与广告网络分享这些信息。</p>')
+    body += section('访问统计和本地存储','<p>只有选择接受后才加载 Google Analytics 4，以了解页面使用情况。拒绝统计仍可正常使用网站。本地存储保存统计选择，语言偏好保存在本地及 Cookie 中。可通过浏览器清除网站数据。</p>')
     body += section('托管与数据请求','<p>美国 Vercel 提供静态网站托管，为页面交付、安全及排错处理访问时间、请求文件和 IP 地址。在 GDPR 适用时，可联系公司申请访问、更正、删除、限制处理、反对处理或转移数据，也可向所在地监管机构投诉。</p>'+link('impressum.html','企业信息与联系方式 →'))
     page('privacy.html',title,desc,body)
     title = '网站运营与企业信息'
@@ -292,7 +302,7 @@ def information():
     body = intro(title,desc)+section('联系地址','<p>No. 8 Haiguang Road, Yuejin Industrial Zone, Xibin Town, Jinjiang, Quanzhou, Fujian, China</p>'+link(CONTACT,'联系我们 →'))
     body += section('采购说明','<p>供应情况、规格、交期和价格以具体询价和双方书面确认为准。</p>')
     page('impressum.html',title,desc,body)
-    page(CONTACT,'微信联系三梵工厂','选择一件代发、批量采购或外贸供货，整理产品规格、数量和交货要求，用微信联系福建三梵询价。',
+    page(CONTACT,'微信联系三梵工厂','扫码添加福建三梵业务微信 sanfan_999，直接咨询一件代发、批量采购、外贸供货和来图定制。',
          (directory/'contact.html').read_text(),factory)
 
 
@@ -431,7 +441,7 @@ def pilates():
                 detail = hub+anchor+'.html'
                 label = link(detail,code) if detail in english else e(code)
                 inquiry = CONTACT+'?'+urlencode({'product':'pilates','model':code,'source':'/zh/'+path})
-                rows.append(f'<tr id="{anchor}"><th scope="row">{label}</th><td>{material}</td><td>{e(pack)}</td><td>{e(weight)}</td><td><a href="{photo}">看原图</a> · {link(inquiry,"询价")}</td></tr>')
+                rows.append(f'<tr id="{anchor}"><th scope="row">{label}</th><td>{material}</td><td>{e(pack)}</td><td>{e(weight)}</td><td><a href="{photo}">看原图</a> · {link(inquiry,"微信询价")}</td></tr>')
                 if detail in english:
                     summary = f'{code}，目录材质为{material}，包装规格 {pack}，毛重 {weight}。'+desc
                     copy = feature(code+' · '+name,summary,photo.lstrip('/'),quote(name,'pilates',code)+link(path+'#'+anchor,'比较同系列 →'))
