@@ -119,11 +119,11 @@ def fix_cta(dry=False):
 LINE_FIX = {
     '': [  # EN（外加同页中文块）
         ('with 5 production lines covering foaming, cutting, printing and packing under one roof.',
-         'with 10 production lines covering foaming, cutting, printing and packing under one roof '
-         '— about 1,000,000 mats a year.'),
+         'with 10 production lines across three owned plants for foaming, cutting, printing and packing '
+         '— annual capacity of 1,000,000+ yoga mats.'),
         ('12,000 平方米的垂直整合厂区，5 条产线，发泡、裁切、印刷、包装都在同一个屋顶下完成。',
-         '12,000 平方米的垂直整合厂区，10 条产线，发泡、裁切、印刷、包装都在同一个屋顶下完成，'
-         '年产约 100 万片。'),
+         '三座自有工厂，厂房总面积 10,690 平方米，10 条产线覆盖发泡、裁切、印刷和包装，'
+         '瑜伽垫年产能 100 万张以上。'),
     ],
     'de/': [
         ('mit fünf Produktionslinien', 'mit zehn Produktionslinien'),

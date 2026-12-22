@@ -19,7 +19,7 @@
   "Price band at factory gate": "Preisspanne ab Werk",
   "Availability from our factory": "Verfügbarkeit ab Werk",
   "Yes, on request — and we will tell you when it is the wrong call.": "Ja, auf Anfrage – und wir sagen Ihnen, wenn es die falsche Entscheidung ist.",
-  "Yes, it is our highest-volume line, running on five dedicated production lines.": "Ja, es handelt sich um unsere umsatzstärkste Produktreihe, die auf fünf eigens dafür vorgesehenen Produktionslinien hergestellt wird."
+  "Yes, it is our highest-volume line, running on five of our ten production lines.": "Ja, es handelt sich um unsere umsatzstärkste Produktreihe, die auf fünf unserer zehn Produktionslinien hergestellt wird."
  },
  "ja": {
   "Yoga mats: PVC vs TPE compared": "ヨガマット：PVCとTPEの比較",
@@ -41,7 +41,7 @@
   "Price band at factory gate": "工場出荷価格帯",
   "Availability from our factory": "当社工場からの出荷可能状況",
   "Yes, on request — and we will tell you when it is the wrong call.": "はい、ご要望があれば対応いたします。ただし、それが誤った判断である場合は、その旨をお伝えします。",
-  "Yes, it is our highest-volume line, running on five dedicated production lines.": "はい、これは当社の最も生産量の多い製品ラインであり、5つの専用生産ラインで稼働しています。"
+  "Yes, it is our highest-volume line, running on five of our ten production lines.": "はい、これは当社の最も生産量の多い製品ラインであり、全10本の生産ラインのうち5本を使用しています。"
  },
  "ko": {
   "Yoga mats: PVC vs TPE compared": "요가 매트: PVC 대 TPE 비교",
@@ -63,7 +63,7 @@
   "Price band at factory gate": "공장 출하 가격대",
   "Availability from our factory": "당사 공장에서의 재고 현황",
   "Yes, on request — and we will tell you when it is the wrong call.": "네, 요청하시면 해드립니다. 그리고 그 결정이 잘못된 것이라면 저희가 알려드리겠습니다.",
-  "Yes, it is our highest-volume line, running on five dedicated production lines.": "네, 이 제품은 5개의 전용 생산 라인에서 가동되는 당사의 최대 판매량을 기록하는 제품군입니다."
+  "Yes, it is our highest-volume line, running on five of our ten production lines.": "네, 이 제품은 전체 생산 라인 10개 중 5개에서 생산하는 당사의 최대 판매량을 기록하는 제품군입니다."
  },
  "fr": {
   "Yoga mats: PVC vs TPE compared": "Tapis de yoga : comparaison entre PVC et TPE",
@@ -85,7 +85,7 @@
   "Price band at factory gate": "Fourchette de prix départ usine",
   "Availability from our factory": "Disponibilité depuis notre usine",
   "Yes, on request — and we will tell you when it is the wrong call.": "Oui, sur demande — et nous vous dirons si ce n’est pas la bonne décision.",
-  "Yes, it is our highest-volume line, running on five dedicated production lines.": "Oui, il s'agit de notre gamme la plus vendue, fabriquée sur cinq lignes de production dédiées."
+  "Yes, it is our highest-volume line, running on five of our ten production lines.": "Oui, il s'agit de notre gamme la plus vendue, fabriquée sur cinq de nos dix lignes de production."
  },
  "it": {
   "Yoga mats: PVC vs TPE compared": "Tappetini da yoga: confronto tra PVC e TPE",
@@ -107,7 +107,7 @@
   "Price band at factory gate": "Fascia di prezzo franco fabbrica",
   "Availability from our factory": "Disponibilità dal nostro stabilimento",
   "Yes, on request — and we will tell you when it is the wrong call.": "Sì, su richiesta — e ti diremo quando non è la scelta giusta.",
-  "Yes, it is our highest-volume line, running on five dedicated production lines.": "Sì, è la nostra linea con il volume di produzione più elevato, gestita su cinque linee di produzione dedicate."
+  "Yes, it is our highest-volume line, running on five of our ten production lines.": "Sì, è la nostra linea con il volume di produzione più elevato, gestita su cinque delle nostre dieci linee di produzione."
  },
  "es": {
   "Yoga mats: PVC vs TPE compared": "Esterillas de yoga: comparación entre PVC y TPE",
@@ -129,6 +129,6 @@
   "Price band at factory gate": "Rango de precios en fábrica",
   "Availability from our factory": "Disponibilidad desde nuestra fábrica",
   "Yes, on request — and we will tell you when it is the wrong call.": "Sí, si lo solicitas; y te diremos cuándo no es la decisión adecuada.",
-  "Yes, it is our highest-volume line, running on five dedicated production lines.": "Sí, es nuestra línea de mayor volumen, que se fabrica en cinco líneas de producción específicas."
+  "Yes, it is our highest-volume line, running on five of our ten production lines.": "Sí, es nuestra línea de mayor volumen, que se fabrica en cinco de nuestras diez líneas de producción."
  }
 }

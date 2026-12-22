@@ -78,8 +78,8 @@ ROWS = [
         "best_zh": "常规练习、环保定位品牌、酒店与瑜伽馆的走量款",
         "band": 2,
         "how_en": "Single or double layer, widths 61–90 cm, closed-cell and odour-free. "
-                  "Our highest-volume line — 5 lines dedicated to it.",
-        "how_zh": "单层或双层，宽度 61–90 cm，闭孔无异味。我们产能最大的产品线，专设 5 条产线。",
+                  "TPE is our highest-volume material, with 5 of our 10 production lines dedicated to it.",
+        "how_zh": "单层或双层，宽度 61–90 cm，闭孔无异味。TPE 是产量最大的材料，10 条产线中有 5 条为 TPE 专线。",
     },
     {
         "n_en": "PVC", "n_zh": "PVC",

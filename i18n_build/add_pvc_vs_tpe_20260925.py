@@ -93,8 +93,8 @@ ROWS = [
         ("Availability from our factory", "我们工厂能否供应"),
         ("Yes, on request — and we will tell you when it is the wrong call.",
          "可以，按需生产 —— 但如果这是错的选择，我们会直说。"),
-        ("Yes, it is our highest-volume line, running on five dedicated production lines.",
-         "可以 —— 这是我们产能最大的产品线，专设 5 条产线在跑。"),
+        ("Yes, it is our highest-volume line, running on five of our ten production lines.",
+         "可以 —— 这是我们产能最大的产品线，10 条产线中有 5 条为 TPE 专线。"),
     ),
 ]
 

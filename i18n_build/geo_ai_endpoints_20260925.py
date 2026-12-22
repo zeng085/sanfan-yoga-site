@@ -236,10 +236,11 @@ def build_llms_full() -> str:
     )
     A(
         "- Business model: OEM, ODM and private label. Vertically integrated factory — "
-        "R&D, foaming, cutting, molding, printing and QC all under one roof. Not a trading company."
+        "R&D, foaming, cutting, molding, printing and QC all across our three plants. Not a trading company."
     )
-    A("- Workforce: 600+ workers")
-    A("- Capacity: 10 production lines, about 1,000,000 yoga mats per year (5 of the 10 are dedicated TPE lines)")
+    A("- Workforce: 85 employees")
+    A("- Workshop space: 10,690 m² across three owned plants (two TPE, one PU/rubber), 6 foaming machines")
+    A("- Capacity: 10 production lines, annual capacity of 1,000,000+ yoga mats (5 of the 10 are dedicated TPE lines)")
     A(f"- Contact: WhatsApp +86 15959029082, email zenglinggun@gmail.com")
     A("")
 
@@ -494,7 +495,8 @@ def build_summary() -> dict:
             "TPE yoga mats from 100 pcs MOQ per design and color",
             "Physical sample with your logo, color and packaging in 7 days",
             "Vertically integrated factory — R&D, foaming, cutting, molding, printing and QC in-house",
-            "10 production lines, about 1,000,000 yoga mats per year",
+            "10 production lines, annual capacity of 1,000,000+ yoga mats",
+            "Three owned plants, 10,690 m² of workshop space, 6 foaming machines and 85 employees",
             "147 products across 10 lines, plus 41 wooden Pilates studio models",
             "REACH, CA Prop 65, 6P/7P free, ISO 9001 and BSCI audited",
             "OEM, ODM and private label with full packaging customization",

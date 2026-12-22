@@ -25,7 +25,7 @@ DIRS = ["", "de", "ja", "ko", "fr", "it", "es"]
 BASE = "https://fjsanfan.com"
 F = {
     "name": "FUJIAN SANFAN Sports Products Co., Ltd.",
-    "name_cn": "福建三梵体育用品有限公司",
+    "name_cn": "福建三梵体育用品实业有限公司",
     "addr": "No. 8 Haiguang Road, Yuejin Industrial Zone, Xibin Town, Jinjiang, Quanzhou, Fujian, China",
     "email": "zenglinggun@gmail.com",
     "wa": "+86 15959029082",

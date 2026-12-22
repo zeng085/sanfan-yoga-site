@@ -11,7 +11,7 @@ from urllib.parse import urlencode
 from content import guides, categories, uses, apparatus, questions, details, services, trade_questions
 
 HOST = 'https://fjsanfan.com'
-COMPANY = '福建三梵体育用品有限公司'
+COMPANY = '福建三梵体育用品实业有限公司'
 BRAND = '福建三梵 SANFAN'
 PRINT = 'custom-printed-pu-yoga-mat.html'
 CONTACT = 'contact.html'
@@ -26,7 +26,20 @@ languages = {'en': 'English', 'de': 'Deutsch', 'ja': '日本語', 'ko': '한국�
 sitemap = Path('sitemap.xml').read_text()
 published = {item.findtext('{*}loc').removeprefix(HOST + '/') for item in ET.fromstring(sitemap)}
 english = {path for path in published if not re.match(r'^[a-z]{2}/', path)}
+# Published separately in English. Its URL and sitemap cluster must stay independent.
+english_only = {'blog/pilates-reformer-maintenance-checklist-studios.html'}
 pages = {}
+ADDRESS = '福建省泉州市晋江市西滨镇跃进工业区海光路 8 号'
+FACTS = (f'{COMPANY}成立于 2013 年，位于{ADDRESS}。'
+         '三座自有工厂的厂房总面积为 10,690 平方米，员工 85 人。两座工厂专做 TPE 垫，一座生产 PU 和橡胶垫。'
+         '三座工厂共配备 6 台发泡机、10 条生产线，瑜伽垫年产能 100 万张以上。')
+FACTORY_QA = [('三梵在哪里生产瑜伽垫？', FACTS)]
+TERMS = ('常规批量贴牌按每款每色计算，TPE 瑜伽垫 100 张起，PU 橡胶垫 300 张起。'
+         '标准 PU 橡胶垫来图印刷 1 张起，常规项目实物打样约 7 天，具体以图稿、材料及工艺确认为准。')
+FEATURED = {'ym1', 'ym2', 'ym3', 'ym4', 'ym5', 'ym6', 'ym7', 'rb1',
+            'oil-painting-style-yoga-mat', 'pu-rubber-yoga-mat-with-alignment-lines',
+            'marble-print-pu-rubber-yoga-mat', 'dual-color-tpe-yoga-mat'}
+
 directory = Path(__file__).parent
 
 
@@ -114,7 +127,7 @@ def nav(path):
 
 FOOT = '''<footer class="cn-footer">
   <div class="container">
-    <strong>福建三梵体育用品有限公司</strong>
+    <strong>福建三梵体育用品实业有限公司</strong>
     <nav aria-label="网站信息">
       <a href="/zh/about.html">工厂介绍</a><a href="/zh/blog.html">采购指南</a><a href="/zh/faq.html">常见问题</a>
       <a href="/zh/factory-capabilities.html">生产能力</a><a href="/zh/materials.html">材质对比</a>
@@ -149,8 +162,10 @@ def page(path, title, desc, body, img='assets/img/home/hero-v4.webp', parent=Non
     company = {'@type': 'Organization', '@id': ORG, 'name': COMPANY,
                'alternateName': ['SANFAN', 'FUJIAN SANFAN Sports Products Co., Ltd.'],
                'url': HOST+'/', 'logo': HOST+'/assets/img/logo.webp', 'foundingDate': '2013',
+               'numberOfEmployees': {'@type': 'QuantitativeValue', 'value': 85, 'minValue': 85},
                'email': 'sales@fjsanfan.com', 'telephone': '+8615959029082',
                'address': {'@type': 'PostalAddress', 'addressLocality': '晋江市',
+                           'streetAddress': '西滨镇跃进工业区海光路 8 号',
                            'addressRegion': '福建省', 'addressCountry': 'CN'}}
     current = {'@type': 'WebPage', 'name': title, 'url': url, 'inLanguage': 'zh-Hans',
                'description': desc, 'publisher': {'@id': ORG}, 'image': HOST+'/'+img}
@@ -159,7 +174,14 @@ def page(path, title, desc, body, img='assets/img/home/hero-v4.webp', parent=Non
     trail = {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i, 'name': name, 'item': HOST + '/zh/' + ref}
         for i, (ref, name) in enumerate(crumbs, 1)]}
-    schema = json.dumps({'@context': 'https://schema.org', '@graph': [company, current, trail]},
+    # Only mark up questions rendered by faq() in this page's HTML.
+    graph = [company, current, trail]
+    items = re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', body)
+    if items:
+        graph.append({'@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': plain(q),
+             'acceptedAnswer': {'@type': 'Answer', 'text': plain(a)}} for q, a in items]})
+    schema = json.dumps({'@context': 'https://schema.org', '@graph': graph},
                         ensure_ascii=False, indent=2).replace('</', '<\\/')
     styles = ''
     if not path:
@@ -246,7 +268,7 @@ def home():
     body += section('从图稿到成品', '<div class="cn-pair">'+video('pu-yoga-mat-latex-printing','车间实拍 · PU 瑜伽垫乳胶印')+
                     '<div><p>从照片、插画到品牌标志和体位线，标准 PU 橡胶瑜伽垫一张起印。</p><p>先看成品构图，再比较工艺和起订量。准备好尺寸、图案和收货地，就可以向工厂询价。</p>'+
                     link(PRINT, '查看定制流程 →')+'　'+link('factory-capabilities.html', '走进工厂 →')+'</div></div>')
-    body += section('采购常见问题', faq(trade_questions+questions[:4])+link('blog.html', '查看采购指南 →'))
+    body += section('采购常见问题', faq(FACTORY_QA+trade_questions+questions[:4])+link('blog.html', '查看采购指南 →'))
     page('', '瑜伽垫云仓一件代发、批量采购与外贸供货工厂', desc, hero+'<div class="container cn-main">'+body+'</div>', 'assets/img/home/step-stock-v2.webp')
 
 
@@ -278,18 +300,20 @@ def information():
     factory = 'assets/img/home/factory-building-sign.webp'
     desc = '三梵于 2013 年在福建晋江成立，提供瑜伽垫、瑜伽辅具、泡沫轴、弹力带及健身器材的 OEM、ODM 和自有品牌定制服务。'
     body = feature(COMPANY, desc, factory, link('factory-capabilities.html','查看生产与打样流程','btn btn-primary'))
-    body += section('晋江生产基地','<p>三梵拥有 10 条生产线，瑜伽垫年产能超过 100 万张。品牌可提供图稿和规格，馆店也可从现有垫型开始，逐步确定材质、配色和包装。</p>'+video('sanfan-promo-30s','福建三梵 · 工厂与产品实拍'))
+    body += section('晋江生产基地','<p>'+FACTS+'</p><p>三梵提供 TPE、PU、天然橡胶、软木、麂皮绒瑜伽垫的 OEM、ODM 与贴牌定制。'+TERMS+'</p><p>品牌可提供图稿和规格，馆店也可从现有垫型开始，逐步确定材质、配色和包装。</p>'+video('sanfan-promo-30s','福建三梵 · 工厂与产品实拍'))
     body += section('从哪一步开始？',faq(questions[1:5])+link(CONTACT,'联系工厂 →'))
     page('about.html',COMPANY,desc,body,factory)
     title = '瑜伽垫生产与打样流程'
     desc = '从发泡、切片和表面纹理到印刷、包装，各类垫的生产路线不同。三梵以确认过的材料、工艺和样品作为量产核对依据。'
     steps = [('foaming','发泡 · 核对材料与密度'),('slicing','切片 · 检查厚度'),('embossing','压纹 · 确认表面纹理'),('printing-v2','印刷 · 对照图稿'),('stock-v2','备货 · 按规格分批')]
-    body = intro(title,desc)+grid(f'<figure>{image("assets/img/home/step-"+slug+".webp",label)}<figcaption>{label}</figcaption></figure>' for slug,label in steps)
+    body = intro(title,desc)+'<p>'+FACTS+'</p>'+grid(f'<figure>{image("assets/img/home/step-"+slug+".webp",label)}<figcaption>{label}</figcaption></figure>' for slug,label in steps)
+    body += section('跟着镜头看工厂', video('sanfan-factory-tour', '工厂实拍 · 从图稿、片材加工到卷垫包装，2 分 55 秒'))
     body += section('如何验样', '<p>先看电子稿的图案位置，再在实物上核对厚度、尺寸和手感。标记通过的样品、日期和图稿版本，批量下单时同时核对包装方式及出货安排。</p>'+link('blog/vet-factory.html','查看验厂要点 →'))
+    body += section('生产与打样常见问题', faq([('瑜伽垫如何起订，打样需要多久？', TERMS), questions[5]]))
     page('factory-capabilities.html',title,desc,body,'assets/img/home/step-slicing.webp')
     title = '瑜伽垫与器材采购常见问题'
     desc = '了解三梵来图定制、批量起订、打样周期、图稿要求、检测资料与普拉提器械配置。'
-    page('faq.html',title,desc,intro(title,desc)+faq(trade_questions+questions)+section('还有具体问题？',link(CONTACT,'咨询工厂','btn btn-primary')))
+    page('faq.html',title,desc,intro(title,desc)+faq(FACTORY_QA+trade_questions+questions)+section('还有具体问题？',link(CONTACT,'咨询工厂','btn btn-primary')))
     title = '瑜伽垫材质对比'
     desc = '根据练习环境、重量和印花需求，比较 TPE、PU 橡胶、麂皮绒与软木垫，再选择尺寸与厚度。'
     body = intro(title,desc)
@@ -297,7 +321,7 @@ def information():
         body += section(cat['zh'],'<p>'+categories[cat['k']][1]+'</p>'+link(cat['k']+'.html','查看'+cat['zh']+' →'))
     page('materials.html',title,desc,body)
     title = '隐私政策'
-    desc = '福建三梵体育用品有限公司负责本网站的运营与询价信息处理。如需查询或处理个人信息，请通过微信 sanfan_999 联系我们。'
+    desc = '福建三梵体育用品实业有限公司负责本网站的运营与询价信息处理。如需查询或处理个人信息，请通过微信 sanfan_999 联系我们。'
     body = intro(title,desc)
     body += section('询价信息','<p>中文版通过微信直接沟通。请勿发送终端买家的姓名、电话和详细地址。你在微信中主动发来的需求用于答复咨询及准备报价。我们不出售、出租或交易个人信息，也不与广告网络分享这些信息。</p>')
     body += section('访问统计和本地存储','<p>只有选择接受后才加载 Google Analytics 4，以了解页面使用情况。拒绝统计仍可正常使用网站。本地存储保存统计选择，语言偏好保存在本地及 Cookie 中。可通过浏览器清除网站数据。</p>')
@@ -367,6 +391,7 @@ def specs(product):
 def catalog():
     desc = f'按材质、用途与批量起订量筛选三梵的 {len(products)} 款瑜伽垫、辅助用品和健身器材，查看实物图片与询价规格。'
     page(CATALOG,'瑜伽垫与健身用品目录',desc,intro('瑜伽垫与健身用品目录',desc)+catalog_grid()+
+         section('采购常见问题',faq([questions[0], questions[1], questions[3]]))+
          section('按使用场景选购',link('applications/','品牌、馆店、酒店与健身房采购方案 →')))
     for cat in NAV['cats']:
         name,slug = cat['zh'],cat['k']
@@ -394,6 +419,19 @@ def catalog():
             other = [img for img in photos if img!=p['img'] and img.startswith(series+'-') and Path(img).exists()]
             if other:
                 body += section('产品细节',grid(image(img,title+'细节') for img in other))
+            if Path(p['u']).stem in FEATURED:
+                if group == 'bands':
+                    qty = '常规弹力带通常 1,000 件起，具体按材质、阻力档位和每套条数另询。'
+                elif slug == 'pu-rubber-yoga-mats':
+                    qty = '常规批量贴牌每款每色 300 张起。标准 PU 橡胶垫来图印刷 1 张起，特殊尺寸或开模需单独确认。'
+                else:
+                    assert slug == 'tpe-yoga-mats'
+                    qty = '常规 TPE 瑜伽垫每款每色 100 张起。特殊规格和混色订单需另行核实。'
+                body += section('采购常见问题', faq([
+                    (e(title) + '批量贴牌多少件起订？', qty),
+                    ('这款产品询价时要核对什么？', e(advice))]))
+            if p['u'] == 'products/eva-yoga-block.html':
+                body += section('瑜伽砖如何修整？', video('eva-blocks', '车间实拍 · 瑜伽砖加工与边角修整，约 10 秒'))
             body += section('相关采购资料',link('blog/yoga-mat-spec-guide.html' if group=='yoga' else 'blog/7day-sampling.html','准备打样资料 →')+'　'+link('faq.html','起订与交付 →'))
             page(p['u'],title,summary,body,p['img'],(slug+'.html',name),
                  {'@type':'Product','alternateName':p['t'],'manufacturer':{'@id':ORG},
@@ -401,7 +439,10 @@ def catalog():
         body = intro(name,desc)
         if group=='yoga':
             body += '<div class="cn-actions">'+link(PRINT,'标准 PU 垫一件定制 →')+link('materials.html','比较垫面材质 →')+'</div>'
-        page(slug+'.html',name+'选型目录',desc,body+grid(cards),items[0]['img'],(CATALOG,'产品目录'))
+        body += grid(cards)
+        if slug == 'tpe-yoga-mats':
+            body += section('看看垫面加工细节', video('mat-production', '瑜伽垫车间实拍 · 片材加工、裁边与配色，13 秒'))
+        page(slug+'.html',name+'选型目录',desc,body,items[0]['img'],(CATALOG,'产品目录'))
 
 
 def applications():
@@ -500,6 +541,10 @@ def business():
             if anchor=='cost':
                 copy += (directory/'calculator.html').read_text()
             body += section(question,copy,anchor)
+        if mode == 'bulk':
+            body += section('从图稿到品牌包装', video('logo-packaging', '定制实拍 · 图稿、垫面标识与包装腰封，12 秒'))
+        elif mode == 'export':
+            body += section('批量备货实拍', video('warehouse', '仓库实拍 · 不同配色的片材与卷垫，约 9 秒'))
         body += section('选款参考',grid([
             card('tpe-yoga-mats.html','TPE 瑜伽垫','assets/img/ym1-1.webp','比较厚度、宽度与配色'),
             card('pu-rubber-yoga-mats.html','PU 橡胶瑜伽垫','assets/img/oil-painting-style-yoga-mat-1.webp','查看印花与体位线'),
@@ -510,7 +555,8 @@ def business():
 
 
 def discovery():
-    assert set(pages)==english | set(services), (english-pages.keys(),pages.keys()-english)
+    expected = (english - english_only) | set(services)
+    assert set(pages) == expected, (expected - pages.keys(), pages.keys() - expected)
     # Publish additional URLs without altering any existing sitemap cluster.
     fresh = []
     for path in sorted(pages):
@@ -560,6 +606,7 @@ def discovery():
     index = [{'name': title, 'url': HOST+'/zh/'+path} for path,title in pages.items()]
     Path('ai/zh.json').write_text(json.dumps({
         'language':'zh-Hans','name':COMPANY,'brand':'SANFAN',
+        'address': ADDRESS, 'factory': FACTS, 'customization': TERMS,
         'contact':HOST+'/zh/contact.html','pages':index
     },ensure_ascii=False,indent=2)+'\n')
 
