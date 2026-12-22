@@ -47,8 +47,8 @@ TITLE_FIX = {
 # 精确 desc 替换（旧 -> 新）
 DESC_FIX = {
     "index.html": (
-        "FUJIAN SANFAN — leading OEM/ODM manufacturer of yoga mats, aerial yoga hammocks, yoga props, foam rollers, resistance bands & fitness equipment. 600+ workers, 200K+ mats/month, MOQ 100 pcs, 7-day sampling.",
-        "FUJIAN SANFAN — OEM/ODM factory for yoga mats, hammocks, foam rollers & fitness gear. 600+ workers, 200K+ mats/month, MOQ 100 pcs, 7-day sampling.",
+        "FUJIAN SANFAN — leading OEM/ODM manufacturer of yoga mats, aerial yoga hammocks, yoga props, foam rollers, resistance bands & fitness equipment. 85 workers, 1,000,000+ mats/year, MOQ 100 pcs, 7-day sampling.",
+        "FUJIAN SANFAN — OEM/ODM factory for yoga mats, hammocks, foam rollers & fitness gear. 85 workers, 1,000,000+ mats/year, MOQ 100 pcs, 7-day sampling.",
     ),
     "products.html": (
         "SANFAN full catalog: TPE / PU-Rubber yoga mats, aerial yoga hammocks, yoga wheels, yoga blocks, foam rollers, resistance bands, yoga balls, balance boards, dumbbells, kettlebells, jump ropes and steppers. OEM/ODM customizable, factory-direct.",
