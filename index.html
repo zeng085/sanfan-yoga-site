@@ -64,6 +64,7 @@
   </script>
   <link rel="stylesheet" href="assets/css/factory-media.css?v20261024a" />
   <link rel="stylesheet" href="assets/css/buyers.css" />
+  <link rel="stylesheet" href="assets/css/workshop-film.css" />
 </head>
 <body class="home-v2">
   <a class="hv-skip" href="#main">Skip to content</a>
@@ -107,8 +108,8 @@
   <main id="main" class="hv">
     <!-- ===== Hero: full-bleed booth photo, headline over it, facts strip ===== -->
     <section class="hv-hero" aria-labelledby="hv-title">
-      <div class="hv-hero-media"><img class="hv-hero-img" src="assets/img/home/hero-v4.webp" srcset="assets/img/home/hero-v4-720.webp 720w, assets/img/home/hero-v4.webp 1200w" sizes="100vw" width="1200" height="851" fetchpriority="high" alt="SANFAN booth display wall with rolled TPE yoga mats and custom-printed suede yoga mats" /><div class="hv-hero-slides" aria-hidden="true" data-slides="assets/img/factory/printed-pu-rolls-display-sm.webp 480w, assets/img/factory/printed-pu-rolls-display.webp 1200w|assets/img/home/hero-720.webp 720w, assets/img/home/hero.webp 1080w"></div><p class="hv-hero-cap">Our own retail brand MuLinSen on display</p></div>
-      <div class="hv-reel" aria-hidden="true"><video class="hv-reel-vid" muted playsinline preload="none" width="480" height="854" poster="assets/video/pu-production-loop-poster.webp" data-clips="assets/video/pu-production-loop.mp4|assets/video/factory-warehouse-loop.mp4"></video><span class="hv-reel-tag"><i></i>Factory footage</span></div>
+      <div class="hv-hero-media"><img class="hv-hero-img" src="assets/img/home/hero-v4.webp" srcset="assets/img/home/hero-v4-720.webp 720w, assets/img/home/hero-v4.webp 1200w" sizes="100vw" width="1200" height="851" fetchpriority="high" alt="SANFAN booth display wall with rolled TPE yoga mats and custom-printed suede yoga mats" /><div class="hv-hero-slides" aria-hidden="true" data-slides="assets/img/factory/printed-pu-rolls-display-sm.webp 480w, assets/img/factory/printed-pu-rolls-display.webp 1200w|assets/img/home/hero-720.webp 720w, assets/img/home/hero.webp 1080w"></div><video class="sf-workshop" muted loop playsinline preload="none" width="1120" height="630" aria-hidden="true" poster="assets/video/pu-production-loop-poster.webp" data-src="assets/video/sanfan-workshop-reel.mp4"></video><p class="hv-hero-cap">Our own retail brand MuLinSen on display</p></div>
+      <button type="button" class="sf-film-toggle" hidden aria-label="Play factory film"><span aria-hidden="true"></span>Factory film</button>
       <div class="hv-wrap hv-hero-grid">
         <div class="hv-hero-copy">
           <h1 id="hv-title"><span class="hv-kicker">FUJIAN SANFAN<span class="hv-sr"> — </span></span> Your Direct Factory for Yoga &amp; Fitness Gear</h1>
@@ -270,13 +271,22 @@
     <section class="hv-sec hv-video hv-dark" id="factory-video" aria-labelledby="hv-video-title">
       <div class="hv-wrap">
         <div class="hv-split-head">
-          <h2 id="hv-video-title">See our factory on video</h2>
-          <p>Real footage from our Jinjiang workshop: foaming, slicing, printing and the sample room. <a class="hv-link" href="https://www.youtube.com/@sanfanyoga-h7n" rel="noopener">More videos on our YouTube channel</a></p>
+          <h2 id="hv-video-title">Inside our Jinjiang workshop</h2>
+          <p>Watch our team cut mat sheets, run the rubber foaming line and print a custom design. <a class="hv-link" href="https://www.youtube.com/@sanfanyoga-h7n" rel="noopener">More videos on our YouTube channel</a></p>
         </div>
-        <div class="hv-vid-grid">
-          <div class="hv-vid hv-vid-tall"><video controls playsinline preload="none" width="540" height="960" poster="assets/video/home-process-5step-poster.webp" aria-label="Yoga mat production at SANFAN: foaming, raw slicing, slicing, embossing and sheet stock"><source src="assets/video/home-process-5step.mp4" type="video/mp4"></video></div>
-          <div class="hv-vid hv-vid-tall"><video controls playsinline preload="none" width="540" height="960" poster="assets/video/home-rubber-foaming-poster-soft.webp" aria-label="Inside our rubber yoga mat foaming line"><source src="assets/video/home-rubber-foaming.mp4" type="video/mp4"></video></div>
-          <div class="hv-vid hv-vid-tall"><video controls playsinline preload="none" width="540" height="960" poster="assets/video/home-custom-printing-poster-soft.webp" aria-label="Custom printed yoga and Pilates mats: printing and curing"><source src="assets/video/home-custom-printing.mp4" type="video/mp4"></video></div>
+        <div class="sf-films">
+          <figure>
+            <video controls playsinline preload="none" width="960" height="540" poster="assets/video/home-process-5step-poster.webp" aria-label="Mat sheets pass through rollers before cutting, stacking and storage"><source src="assets/video/home-process-5step.mp4" type="video/mp4"></video>
+            <figcaption><strong>Mat production</strong><span>16 sec</span></figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" width="768" height="432" poster="assets/video/home-rubber-foaming-poster-soft.webp" aria-label="Rubber sheet moving through the rollers on the foaming line"><source src="assets/video/home-rubber-foaming.mp4" type="video/mp4"></video>
+            <figcaption><strong>Rubber foaming</strong><span>12 sec</span></figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" width="960" height="540" poster="assets/video/home-custom-printing-poster-soft.webp" aria-label="Artwork on screen, a mat on the print bed and a finished roll with a paper band"><source src="assets/video/home-custom-printing.mp4" type="video/mp4"></video>
+            <figcaption><strong>Custom printing</strong><span>13 sec</span></figcaption>
+          </figure>
         </div>
       </div>
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoObject", "name": "Yoga Mat Factory Tour | Fujian Sanfan Sports - OEM/ODM Yoga Mat Manufacturer in China", "description": "Yoga Mat Factory Tour | Fujian Sanfan Sports - OEM/ODM Yoga Mat Manufacturer in China — filmed at the SANFAN factory in Jinjiang, Fujian, China.", "thumbnailUrl": "https://i.ytimg.com/vi/tpGydYxcliM/hqdefault.jpg", "uploadDate": "2026-10-20T08:00:00+08:00", "embedUrl": "https://www.youtube-nocookie.com/embed/tpGydYxcliM", "contentUrl": "https://www.youtube.com/watch?v=tpGydYxcliM"}, {"@type": "VideoObject", "name": "Inside our rubber yoga mat foaming line", "description": "Inside our rubber yoga mat foaming line — filmed at the SANFAN factory in Jinjiang, Fujian, China.", "thumbnailUrl": "https://i.ytimg.com/vi/q-A42m3paSY/hqdefault.jpg", "uploadDate": "2026-10-20T08:00:00+08:00", "embedUrl": "https://www.youtube-nocookie.com/embed/q-A42m3paSY", "contentUrl": "https://www.youtube.com/watch?v=q-A42m3paSY"}, {"@type": "VideoObject", "name": "Custom printed yoga & Pilates mats - printing and curing", "description": "Custom printed yoga & Pilates mats - printing and curing — filmed at the SANFAN factory in Jinjiang, Fujian, China.", "thumbnailUrl": "https://i.ytimg.com/vi/vXn33p42aBY/hqdefault.jpg", "uploadDate": "2026-10-20T08:00:00+08:00", "embedUrl": "https://www.youtube-nocookie.com/embed/vXn33p42aBY", "contentUrl": "https://www.youtube.com/watch?v=vXn33p42aBY"}]}</script>
@@ -286,7 +296,7 @@
     <section class="hv-sec hv-footage hv-dark" id="real-footage" aria-labelledby="hv-real-title">
       <div class="hv-wrap">
         <div class="hv-split-head">
-          <h2 id="hv-real-title">Real footage from our Jinjiang factory</h2>
+          <h2 id="hv-real-title">A closer look at materials and equipment</h2>
           <p>Filmed by our own team. No stock imagery.</p>
         </div>
         <div class="fm-grid fm-3 fm-compact"><figure class="fm-item"><div class="fm-media"><span class="fm-badge">Video</span><video class="fm-loop" muted loop playsinline preload="none" width="480" height="854" poster="assets/video/factory-warehouse-loop-poster.webp" data-src="assets/video/factory-warehouse-loop.mp4" aria-label="Clip: pallets of stacked yoga mat sheets in our warehouse"></video></div><figcaption><b>Warehouse.</b> Mat sheets stacked by colour.</figcaption></figure><figure class="fm-item"><div class="fm-media"><span class="fm-badge">Video</span><video class="fm-loop" muted loop playsinline preload="none" width="480" height="854" poster="assets/video/pu-production-loop-poster.webp" data-src="assets/video/pu-production-loop.mp4" aria-label="Clip: PU rubber yoga mat sheet on our production line"></video></div><figcaption><b>PU line.</b> A rubber mat sheet over the rollers.</figcaption></figure><figure class="fm-item"><div class="fm-media"><img src="assets/img/factory/uv-step2-mat-on-printer-sm.webp" srcset="assets/img/factory/uv-step2-mat-on-printer-sm.webp 480w, assets/img/factory/uv-step2-mat-on-printer.webp 900w" sizes="(max-width:560px) 50vw, (max-width:900px) 45vw, 280px" width="900" height="1200" loading="lazy" decoding="async" alt="PU rubber yoga mat laid flat on a UV flatbed printer" /></div><figcaption><b>UV printing.</b> A PU mat on the flatbed printer.</figcaption></figure></div>
