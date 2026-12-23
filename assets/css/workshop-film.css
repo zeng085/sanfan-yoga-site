@@ -1,0 +1,51 @@
+/* The original hero image and its caption are also the no-video fallback. */
+.hv-hero-media .sf-workshop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+.sf-workshop.has-frame { opacity: 1; }
+.sf-workshop.has-frame ~ .hv-hero-cap { visibility: hidden; }
+.sf-film-toggle:not([hidden]) {
+  grid-area: 1 / 1;
+  z-index: 3;
+  align-self: start;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 17px;
+  margin: 24px max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+  color: #fff;
+  background: rgba(16,36,35,.76);
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 30px;
+  font: 600 14px/1 var(--text);
+  cursor: pointer;
+}
+.sf-film-toggle[hidden] { display: none; }
+.sf-film-toggle:hover { background: #142e2a; }
+.sf-film-toggle:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.sf-film-toggle span { border: solid transparent; border-width: 6px 0 6px 10px; border-left-color: currentColor; }
+.sf-film-toggle.is-playing span { width: 10px; height: 12px; border: solid currentColor; border-width: 0 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sf-workshop { transition: opacity .4s ease; }
+}
+@media (max-width: 820px) {
+  .hv-hero-media .sf-workshop { object-position: 85% center; }
+  .sf-film-toggle:not([hidden]) { justify-self: start; margin: 12px var(--gutter); padding: 0 12px; font-size: 13px; }
+  .hv-hero-media .hv-hero-cap { left: auto; right: var(--gutter); max-width: calc(100% - 150px - 2 * var(--gutter)); font-size: 12px; padding: 6px 10px; }
+}
+.sf-films { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); }
+.sf-films figure { margin: 0; }
+.sf-films video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: #12221f; border-radius: 14px; }
+.sf-films figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 0 0; color: inherit; font-size: 17px; }
+.sf-films figcaption span { white-space: nowrap; font-size: 14px; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .sf-films { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}

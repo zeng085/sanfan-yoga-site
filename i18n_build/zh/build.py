@@ -265,6 +265,10 @@ def home():
     hero, more = (directory/'home.html').read_text().split('<nav class="cn-choices"', 1)
     body = section('按品类选产品', '<p>目录展示工厂可供产品，具体云仓代发款式和可发数量请先咨询。</p>'+catalog_grid())
     body += '<nav class="cn-choices"' + more
+    body += section('走进晋江生产车间', '<div class="cn-pair"><div><p>看师傅整理垫片、加工标识、卷垫备货。</p>'+
+                    '<p>批量采购可先看样确认颜色、手感和包装。做一件代发，可通过微信核对云仓现货款式和可发数量。</p>'+
+                    link('factory-capabilities.html', '查看工厂与产线 →')+'　'+link('contact.html', '微信询价 →')+'</div>'+
+                    video('sanfan-workshop-reel','福建三梵 · 瑜伽垫生产实拍，约 14 秒')+'</div>')
     body += section('从图稿到成品', '<div class="cn-pair">'+video('pu-yoga-mat-latex-printing','车间实拍 · PU 瑜伽垫乳胶印')+
                     '<div><p>从照片、插画到品牌标志和体位线，标准 PU 橡胶瑜伽垫一张起印。</p><p>先看成品构图，再比较工艺和起订量。准备好尺寸、图案和收货地，就可以向工厂询价。</p>'+
                     link(PRINT, '查看定制流程 →')+'　'+link('factory-capabilities.html', '走进工厂 →')+'</div></div>')

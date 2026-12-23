@@ -4,6 +4,7 @@
 (function () {
   var d = document, root = d.documentElement;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  initWorkshop();
   if (reduce) return;
   root.classList.add('hv-motion');
   var hasIO = 'IntersectionObserver' in window;
@@ -11,7 +12,7 @@
   /* ---------- scroll reveal (staggered) ---------- */
   var groups = [
     ['.hv-sec .hv-split-head > *, .hv-why-head > *, .hv-glance-body > h2, .hv-glance-body > p, .hv-end-grid > div > h2, .hv-end-sub', 0.08],
-    ['.hv-bento > li', 0.07], ['.hv-prods > li', 0.06], ['.hv-vid', 0.12],
+    ['.hv-bento > li', 0.07], ['.hv-prods > li', 0.06],
     ['.hv-footage .fm-item', 0.12], ['.hv-why-list > div', 0.1], ['.hv-facts > div', 0.08],
     ['.hv-cap', 0], ['.hv-app-list > li', 0.07], ['.hv-cert-list li', 0.07], ['.hv-how li', 0.09],
     ['.hv-cta', 0], ['.hv-note, .hv-after, .fm-more', 0]
@@ -93,43 +94,62 @@
     rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
   });
 
-  /* ---------- hero: crossfading photos + factory reel, started after load ---------- */
-  var hero = d.querySelector('.hv-hero');
-  if (!hero) return;
-  var heroVisible = true;
-  if (hasIO) new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; toggleReel(); }).observe(hero);
-  var reel = hero.querySelector('.hv-reel'), vid = reel && reel.querySelector('video');
-  var clips = vid ? vid.getAttribute('data-clips').split('|') : [], ci = 0, reelOn = false;
-  function toggleReel() {
-    if (!reelOn || !vid) return;
-    if (heroVisible) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } else vid.pause();
-  }
-  function startReel() {
-    if (!vid || !reel.offsetParent && getComputedStyle(reel).display === 'none') return;
-    if (getComputedStyle(reel).display === 'none') return;
-    if (navigator.connection && navigator.connection.saveData) return;
-    reelOn = true; vid.muted = true; vid.setAttribute('preload', 'auto');
-    vid.addEventListener('playing', function () { reel.classList.add('is-playing'); });
-    vid.addEventListener('ended', function () { ci = (ci + 1) % clips.length; vid.src = clips[ci]; toggleReel(); });
-    vid.src = clips[0]; toggleReel();
-  }
-  function startSlides() {
-    var box = hero.querySelector('.hv-hero-slides'), first = hero.querySelector('.hv-hero-img');
-    if (!box || !first) return;
-    var sets = box.getAttribute('data-slides').split('|'), imgs = [first];
-    sets.forEach(function (ss) {
-      var im = new Image(); im.alt = ''; im.decoding = 'async'; im.sizes = '100vw'; im.srcset = ss;
-      im.src = ss.split(',').pop().trim().split(' ')[0]; box.appendChild(im); imgs.push(im);
+  /* Keep the original photo until the first frame actually plays. */
+  function initWorkshop() {
+    var film = d.querySelector('.sf-workshop');
+    var button = d.querySelector('.sf-film-toggle');
+    if (!film || !button) return;
+    var visible = !('IntersectionObserver' in window);
+    var ready = d.readyState === 'complete';
+    var wanted = !reduce && !(navigator.connection && navigator.connection.saveData);
+    var failed = false;
+    function label(playing) {
+      button.classList.toggle('is-playing', playing);
+      button.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' factory film');
+    }
+    function update() {
+      if (failed) return;
+      if (!visible || d.hidden || !wanted || !ready) {
+        film.pause();
+        return;
+      }
+      if (!film.src) {
+        film.muted = true;
+        film.src = film.dataset.src;
+      }
+      var request = film.play();
+      if (request) request.catch(function (err) {
+        if (err.name !== 'AbortError') {
+          wanted = false;
+          label(false);
+        }
+      });
+    }
+    film.addEventListener('playing', function () {
+      film.classList.add('has-frame');
+      label(true);
     });
-    var i = 0; first.classList.add('is-kb');
-    setInterval(function () {
-      if (!heroVisible || d.hidden) return;
-      var next = (i + 1) % imgs.length;
-      if (next === 0) { imgs.forEach(function (x, k) { if (k) x.classList.remove('is-on'); }); first.classList.remove('is-kb'); void first.offsetWidth; first.classList.add('is-kb'); }
-      else { imgs[next].classList.remove('is-on'); void imgs[next].offsetWidth; imgs[next].classList.add('is-on'); }
-      i = next;
-    }, 7000);
+    film.addEventListener('pause', function () { label(false); });
+    film.addEventListener('error', function () {
+      failed = true;
+      film.classList.remove('has-frame');
+      button.hidden = true;
+    });
+    button.addEventListener('click', function () {
+      wanted = film.paused;
+      ready = true;
+      update();
+    });
+    button.hidden = false;
+    if (!visible) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        update();
+      }).observe(film);
+    }
+    d.addEventListener('visibilitychange', update);
+    if (ready) update();
+    else window.addEventListener('load', function () { ready = true; update(); });
   }
-  function go() { setTimeout(function () { startSlides(); startReel(); }, 400); }
-  if (d.readyState === 'complete') go(); else addEventListener('load', go);
+
 })();
