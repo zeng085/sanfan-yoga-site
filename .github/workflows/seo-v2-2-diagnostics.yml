@@ -45,3 +45,30 @@ jobs:
         run: |
           git show 178d84fac3937d04cac7e4ea3bbb08c91783109b:sitemap.xml > /tmp/baseline.xml
           python i18n_build/zh/validate_seo.py /tmp/baseline.xml
+      - name: Isolate hreflang-only differences without changing guard
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0,'i18n_build')
+          import check_urls as guard
+          original_page = guard.Page
+          original_urls = guard.structured_urls
+          class DiagnosticPage(original_page):
+              def handle_starttag(self,tag,pairs):
+                  a = dict(pairs)
+                  if tag == 'link' and a.get('rel') == 'alternate' and a.get('hreflang'):
+                      return
+                  super().handle_starttag(tag,pairs)
+          def urls(name,content):
+              if name == 'sitemap.xml':
+                  import xml.etree.ElementTree as ET
+                  from collections import Counter
+                  return Counter(row.findtext('{*}loc') for row in ET.fromstring(content))
+              return original_urls(name,content)
+          guard.Page = DiagnosticPage
+          guard.structured_urls = urls
+          for base in ['178d84fac3937d04cac7e4ea3bbb08c91783109b',guard.ORIGINAL]:
+              errors = guard.check(base,Path('.'))
+              print('Residual non-hreflang findings:',errors)
+          PY
