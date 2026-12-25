@@ -26,3 +26,28 @@ jobs:
       - name: Show generated changes
         if: always()
         run: git diff --stat
+      - name: Review generated changes outside alternate tags
+        run: |
+          python - <<'PY'
+          import re, subprocess
+          from pathlib import Path
+          def normalize(s):
+              s = re.sub(r'<link\b(?=[^>]*\bhreflang\s*=)[^>]*>', '', s, flags=re.I)
+              return re.sub(r'\s+', ' ', s).strip()
+          changed = subprocess.check_output(['git','diff','--name-only','-z']).decode().split('\0')
+          for name in filter(None, changed):
+              if name.endswith('.html'):
+                  old = subprocess.check_output(['git','show','HEAD:'+name]).decode()
+                  new = Path(name).read_text()
+                  if normalize(old) != normalize(new):
+                      print('NON-HREFLANG CHANGE:', name)
+              elif name != 'sitemap.xml':
+                  print('OTHER GENERATED CHANGE:', name)
+          PY
+      - name: Save generated patch for review
+        run: git diff --binary > /tmp/seo-generated.patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seo-generated-review
+          path: /tmp/seo-generated.patch
+          retention-days: 7
