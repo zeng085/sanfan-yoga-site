@@ -1,0 +1,47 @@
+name: SEO V2.2 diagnostics
+on:
+  push:
+    branches: [seo/v2-2-url-guard]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Classify original guard findings
+        run: |
+          python - <<'PY'
+          import sys, collections, re
+          from pathlib import Path
+          sys.path.insert(0,'i18n_build')
+          source = Path('i18n_build/check_urls.py').read_text()
+          source = source.replace('for item in errors[:30]:','for item in errors:')
+          ns = {'__name__':'diagnostic'}
+          exec(compile(source,'check_urls.py','exec'),ns)
+          import contextlib, io
+          for base in ['178d84fac3937d04cac7e4ea3bbb08c91783109b',ns['ORIGINAL']]:
+              buf = io.StringIO()
+              with contextlib.redirect_stdout(buf):
+                  ns['check'](base,Path('.'))
+              lines = buf.getvalue().splitlines()
+              print(lines[0])
+              counts = collections.Counter()
+              for line in lines[1:]:
+                  category = line.split(': ',1)[-1].split(': ',1)[0]
+                  counts[category] += 1
+              print(counts)
+              Path('/tmp/guard-'+base[:10]+'.txt').write_text(buf.getvalue())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guard-findings
+          path: /tmp/guard-*.txt
+      - name: Validate current sitemap and canonical
+        run: |
+          git show 178d84fac3937d04cac7e4ea3bbb08c91783109b:sitemap.xml > /tmp/baseline.xml
+          python i18n_build/zh/validate_seo.py /tmp/baseline.xml
