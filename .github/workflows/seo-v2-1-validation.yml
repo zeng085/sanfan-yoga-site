@@ -51,6 +51,12 @@ jobs:
           name: seo-generated-review
           path: /tmp/seo-generated.patch
           retention-days: 7
+      - name: Verify repeat build stability
+        run: |
+          git diff --binary > /tmp/first.patch
+          python i18n_build/zh/build.py
+          git diff --binary > /tmp/second.patch
+          cmp /tmp/first.patch /tmp/second.patch
       - name: Validate committed pages without regeneration
         run: |
           git restore --worktree .
