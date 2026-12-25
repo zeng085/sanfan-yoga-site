@@ -45,30 +45,31 @@ jobs:
         run: |
           git show 178d84fac3937d04cac7e4ea3bbb08c91783109b:sitemap.xml > /tmp/baseline.xml
           python i18n_build/zh/validate_seo.py /tmp/baseline.xml
-      - name: Isolate hreflang-only differences without changing guard
+      - name: Test guard against additive and destructive changes
         run: |
           python - <<'PY'
-          from pathlib import Path
           import sys
           sys.path.insert(0,'i18n_build')
-          import check_urls as guard
-          original_page = guard.Page
-          original_urls = guard.structured_urls
-          class DiagnosticPage(original_page):
-              def handle_starttag(self,tag,pairs):
-                  a = dict(pairs)
-                  if tag == 'link' and a.get('rel') == 'alternate' and a.get('hreflang'):
-                      return
-                  super().handle_starttag(tag,pairs)
-          def urls(name,content):
-              if name == 'sitemap.xml':
-                  import xml.etree.ElementTree as ET
-                  from collections import Counter
-                  return Counter(row.findtext('{*}loc') for row in ET.fromstring(content))
-              return original_urls(name,content)
-          guard.Page = DiagnosticPage
-          guard.structured_urls = urls
-          for base in ['178d84fac3937d04cac7e4ea3bbb08c91783109b',guard.ORIGINAL]:
-              errors = guard.check(base,Path('.'))
-              print('Residual non-hreflang findings:',errors)
+          from check_urls import Page, structured_urls
+          a = '<link rel="alternate" hreflang="en" href="https://fjsanfan.com/">'
+          b = '<link rel="alternate" hreflang="zh-Hans" href="https://fjsanfan.com/zh/">'
+          c = '<link rel="canonical" href="https://fjsanfan.com/">'
+          old = Page(a+c)
+          new = Page(a+b+c)
+          assert old.policy == new.policy
+          assert not old.alternates-new.alternates
+          assert old.alternates-Page(b+c).alternates
+          assert old.alternates-Page(a.replace('fjsanfan.com/','fjsanfan.com/wrong/')+c).alternates
+          assert old.policy != Page(a+c.replace('fjsanfan.com/','fjsanfan.com/wrong/')).policy
+          assert old.policy != Page(a+c+'<meta name="robots" content="noindex">').policy
+          def xml(extra='',loc='https://fjsanfan.com/'):
+              return '<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>'+loc+'</loc><xhtml:link hreflang="en" href="https://fjsanfan.com/"/>'+extra+'</url></urlset>'
+          before=structured_urls('sitemap.xml',xml())
+          after=structured_urls('sitemap.xml',xml('<xhtml:link hreflang="zh-Hans" href="https://fjsanfan.com/zh/"/>'))
+          assert not before-after
+          assert before-structured_urls('sitemap.xml',xml(loc='https://fjsanfan.com/wrong/'))
+          assert before-structured_urls('sitemap.xml',xml().replace('hreflang="en"','hreflang="de"'))
+          print('Positive and negative guard assertions passed')
           PY
+      - name: Enforce full original guard
+        run: python i18n_build/check_urls.py 178d84fac3937d04cac7e4ea3bbb08c91783109b
