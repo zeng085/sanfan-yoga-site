@@ -32,6 +32,7 @@ class Page(HTMLParser):
         self.attrs = Counter()
         self.ids = Counter()
         self.policy = Counter()
+        self.alternates = Counter()
         self.h1 = 0
         self.feed(text)
         self.close()
@@ -48,7 +49,9 @@ class Page(HTMLParser):
             self.links[a['href']] += 1
         if tag == 'html':
             self.policy[('lang',a.get('lang'))] += 1
-        if tag == 'base' or tag == 'link' and a.get('rel') in ('canonical', 'alternate'):
+        if tag == 'link' and a.get('rel') == 'alternate' and a.get('hreflang'):
+            self.alternates[(a['hreflang'], a.get('href'))] += 1
+        elif tag == 'base' or tag == 'link' and a.get('rel') in ('canonical', 'alternate'):
             self.policy[tuple(sorted(a.items()))] += 1
         if tag == 'meta' and (str(a.get('name')).lower() in ('robots', 'googlebot', 'bingbot')
                 or str(a.get('http-equiv')).lower() in ('refresh', 'x-robots-tag')
@@ -63,8 +66,7 @@ def structured_urls(name, content):
         return Counter((r['Model'],r['Catalogue image'],r['Model in comparison'])
                        for r in csv.DictReader(io.StringIO(content.lstrip('\ufeff'))))
     if name == 'sitemap.xml':
-        return Counter((row.findtext('{*}loc'),tuple(sorted((el.get('hreflang'),el.get('href'))
-                       for el in row.findall('{*}link')))) for row in ET.fromstring(content))
+        return Counter(row.findtext('{*}loc') for row in ET.fromstring(content)) + Counter((row.findtext('{*}loc'), el.get('hreflang'), el.get('href')) for row in ET.fromstring(content) for el in row.findall('{*}link'))
     if name == 'rss.xml':
         return Counter((el.tag,el.text or el.get('href')) for el in ET.fromstring(content).iter()
                        if el.tag.split('}')[-1] in ('link','guid'))
@@ -120,6 +122,7 @@ def check(base, root):
                 if old_text:
                     if old.policy != new.policy or old.h1 != new.h1:
                         fail(name, 'changed canonical, language, indexing, redirect or heading count')
+                    verify_removed(name,'language alternate',old.alternates,new.alternates)
                     verify_removed(name,'href',old.links,new.links)
                     verify_removed(name,'id',old.ids,new.ids)
                     verify_removed(name,'asset or form URL',old.attrs,new.attrs)
