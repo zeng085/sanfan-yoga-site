@@ -1,0 +1,28 @@
+name: SEO V2.1 validation
+on:
+  push:
+    branches: [seo/v2-1-hreflang]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preserve baseline sitemap
+        run: git show 178d84fac3937d04cac7e4ea3bbb08c91783109b:sitemap.xml > /tmp/seo-baseline.xml
+      - name: Build Chinese pages
+        run: python i18n_build/zh/build.py
+      - name: Validate SEO
+        run: python i18n_build/zh/validate_seo.py /tmp/seo-baseline.xml
+      - name: Show generated changes
+        if: always()
+        run: git diff --stat
