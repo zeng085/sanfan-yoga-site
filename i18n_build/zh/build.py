@@ -618,6 +618,49 @@ def discovery():
     },ensure_ascii=False,indent=2)+'\n')
 
 
+
+def sync_language_clusters():
+    """Extend existing published language clusters with paired Chinese pages."""
+    sitemap_path = Path('sitemap.xml')
+    source = sitemap_path.read_text()
+    blocks = re.findall(r'<url>[\s\S]*?</url>', source)
+    by_url = {ET.fromstring('<root xmlns:xhtml="http://www.w3.org/1999/xhtml">'+b+'</root>')[0].findtext('loc'): b for b in blocks}
+    replacements = {}
+    pending = {}
+    for path in sorted(pages):
+        if path in services:
+            continue
+        en_url = HOST + '/' + path
+        zh_url = HOST + '/zh/' + path
+        assert en_url in by_url and zh_url in by_url, path
+        original = by_url[en_url]
+        node = ET.fromstring('<root xmlns:xhtml="http://www.w3.org/1999/xhtml">'+original+'</root>')[0]
+        cluster = {x.attrib['hreflang']: x.attrib['href'] for x in node.findall('{http://www.w3.org/1999/xhtml}link')}
+        cluster.setdefault('en', en_url)
+        cluster.setdefault('x-default', en_url)
+        cluster['zh-Hans'] = zh_url
+        assert all(u in by_url for u in cluster.values()), path
+        for url in set(cluster.values()):
+            file = Path(filename(url.removeprefix(HOST+'/')))
+            assert file.is_file(), file
+            raw = file.read_text()
+            head = re.search(r'<head\b[^>]*>[\s\S]*?</head>', raw, re.I)
+            assert head, file
+            tags = '\n'.join(f'  <link rel="alternate" hreflang="{code}" href="{e(target)}" />' for code,target in cluster.items())
+            clean = re.sub(r'<link\b(?=[^>]*\bhreflang\s*=)[^>]*>', '', head.group(), flags=re.I)
+            updated = re.sub(r'</head>', tags+'\n</head>', clean, flags=re.I)
+            pending[file] = raw[:head.start()] + updated + raw[head.end():]
+            block = by_url[url]
+            xml_tags = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{code}" href="{e(target)}"/>' for code,target in cluster.items())
+            clean_block = re.sub(r'<xhtml:link\b[^>]*/>', '', block)
+            replacements[block] = clean_block.replace('</url>', '\n'+xml_tags+'\n  </url>')
+    updated_sitemap = re.sub(r'<url>[\s\S]*?</url>', lambda m: replacements.get(m.group(), m.group()), source)
+    assert {x.findtext('{*}loc') for x in ET.fromstring(updated_sitemap)} == {x.findtext('{*}loc') for x in ET.fromstring(source)}
+    for file, content in pending.items():
+        file.write_text(content)
+    sitemap_path.write_text(updated_sitemap)
+
+
 if __name__ == '__main__':
     home()
     business()
@@ -628,4 +671,5 @@ if __name__ == '__main__':
     pilates()
     articles()
     discovery()
+    sync_language_clusters()
     print(f'Generated {len(pages)} Chinese pages, {len(products)} products, {len(models)} Pilates records.')
