@@ -629,6 +629,11 @@ def sync_language_clusters():
     pending = {}
     for path in sorted(pages):
         if path in services:
+            url = HOST + '/zh/' + path
+            block = by_url[url]
+            clean_block = re.sub(r'<xhtml:link\b[^>]*/>', '', block)
+            tag = f'    <xhtml:link rel="alternate" hreflang="zh-Hans" href="{e(url)}"/>'
+            replacements[block] = clean_block.replace('</url>', '\n'+tag+'\n  </url>')
             continue
         en_url = HOST + '/' + path
         zh_url = HOST + '/zh/' + path
