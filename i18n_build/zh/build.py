@@ -27,7 +27,10 @@ sitemap = Path('sitemap.xml').read_text()
 published = {item.findtext('{*}loc').removeprefix(HOST + '/') for item in ET.fromstring(sitemap)}
 english = {path for path in published if not re.match(r'^[a-z]{2}/', path)}
 # Published separately in English. Its URL and sitemap cluster must stay independent.
-english_only = {'blog/pilates-reformer-maintenance-checklist-studios.html'}
+english_only = {
+    'blog/pilates-reformer-maintenance-checklist-studios.html',
+    'blog/pilates-mat-vs-yoga-mat-for-studios.html',
+}
 pages = {}
 ADDRESS = '福建省泉州市晋江市西滨镇跃进工业区海光路 8 号'
 FACTS = (f'{COMPANY}成立于 2013 年，位于{ADDRESS}。'
