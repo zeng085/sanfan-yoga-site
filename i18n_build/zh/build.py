@@ -631,9 +631,9 @@ def sync_language_clusters():
         if path in services:
             url = HOST + '/zh/' + path
             block = by_url[url]
-            clean_block = re.sub(r'<xhtml:link\b[^>]*/>', '', block)
+            clean_block = re.sub(r'[ \t]*<xhtml:link\b[^>]*/>[ \t]*\n?', '', block)
             tag = f'    <xhtml:link rel="alternate" hreflang="zh-Hans" href="{e(url)}"/>'
-            replacements[block] = clean_block.replace('</url>', '\n'+tag+'\n  </url>')
+            replacements[block] = clean_block.rstrip().removesuffix('</url>').rstrip() + '\n'+tag+'\n  </url>'
             continue
         en_url = HOST + '/' + path
         zh_url = HOST + '/zh/' + path
@@ -652,13 +652,13 @@ def sync_language_clusters():
             head = re.search(r'<head\b[^>]*>[\s\S]*?</head>', raw, re.I)
             assert head, file
             tags = '\n'.join(f'  <link rel="alternate" hreflang="{code}" href="{e(target)}" />' for code,target in cluster.items())
-            clean = re.sub(r'<link\b(?=[^>]*\bhreflang\s*=)[^>]*>', '', head.group(), flags=re.I)
-            updated = re.sub(r'</head>', tags+'\n</head>', clean, flags=re.I)
+            clean = re.sub(r'[ \t]*<link\b(?=[^>]*\bhreflang\s*=)[^>]*>[ \t]*\n?', '', head.group(), flags=re.I)
+            updated = re.sub(r'\s*</head>', '\n'+tags+'\n</head>', clean, flags=re.I)
             pending[file] = raw[:head.start()] + updated + raw[head.end():]
             block = by_url[url]
             xml_tags = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{code}" href="{e(target)}"/>' for code,target in cluster.items())
-            clean_block = re.sub(r'<xhtml:link\b[^>]*/>', '', block)
-            replacements[block] = clean_block.replace('</url>', '\n'+xml_tags+'\n  </url>')
+            clean_block = re.sub(r'[ \t]*<xhtml:link\b[^>]*/>[ \t]*\n?', '', block)
+            replacements[block] = clean_block.rstrip().removesuffix('</url>').rstrip() + '\n'+xml_tags+'\n  </url>'
     updated_sitemap = re.sub(r'<url>[\s\S]*?</url>', lambda m: replacements.get(m.group(), m.group()), source)
     assert {x.findtext('{*}loc') for x in ET.fromstring(updated_sitemap)} == {x.findtext('{*}loc') for x in ET.fromstring(source)}
     for file, content in pending.items():
