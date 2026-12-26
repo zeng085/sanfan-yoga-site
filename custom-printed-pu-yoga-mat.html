@@ -196,6 +196,17 @@
     .print-quote-options { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:16px 0; }
     .print-quote-copy { padding:10px 14px; border:1px solid #809b89; border-radius:6px; background:#fff; color:#183b2c; font:inherit; cursor:pointer; }
     .print-quote-card :focus-visible { outline:2px solid #23664d; outline-offset:2px; }
+    .pu-request:not([hidden]) { display:grid; gap:14px; margin:22px 0; padding:clamp(14px,3vw,24px); background:white; border:1px solid var(--line); border-radius:12px; }
+    .pu-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .pu-request label { display:grid; min-width:0; gap:6px; font:600 14px/1.5 var(--font); color:var(--ink); }
+    .pu-request :is(select,textarea,input:not(.form-hp)) { box-sizing:border-box; width:100%; min-width:0; padding:10px; min-height:46px; background:#fff; color:var(--ink); border:1px solid #99b4a9; border-radius:7px; font:400 16px/1.45 var(--font); }
+    .pu-request small { display:block; margin-top:-6px; font:400 13px/1.5 var(--font); color:var(--muted); }
+    .pu-request .btn { width:100%; justify-content:center; cursor:pointer; }
+    .pu-request .btn:disabled { opacity:.65; cursor:wait; }
+    .pu-summary,.pu-status { border-left:3px solid var(--brand); padding:10px 14px; font:500 15px/1.5 var(--font); color:var(--brand-ink); background:var(--soft); overflow-wrap:anywhere; }
+    .pu-status:empty { display:none; }
+    .pu-status[data-error] { color:#842a18; background:#fff3ed; border-color:#bd5131; }
+    @media(max-width:650px){.pu-fields{grid-template-columns:minmax(0,1fr)}.pu-request:not([hidden]){grid-template-columns:minmax(0,1fr)}}
     .print-quote-status:empty { display:none; }
     .print-quote-status { color:#1a4b35; }
   </style>
@@ -415,6 +426,41 @@
           <section class="print-quote-card" id="printed-sample-quote" aria-labelledby="printed-sample-title">
             <h2 id="printed-sample-title">Request a Printed Sample Quote</h2>
             <p>Start with one mat or tell us how many you need. We will quote based on your actual quantity. You can attach your logo or artwork to the email, or share a link if available.</p>
+            <form id="pu-request" class="pu-request" method="post" action="https://formspree.io/f/maewkpvo" hidden aria-labelledby="printed-sample-title">
+              <input type="hidden" name="product" value="Custom printed PU rubber yoga mat">
+              <input type="hidden" name="source_page" value="/custom-printed-pu-yoga-mat.html">
+              <input type="text" class="form-hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="pu-fields">
+                <label>What are you planning?
+                  <select name="project_type">
+                    <option value="sample">One mat or a sample</option>
+                    <option value="studio">Studio or retreat</option>
+                    <option value="brand">Branded collection or resale</option>
+                    <option value="gift">Event or corporate gift</option>
+                  </select>
+                </label>
+                <label>Number of mats
+                  <input type="number" name="qty" min="1" max="999999" step="1" required value="1" inputmode="numeric">
+                </label>
+                <label>Delivery country or region
+                  <input type="text" name="destination" maxlength="90" required autocomplete="country-name" placeholder="e.g. Australia">
+                </label>
+                <label>Reply email
+                  <input type="email" name="email" maxlength="180" required autocomplete="email" placeholder="you@example.com">
+                </label>
+              </div>
+              <label>Artwork link (optional)
+                <input type="url" name="artwork_link" placeholder="https://…" maxlength="1400" inputmode="url" aria-describedby="pu-art-tip">
+              </label>
+              <small id="pu-art-tip">Use a view-only link you have permission to share. You can also email your file later.</small>
+              <label>Design notes (optional)
+                <textarea name="notes" rows="2" maxlength="1000" placeholder="Full print, logo position, size or event date"></textarea>
+              </label>
+              <div class="pu-summary" aria-live="polite"></div>
+              <button type="submit" class="btn btn-primary">Ask for a quote</button>
+              <small>Sent via Formspree to SANFAN for a quote. <a href="privacy.html">Privacy policy</a></small>
+              <div class="pu-status" role="status" tabindex="-1"></div>
+            </form>
             <div class="print-quote-options">
               <a class="btn btn-primary" href="mailto:sales@fjsanfan.com?subject=SANFAN%20%7C%20Printed%20sample%20quote&amp;body=Hello%20SANFAN%2C%0D%0A%0D%0AI%27d%20like%20a%20quote%20for%20a%20custom-printed%20yoga%20mat.%0D%0A%0D%0AQuantity%3A%201%0D%0ADestination%20country%3A%0D%0ACustomisation%20(logo%20%2F%20artwork%2C%20mat%20size%20or%20design%20notes)%3A%0D%0A%0D%0AI%20can%20attach%20my%20artwork%20or%20provide%20a%20link%20if%20available.%0D%0A%0D%0AThank%20you!">Email for a Sample Quote</a>
               <button class="print-quote-copy" id="print-quote-copy" type="button" hidden>Copy email address</button>
