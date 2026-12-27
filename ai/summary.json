@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "lastModified": "2026-12-22",
+  "lastModified": "2026-12-27",
   "name": "FUJIAN SANFAN Sports Products Co., Ltd.",
   "description": "FUJIAN SANFAN is an OEM/ODM manufacturer of yoga mats and fitness equipment based in Jinjiang, Fujian, China, founded in 2013. TPE yoga mats from 100 pcs MOQ, bulk OEM PU/rubber mats from 300 pcs, custom-printed PU rubber mats from 1 piece, foam rollers from 500 pcs, physical samples with your own logo and packaging in 7 days, 10 production lines and an annual capacity of 1,000,000+ yoga mats. ISO 9001:2015 · RoHS 2.0 tested · Prop 65 tested · amfori BSCI audited (renewal in progress). Exporting worldwide with FOB, EXW, CIF or DDP terms.",
   "summary": "FUJIAN SANFAN is an OEM/ODM manufacturer of yoga mats and fitness equipment based in Jinjiang, Fujian, China, founded in 2013. TPE yoga mats from 100 pcs MOQ, bulk OEM PU/rubber mats from 300 pcs, custom-printed PU rubber mats from 1 piece, foam rollers from 500 pcs, physical samples with your own logo and packaging in 7 days, 10 production lines and an annual capacity of 1,000,000+ yoga mats. ISO 9001:2015 · RoHS 2.0 tested · Prop 65 tested · amfori BSCI audited (renewal in progress). Exporting worldwide with FOB, EXW, CIF or DDP terms.",
@@ -69,5 +69,13 @@
     "documents": "Confirm packing and test documentation for the selected model, materials and destination.",
     "manufacturing_scope": "SANFAN manufactures a full range of Pilates equipment: aluminium, wood and folding reformers, towers and 3-in-1 configurations, Cadillacs, Wunda chairs, ladder barrels, spine correctors, specialty apparatus and studio packages.",
     "custom_builds": "Start with a catalogue model, specify branding and finishes, or submit a drawing, sample or reference for a custom build. Configuration and compatibility are confirmed for the selected equipment before quoting."
+  },
+  "wholesale": {
+    "distributors": "https://fjsanfan.com/applications/retail-private-label.html",
+    "ecommerce": "https://fjsanfan.com/applications/home-online-sellers.html",
+    "reorderGuide": "https://fjsanfan.com/blog/yoga-mat-reorder-planning.html",
+    "wholesalePlanner": "https://fjsanfan.com/wholesale-planner.html",
+    "packaging": "https://fjsanfan.com/blog/yoga-mat-packaging-retail-amazon-fba.html",
+    "production": "https://fjsanfan.com/factory-capabilities.html"
   }
 }

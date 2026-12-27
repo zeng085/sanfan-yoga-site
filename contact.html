@@ -122,6 +122,7 @@
   <link rel="alternate" hreflang="es" href="https://fjsanfan.com/es/contact.html" />
   <link rel="alternate" hreflang="x-default" href="https://fjsanfan.com/contact.html" />
   <link rel="alternate" hreflang="zh-Hans" href="https://fjsanfan.com/zh/contact.html" />
+<link rel="stylesheet" href="/assets/css/wholesale.css">
 </head>
 <body>
 
@@ -130,6 +131,7 @@
       <a href="/" class="nav-brand"><img src="assets/img/logo.webp" width="500" height="500" alt="SANFAN" /><span>SAN<span class="accent">FAN</span></span></a>
       <nav class="nav-links">
         <a href="/" data-i18n="nav.home">Home</a>
+        <div class="nav-drop wb-menu"><a href="/applications/">Wholesale &amp; OEM<span class="nd-caret" aria-hidden="true"></span></a><div class="nav-drop-menu"><a href="/applications/retail-private-label.html">Distributors &amp; retail</a><a href="/applications/home-online-sellers.html">Amazon &amp; e-commerce</a><a href="/wholesale-planner.html">Wholesale planner</a><a href="/factory-capabilities.html">Factory capabilities</a><a href="/contact.html?channel=bulk#inquiry-form">Request a bulk quote</a></div></div>
         <div class="nav-drop">
           <a href="/pilates/"><span data-i18n="nav.pilates">Pilates</span><span class="nd-caret" aria-hidden="true"></span></a>
           <div class="nav-drop-menu">
@@ -170,8 +172,8 @@
       <h2>What are you planning?</h2>
       <p>Choose a starting point or send a question with the details you have.</p>
       <div class="sf-choices" hidden>
-        <button type="button" data-plan="print" aria-pressed="false">One printed mat</button>
         <button type="button" data-plan="bulk" aria-pressed="false">Private label &amp; bulk</button>
+        <button type="button" data-plan="print" aria-pressed="false">One printed mat</button>
         <button type="button" data-plan="studio" aria-pressed="false">Pilates equipment</button>
         <button type="button" data-plan="help" aria-pressed="false">Help me choose</button>
       </div>
@@ -216,6 +218,7 @@
             <input type="hidden" name="item_source" disabled />
           </div>
           <input type="hidden" name="project_type" disabled />
+
           <div class="field">
             <label for="inq-name" data-i18n="form.name">Your Name</label>
             <input type="text" name="name" required id="inq-name" />
@@ -258,7 +261,17 @@
             <label for="inq-destination">Destination country or port</label>
             <input type="text" id="inq-destination" name="destination" maxlength="100" />
           </div>
-          <input type="hidden" name="source_page" disabled />
+          <fieldset id="wb-project" hidden disabled>
+<legend>Wholesale project · optional</legend>
+<label>Sales channel<select name="buyer_channel">
+<option value="">Select if known</option><option value="distributor">Distributor or wholesaler</option><option value="amazon">Amazon or e-commerce</option><option value="retail">Retail or private label</option><option value="trade">Importer or sourcing agent</option><option value="project">Project purchase</option></select></label>
+<label>Current request<select name="buying_stage"><option value="">Select if known</option><option value="sample">Sample before bulk</option><option value="first">First production run</option><option value="repeat">Replenishment</option><option value="switch">Second supplier</option></select></label>
+<details><summary>Colour split, timing &amp; packaging</summary><label>Planned first run by colour<input name="first_run" maxlength="160" placeholder="e.g. 600 navy, 300 sand"></label>
+<label>Typical sales or reorder cycle<input name="reorder_cycle" maxlength="120" placeholder="e.g. 500 per month or quarterly"></label>
+<label>Target warehouse date<input type="date" name="warehouse_date"></label>
+<label>Warehouse and packing<input name="pack_route" maxlength="140" placeholder="FBA, third-party warehouse or retail pack"></label>
+</details></fieldset>
+<input type="hidden" name="source_page" disabled />
           <div class="field">
             <label for="inq-custom">Customization</label>
             <select name="customization" id="inq-custom">
@@ -325,5 +338,6 @@
   </footer>
 
   <script src="assets/js/main.js?v20261129buyers"></script>
+<script defer src="/assets/js/wholesale-enquiry.js"></script>
 </body>
 </html>

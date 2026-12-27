@@ -252,7 +252,7 @@ const I18N = {
     'faq.q16': 'Can you develop a new product from my sample or design?',
     'faq.a16': 'Absolutely. Our R&D team develops new items from your sample, sketch or concept — from material selection to final mass production, with a physical sample in about 7 days.',
     'faq.q17': 'How fast can I get a sample and bulk production?',
-    'faq.a17': 'Physical samples are ready in about 7 days with your logo, color and packaging. Bulk production takes 15–20 days; we confirm the exact timeline for your order at quotation.',
+    'faq.a17': 'Allow about 7 days for a standard sample after the artwork and specification are agreed. A typical 15–20 day production estimate starts after sample and packaging approval. Confirm timing by model, quantity and line availability. Transit and receiving are separate.',
     'faq.q18': 'What is your annual production capacity?',
     'faq.a18': 'We run 10 production lines with an annual capacity of 1,000,000+ yoga mats, plus rollers, blocks, bags and apparel — enough to support both growing brands and large repeat orders.',
     'faq.q19': 'Do you ship to the US, EU or Australia? Which incoterms (FOB, EXW, DDP)?',
@@ -818,6 +818,7 @@ if (form && !form.hasAttribute('data-cn-local')) {
       if (typeof gtag === 'function') {
         gtag('event', 'generate_lead', {
           form_name: 'inquiry',
+          ...(data.get('project_type')==='Private label or bulk' ? {purchase_type:'wholesale',buyer_channel:['distributor','amazon','retail','trade','project'].includes(data.get('buyer_channel'))?data.get('buyer_channel'):'unspecified'} : {}),
           product_interest: data.get('product') || 'unspecified',
           page_language: document.documentElement.lang || 'en',
           page_path: location.pathname,
