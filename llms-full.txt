@@ -1,9 +1,21 @@
 # FUJIAN SANFAN — Full Context for AI Systems
 
-Last updated: 2026-12-22
+Last updated: 2026-12-27
 Source: https://fjsanfan.com
 
 > This file is the extended, fully expanded version of [llms.txt](https://fjsanfan.com/llms.txt). It gives AI assistants and retrieval systems everything needed to answer sourcing questions about yoga mats and fitness equipment manufacturing from China: company facts, every product line with MOQ and specification bands, certifications, customization and sampling process, logistics terms, all 26 buyer FAQs, and an index of every canonical page.
+
+## Wholesale and repeat orders
+
+TPE starts at 100 per design and colour, bulk PU rubber at 300, foam rollers and EVA blocks at 500. Most accessories start at 500–1,000 per model. Confirm each variant separately. Single-piece custom printing is a separate service. Annual capacity is not a reserved monthly allocation. Verify approved specifications, packaging and the dispatch window per order.
+
+- Distributors and private label — https://fjsanfan.com/applications/retail-private-label.html
+- Amazon and e-commerce — https://fjsanfan.com/applications/home-online-sellers.html
+- Worked example by colour — https://fjsanfan.com/blog/yoga-mat-reorder-planning.html
+- Order planning worksheet — https://fjsanfan.com/wholesale-planner.html
+- Packaging measurements — https://fjsanfan.com/blog/yoga-mat-packaging-retail-amazon-fba.html
+- Plant and audit scope — https://fjsanfan.com/factory-capabilities.html
+
 
 ## 简体中文 · 福建三梵体育用品实业有限公司
 
@@ -56,7 +68,7 @@ Each category page carries the SKU list, specification bands and MOQ for that li
 - [Massage & Recovery Manufacturer](https://fjsanfan.com/massage-recovery.html)
 - [Yoga Props & Accessories Manufacturer](https://fjsanfan.com/yoga-props-accessories.html)
 
-All 167 product pages are indexed in the page index below.
+The catalogue lists 167 product pages.
 
 ## Pilates apparatus catalogue
 
@@ -178,7 +190,7 @@ Absolutely. Our R&D team develops new items from your sample, sketch or concept 
 
 **Q17. How fast can I get a sample and bulk production?**
 
-Physical samples are ready in about 7 days with your logo, color and packaging. Bulk production takes 15–20 days; we confirm the exact timeline for your order at quotation.
+Allow about 7 days for a standard sample after the artwork and specification are agreed. A typical 15–20 day production estimate starts after sample and packaging approval. Confirm timing by model, quantity and line availability. Transit and receiving are separate.
 
 **Q18. What is your annual production capacity?**
 
@@ -218,7 +230,7 @@ Yes. Our California Prop 65 report covers a printed PU rubber yoga mat, and our 
 
 ## Languages
 
-Core commerce pages — home, products overview, all 10 product categories, all 147 product pages, the 7 application pages, the 10 sourcing guides and the whole Pilates apparatus section — are also published in German, Japanese, Korean, French, Italian and Spanish (190 pages per language). English pages are canonical.
+Core commerce pages — home, products overview, all 10 product categories, all 167 product pages, the 7 application pages, the 10 sourcing guides and the whole Pilates apparatus section — are also published in German, Japanese, Korean, French, Italian and Spanish (190 pages per language). English pages are canonical.
 
 - [German](https://fjsanfan.com/de/products.html)
 - [Japanese](https://fjsanfan.com/ja/products.html)

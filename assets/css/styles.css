@@ -1833,3 +1833,5 @@ h1, h2, h3, .section-title { text-wrap: balance; }
   .site-footer .fcol.open > ul li a { line-height: 1.3; }
   .footer-bottom { margin-top: 22px; }
 }
+
+@media(min-width:1280px){.nav-links:has(.wb-menu){gap:clamp(11px,1vw,20px)}.nav-links:has(.wb-menu) > a,.nav-links:has(.wb-menu) .nav-drop > a{font-size:14px}}

@@ -1,8 +1,20 @@
 # FUJIAN SANFAN — Yoga & Fitness Manufacturing
 
-Last updated: 2026-12-22
+Last updated: 2026-12-27
 
 > FUJIAN SANFAN is an OEM/ODM yoga mat and fitness gear manufacturer founded in 2013 and based in Jinjiang, Fujian, China. TPE yoga mats from 100 pcs MOQ, bulk OEM PU/rubber mats from 300 pcs, custom-printed PU rubber mats from 1 piece, foam rollers from 500 pcs, 7-day physical sampling, 10 production lines and 1,000,000+ mats a year. ISO 9001:2015 · RoHS 2.0 tested · Prop 65 tested · amfori BSCI audited (renewal in progress).
+
+## Wholesale and repeat orders
+
+TPE starts at 100 per design and colour, bulk PU rubber at 300, foam rollers and EVA blocks at 500. Most accessories start at 500–1,000 per model. Confirm each variant separately. Single-piece custom printing is a separate service. Annual capacity is not a reserved monthly allocation. Verify approved specifications, packaging and the dispatch window per order.
+
+- Distributors and private label — https://fjsanfan.com/applications/retail-private-label.html
+- Amazon and e-commerce — https://fjsanfan.com/applications/home-online-sellers.html
+- Worked example by colour — https://fjsanfan.com/blog/yoga-mat-reorder-planning.html
+- Order planning worksheet — https://fjsanfan.com/wholesale-planner.html
+- Packaging measurements — https://fjsanfan.com/blog/yoga-mat-packaging-retail-amazon-fba.html
+- Plant and audit scope — https://fjsanfan.com/factory-capabilities.html
+
 
 ## 简体中文 · 福建三梵体育用品实业有限公司
 
@@ -88,7 +100,7 @@ The 2026 catalogue overview lists 69 machines across seven series, including 46 
 
 ## Languages
 
-Core commerce pages — home, products overview, all 10 product categories, all 147 product pages, the 7 application pages, the 10 sourcing guides and the whole Pilates apparatus section — are also published in German, Japanese, Korean, French, Italian and Spanish (190 pages per language):
+Core commerce pages — home, products overview, all 10 product categories, all 167 product pages, the 7 application pages, the 10 sourcing guides and the whole Pilates apparatus section — are also published in German, Japanese, Korean, French, Italian and Spanish (190 pages per language):
 
 - [German](https://fjsanfan.com/de/products.html)
 - [Japanese](https://fjsanfan.com/ja/products.html)
@@ -146,7 +158,7 @@ Most buyer questions are answered on the page itself rather than in a separate F
 is tagged with FAQPage structured data so the question and answer can be lifted whole:
 
 - [Sourcing, MOQ, compliance, customization, lead time and Amazon FBA —](https://fjsanfan.com/faq.html)
-- Every one of the 147 product pages answers its own MOQ, OEM/ODM sample, customization, size & thickness and compliance questions, with the figures taken from that product's specification table
+- Every one of the 167 product pages answers its own MOQ, OEM/ODM sample, customization, size & thickness and compliance questions, with the figures taken from that product's specification table
 - All 9 Pilates apparatus pages answer MOQ, sampling, customization, materials, export packaging and geometry questions (reformer, cadillac, wunda chair, ladder barrel, spine corrector, tower, studio set, specialty)
 - The 6 application pages each carry a bill of materials, a curated SKU list and buyer FAQs
 
