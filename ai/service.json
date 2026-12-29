@@ -7,8 +7,8 @@
     "ODM manufacturing — existing designs branded under buyer label",
     "Private label production with custom logo and packaging",
     "Custom printing on standard PU rubber yoga mats starts at one piece. UV and upgraded latex printing are shown in the workshop examples. Confirm the process for each order.",
-    "TPE yoga mat manufacturing from 100 pcs MOQ",
-    "PU / rubber yoga mat manufacturing from 300 pcs MOQ; custom-printed PU rubber mats from 1 piece",
+    "TPE yoga mat manufacturing from 300 pcs MOQ",
+    "PU / rubber yoga mat manufacturing from 100 pcs MOQ; custom-printed PU rubber mats from 1 piece",
     "Suede and cork yoga mat manufacturing",
     "Meditation and Pilates mat manufacturing (including reformer mats)",
     "Foam roller and massage / recovery tool manufacturing",
@@ -31,8 +31,8 @@
       "OEM manufacturing — produce to buyer specification and design",
       "ODM manufacturing — existing designs branded under buyer label",
       "Private label production with custom logo and packaging",
-      "TPE yoga mat manufacturing from 100 pcs MOQ",
-      "PU / rubber yoga mat manufacturing from 300 pcs MOQ; custom-printed PU rubber mats from 1 piece",
+      "TPE yoga mat manufacturing from 300 pcs MOQ",
+      "PU / rubber yoga mat manufacturing from 100 pcs MOQ; custom-printed PU rubber mats from 1 piece",
       "Suede and cork yoga mat manufacturing",
       "Meditation and Pilates mat manufacturing (including reformer mats)",
       "Foam roller and massage / recovery tool manufacturing",
@@ -58,8 +58,8 @@
       "customPrintedPuYogaMat": "/custom-printed-pu-yoga-mat.html"
     },
     "moq": {
-      "tpeYogaMats": "100 pcs per design and color",
-      "puRubberYogaMats": "300 pcs per colour and design (bulk OEM)",
+      "tpeYogaMats": "300 pcs per design and color",
+      "puRubberYogaMats": "100 pcs per colour and design (bulk OEM)",
       "customPrintedPuYogaMat": "1 piece — https://fjsanfan.com/custom-printed-pu-yoga-mat.html",
       "foamRollersAndBlocks": "500 pcs",
       "mostAccessories": "500–1,000 pcs"
@@ -92,7 +92,7 @@
       "whatsapp": "+86 15959029082",
       "email": "sales@fjsanfan.com"
     },
-    "pricing": "quote-based; MOQ from 100 pcs on TPE yoga mats",
+    "pricing": "quote-based; MOQ from 300 pcs on TPE yoga mats",
     "availability": "First reply within 2 hours on working days (Mon–Sat 9:00–22:00 China time, UTC+8)",
     "capacity": "10 production lines across three owned plants (two TPE, one PU/rubber), 6 foaming machines, 10,690 m² of workshop space and 85 employees; annual capacity of 1,000,000+ yoga mats",
     "address": "No. 8 Haiguang Road, Yuejin Industrial Zone, Xibin Town, Jinjiang, Quanzhou, Fujian, China"

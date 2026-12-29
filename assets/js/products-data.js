@@ -4,43 +4,43 @@
 window.SANFAN_PRODUCTS = {
   ym1: {
     id: 'ym1', cat: 'yoga', img: 'assets/img/tpe-mat-1.webp', gallery: ['assets/img/tpe-mat-1.webp'],
-    specs: { material: 'TPE (eco double-layer)', size: '1830×610 / 1830×800 / 1850×900 / 2000×1000 / 1850×1220 mm', thickness: '4–12 mm', moq: '100 pcs', colors: 'Custom colors & prints', cert: 'ISO 9001:2015 factory · RoHS 2.0 / Prop 65 tested mats · amfori BSCI audited (2025, renewal in progress)', packing: 'Shrink wrap + carton' },
+    specs: { material: 'TPE (eco double-layer)', size: '1830×610 / 1830×800 / 1850×900 / 2000×1000 / 1850×1220 mm', thickness: '4–12 mm', moq: '300 pcs', colors: 'Custom colors & prints', cert: 'ISO 9001:2015 factory · RoHS 2.0 / Prop 65 tested mats · amfori BSCI audited (2025, renewal in progress)', packing: 'Shrink wrap + carton' },
     en: { overview: 'Our best-selling eco TPE yoga mat, made from a double-layer non-slip material that is lightweight, recyclable and free of PVC and toxic odors. A reliable choice for studios, gyms and private-label lines.', features: ['Double-layer eco TPE, no PVC, no odor', 'Textured non-slip surface on both sides', 'Widths 61–122 cm, thickness 4–12 mm, fully customizable'] },
     zh: { overview: '我们的畅销环保 TPE 瑜伽垫，采用双层防滑材质，轻便可回收，无 PVC、无异味。是瑜伽馆、健身房与贴牌线的可靠之选。', features: ['双层环保 TPE，无 PVC、无异味', '正反双面防滑纹理', '宽度 61–122 cm，厚度 4–12 mm，可定制'] }
   },
   ym2: {
     id: 'ym2', cat: 'yoga', img: 'assets/img/tpe-mat-2.webp', gallery: ['assets/img/tpe-mat-2.webp'],
-    specs: { material: 'TPE (eco double-layer)', size: '80 / 122 cm width; 1830–2000 mm length', thickness: '4–12 mm', moq: '100 pcs', colors: 'Custom colors & prints', cert: 'ISO 9001:2015 factory · RoHS 2.0 / Prop 65 tested mats · amfori BSCI audited (2025, renewal in progress)', packing: 'Shrink wrap + carton' },
+    specs: { material: 'TPE (eco double-layer)', size: '80 / 122 cm width; 1830–2000 mm length', thickness: '4–12 mm', moq: '300 pcs', colors: 'Custom colors & prints', cert: 'ISO 9001:2015 factory · RoHS 2.0 / Prop 65 tested mats · amfori BSCI audited (2025, renewal in progress)', packing: 'Shrink wrap + carton' },
     en: { overview: 'Extra-wide TPE mat built for dynamic flow, partner and hot yoga. Same eco double-layer grip in an 80/122 cm width.', features: ['80 / 122 cm extra-wide format', 'Eco double-layer TPE grip', 'Ideal for dynamic and partner practice'] },
     zh: { overview: '加宽版 TPE 垫，专为流瑜伽、双人及高温瑜伽设计。80/122 cm 宽度，同样环保双层抓地。', features: ['80 / 122 cm 加宽版', '环保双层 TPE 抓地', '适合流瑜伽与双人练习'] }
   },
   ym3: {
     id: 'ym3', cat: 'yoga', img: 'assets/img/tpe-mat-3.webp', gallery: ['assets/img/tpe-mat-3.webp'],
-    specs: { material: 'TPE (eco double-layer)', size: '122 cm width; 1830–2000 mm length', thickness: '4–12 mm', moq: '100 pcs', colors: 'Custom colors & prints', cert: 'ISO 9001:2015 factory · RoHS 2.0 / Prop 65 tested mats · amfori BSCI audited (2025, renewal in progress)', packing: 'Shrink wrap + carton' },
+    specs: { material: 'TPE (eco double-layer)', size: '122 cm width; 1830–2000 mm length', thickness: '4–12 mm', moq: '300 pcs', colors: 'Custom colors & prints', cert: 'ISO 9001:2015 factory · RoHS 2.0 / Prop 65 tested mats · amfori BSCI audited (2025, renewal in progress)', packing: 'Shrink wrap + carton' },
     en: { overview: 'Wide-format TPE mat for couples and family use — non-slip and easy to wipe clean after every session.', features: ['Wide format for 2 persons', 'Non-slip, easy to clean', 'Eco double-layer TPE'] },
     zh: { overview: '双人加宽版 TPE 垫，适合情侣与家庭使用，防滑且每次练习后易清洁。', features: ['双人加宽版', '防滑、易清洁', '环保双层 TPE'] }
   },
   ym4: {
     id: 'ym4', cat: 'yoga', img: 'assets/img/tpe-foldable-1.webp', gallery: ['assets/img/tpe-foldable-1.webp'],
-    specs: { material: 'TPE (eco double-layer)', size: 'Tri-fold, opens flat; 1830×610 mm', thickness: '6 mm', moq: '100 pcs', colors: 'Custom colors', cert: 'ISO 9001:2015 factory · RoHS 2.0 / Prop 65 tested mats · amfori BSCI audited (2025, renewal in progress)', packing: 'Folded + carton' },
+    specs: { material: 'TPE (eco double-layer)', size: 'Tri-fold, opens flat; 1830×610 mm', thickness: '6 mm', moq: '300 pcs', colors: 'Custom colors', cert: 'ISO 9001:2015 factory · RoHS 2.0 / Prop 65 tested mats · amfori BSCI audited (2025, renewal in progress)', packing: 'Folded + carton' },
     en: { overview: 'Tri-fold TPE mat that opens flat with no curl and packs into a backpack — the go-anywhere travel mat.', features: ['Tri-fold, opens flat, no curl', '6 mm cushioning', 'Ultra-portable, backpack-friendly'] },
     zh: { overview: '三折 TPE 垫，平铺不卷边，可塞进背包，是走到哪练到哪的旅行垫。', features: ['三折平铺不卷边', '6 mm 缓冲', '超便携，可塞背包'] }
   },
   ym5: {
     id: 'ym5', cat: 'yoga', img: 'assets/img/pu-rubber-mat-1.webp', gallery: ['assets/img/pu-rubber-mat-1.webp'],
-    specs: { material: 'Natural rubber base + PU top', size: '1830×610 / 1850×800 mm', thickness: '4–6 mm', moq: 'On request', colors: 'Custom colors', cert: 'ISO 9001:2015 factory · amfori BSCI audited (2025, renewal in progress)', packing: 'Shrink wrap + carton' },
+    specs: { material: 'Natural rubber base + PU top', size: '1830×610 / 1850×800 mm', thickness: '4–6 mm', moq: '100 pcs', colors: 'Custom colors', cert: 'ISO 9001:2015 factory · amfori BSCI audited (2025, renewal in progress)', packing: 'Shrink wrap + carton' },
     en: { overview: 'Premium natural-rubber mat with a PU anti-slip top — the mat studios and hot-yoga lovers ask for by name.', features: ['Natural rubber base + PU top', 'Superior grip for hot yoga', 'Premium studio-grade finish'] },
     zh: { overview: '天然橡胶底 + PU 防滑面高端垫，瑜伽馆与高温瑜伽爱好者的首选"土豪垫"。', features: ['天然橡胶底 + PU 面', '高温瑜伽超强抓地', '瑜伽馆级高端工艺'] }
   },
   ym6: {
     id: 'ym6', cat: 'yoga', img: 'assets/img/pu-rubber-mat-4.webp', gallery: ['assets/img/pu-rubber-mat-4.webp'],
-    specs: { material: 'Natural rubber base + PU top', size: '1830×610 / 1850×800 mm', thickness: '4–6 mm', moq: 'On request', colors: 'Custom colors', cert: 'ISO 9001:2015 factory · amfori BSCI audited (2025, renewal in progress)', packing: 'Shrink wrap + carton' },
+    specs: { material: 'Natural rubber base + PU top', size: '1830×610 / 1850×800 mm', thickness: '4–6 mm', moq: '100 pcs', colors: 'Custom colors', cert: 'ISO 9001:2015 factory · amfori BSCI audited (2025, renewal in progress)', packing: 'Shrink wrap + carton' },
     en: { overview: 'Matte frosted PU surface with elegant feel and high sweat-absorption — built for intense sessions.', features: ['Matte frosted PU surface', 'High sweat-absorption grip', 'Elegant, premium feel'] },
     zh: { overview: '磨砂 PU 表面，触感高级，强吸汗抓地，为高强度训练而生。', features: ['磨砂 PU 表面', '强吸汗抓地', '触感高级'] }
   },
   ym7: {
     id: 'ym7', cat: 'yoga', img: 'assets/img/pu-rubber-mat-2.webp', gallery: ['assets/img/pu-rubber-mat-2.webp'],
-    specs: { material: 'Natural rubber base + PU top', size: '1830×610 / 1850×800 mm', thickness: '4–6 mm', moq: 'On request', colors: 'Custom colors', cert: 'ISO 9001:2015 factory · amfori BSCI audited (2025, renewal in progress)', packing: 'Shrink wrap + carton' },
+    specs: { material: 'Natural rubber base + PU top', size: '1830×610 / 1850×800 mm', thickness: '4–6 mm', moq: '100 pcs', colors: 'Custom colors', cert: 'ISO 9001:2015 factory · amfori BSCI audited (2025, renewal in progress)', packing: 'Shrink wrap + carton' },
     en: { overview: 'Camouflage-print PU rubber mat with a bold, brandable look — great for branded and promotional lines.', features: ['Bold camo print', 'PU rubber grip', 'Ideal for branded lines'] },
     zh: { overview: '迷彩印花 PU 橡胶垫，外观硬朗、适合做品牌与促销线。', features: ['硬朗迷彩印花', 'PU 橡胶抓地', '适合品牌定制线'] }
   },
