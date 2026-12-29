@@ -1,0 +1,47 @@
+/* Procurement examples share the storefront's typography and palette. */
+section.sf-case {
+  --deep:#113f35; --leaf:#0d6250;
+  width:100%; max-width:1080px; min-width:0; margin:clamp(24px,4vw,44px) auto;
+  padding:clamp(18px,3vw,32px); background:#f3f7f4; color:var(--deep);
+  border:1px solid #d4e1d9; border-radius:18px; box-sizing:border-box;
+  text-align:left; overflow-wrap:anywhere; scroll-margin-top:105px;
+}
+.sf-case * {box-sizing:border-box}
+.sf-case .sf-caption {font:650 12px/1.5 var(--font); text-transform:uppercase; letter-spacing:.12em; color:var(--leaf); margin:0 0 9px}
+.sf-case h2,.sf-case h3 {font:650 clamp(21px,2.15vw,30px)/1.24 var(--font);letter-spacing:-.025em;color:var(--deep);margin:0 0 12px;text-wrap:pretty}
+.sf-case p,.sf-case dd,.sf-case dt {font:400 16px/1.62 var(--font); margin:8px 0; max-width:78ch; color:#344e47}
+.sf-case dl {margin:18px 0 0}
+.sf-case dl>div {display:grid;grid-template-columns:minmax(128px,26%) 1fr;gap:20px; padding:13px 0;border-top:1px solid #d2e1d8}
+.sf-case dl dt,.sf-case dl dd {margin:0}
+.sf-case dl dt,.sf-case strong {font-weight:650;color:var(--deep)}
+.sf-case .sf-next {display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px; margin-top:18px}
+.sf-case .sf-next a {color:var(--leaf);font:650 15px/1.55 var(--font);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#89b3a8}
+.sf-case .sf-next a:hover {text-decoration-color:currentColor}
+.sf-case .sf-next a:focus-visible,.sf-case button:focus-visible,.sf-case input:focus-visible {outline:3px solid #217665;outline-offset:3px}
+.sf-case .sf-compare,.sf-case .sf-cost-fields {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.sf-case .sf-compare>div {padding:17px;background:white;border-radius:12px;min-width:0}
+.sf-case .sf-compare b {display:block;font:650 18px/1.4 var(--font);color:var(--deep)}
+.sf-case .sf-compare p:last-child {margin-bottom:0}
+.sf-case .sf-cost-fields label {display:grid;align-content:space-between;gap:6px;font:550 14px/1.45 var(--font);min-width:0;margin:0;color:#265246}
+.sf-case .sf-cost-fields input {min-width:0;width:100%;background:white;border:1px solid #9cb9ae;padding:11px 12px;font:500 17px/1.25 var(--font);color:var(--deep);border-radius:8px}
+.sf-case .sf-total {display:block;padding:18px;color:white;background:var(--deep);border-radius:12px;font:550 17px/1.5 var(--font);font-variant-numeric:tabular-nums}
+.sf-case button {border:1px solid #215e4c;cursor:pointer;border-radius:24px;padding:10px 18px;color:#fff;background:#105643;font:600 15px/1.4 var(--font);width:auto}
+.sf-case button:hover {background:#083c32}
+.sf-case [hidden] {display:none!important}
+.sf-case [role=status] {font-size:14px}
+.sf-case .sf-message {padding:16px 18px;background:white;border-left:3px solid #498673;user-select:all}
+.sf-strip {width:min(1180px,90%);margin:auto}
+.sf-strip .sf-case {max-width:none}
+:lang(zh) .sf-case h2 {letter-spacing:0;line-height:1.4}
+:lang(zh) .sf-case p,:lang(zh) .sf-case dd {line-height:1.8}
+:lang(zh) .sf-case .sf-caption {font-size:13px}
+@media(max-width:640px){
+.sf-case .sf-compare,.sf-case dl>div {grid-template-columns:1fr;gap:7px}
+.sf-case dl>div {padding:12px 0}
+.sf-case .sf-cost-fields {grid-template-columns:1fr;gap:14px}
+.sf-case .sf-next {gap:14px 18px}
+.sf-case p,.sf-case dd,.sf-case dt {font-size:15px}
+}
+@media print{.sf-case button,.sf-case .sf-next{display:none}.sf-case .sf-total{background:white;color:black}}
+.cn-main .sf-entry {margin:18px 0 0;line-height:1.8;font-size:15px;color:#465b54}
+.cn-main .sf-entry a {font-weight:600;color:#105643;text-underline-offset:4px;text-decoration:underline}
