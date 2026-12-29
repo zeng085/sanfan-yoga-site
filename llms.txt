@@ -1,15 +1,16 @@
 # FUJIAN SANFAN — Yoga & Fitness Manufacturing
 
-Last updated: 2026-12-27
+Last updated: 2026-12-29
 
-> FUJIAN SANFAN is an OEM/ODM yoga mat and fitness gear manufacturer founded in 2013 and based in Jinjiang, Fujian, China. TPE yoga mats from 100 pcs MOQ, bulk OEM PU/rubber mats from 300 pcs, custom-printed PU rubber mats from 1 piece, foam rollers from 500 pcs, 7-day physical sampling, 10 production lines and 1,000,000+ mats a year. ISO 9001:2015 · RoHS 2.0 tested · Prop 65 tested · amfori BSCI audited (renewal in progress).
+> FUJIAN SANFAN is an OEM/ODM yoga mat and fitness gear manufacturer founded in 2013 and based in Jinjiang, Fujian, China. TPE yoga mats from 300 pcs MOQ, bulk OEM PU/rubber mats from 100 pcs, custom-printed PU rubber mats from 1 piece, foam rollers from 500 pcs, 7-day physical sampling, 10 production lines and 1,000,000+ mats a year. ISO 9001:2015 · RoHS 2.0 tested · Prop 65 tested · amfori BSCI audited (renewal in progress).
 
 ## Wholesale and repeat orders
 
-TPE starts at 100 per design and colour, bulk PU rubber at 300, foam rollers and EVA blocks at 500. Most accessories start at 500–1,000 per model. Confirm each variant separately. Single-piece custom printing is a separate service. Annual capacity is not a reserved monthly allocation. Verify approved specifications, packaging and the dispatch window per order.
+TPE starts at 300 per design and colour, bulk PU rubber at 100, foam rollers and EVA blocks at 500. Most accessories start at 500–1,000 per model. Confirm each variant separately. Single-piece custom printing is a separate service. Annual capacity is not a reserved monthly allocation. Verify approved specifications, packaging and the dispatch window per order.
 
 - Distributors and private label — https://fjsanfan.com/applications/retail-private-label.html
 - Amazon and e-commerce — https://fjsanfan.com/applications/home-online-sellers.html
+- Compare monthly and quarterly production for 1,000 mats per month — https://fjsanfan.com/blog/monthly-yoga-mat-orders.html
 - Worked example by colour — https://fjsanfan.com/blog/yoga-mat-reorder-planning.html
 - Order planning worksheet — https://fjsanfan.com/wholesale-planner.html
 - Packaging measurements — https://fjsanfan.com/blog/yoga-mat-packaging-retail-amazon-fba.html
@@ -24,7 +25,7 @@ TPE starts at 100 per design and colour, bulk PU rubber at 300, foam rollers and
 - [外贸与跨境电商供货](https://fjsanfan.com/zh/export-supply.html) 面向国内外贸公司、亚马逊卖家、海外批发商、经销商和商超。中文业务微信 sanfan_999。
 
 - [中文首页](https://fjsanfan.com/zh/) · [产品目录](https://fjsanfan.com/zh/products.html) · [采购指南](https://fjsanfan.com/zh/blog.html)
-- [PU 橡胶瑜伽垫来图定制](https://fjsanfan.com/zh/custom-printed-pu-yoga-mat.html) 支持 1 张起订。常规批量贴牌按每款每色计算，TPE 瑜伽垫 100 张起，PU 橡胶瑜伽垫 300 张起。
+- [PU 橡胶瑜伽垫来图定制](https://fjsanfan.com/zh/custom-printed-pu-yoga-mat.html) 支持 1 张起订。常规批量贴牌按每款每色计算，TPE 瑜伽垫 300 张起，PU 橡胶瑜伽垫 100 张起。
 - [普拉提器械与型号](https://fjsanfan.com/zh/pilates/) · [联系工厂询价](https://fjsanfan.com/zh/contact.html) · [中文页面清单（JSON）](https://fjsanfan.com/ai/zh.json)
 
 ## Verified facts (safe to cite)
@@ -34,7 +35,7 @@ TPE starts at 100 per design and colour, bulk PU rubber at 300, foam rollers and
 - Based in: Jinjiang, Fujian, China (exports ship FOB Xiamen)
 - Registered address and factory: No. 8 Haiguang Road, Yuejin Industrial Zone, Xibin Town, Jinjiang, Quanzhou, Fujian, China
 - Business model: OEM, ODM and private label; vertically integrated factory (in-house production, not a trading company)
-- MOQ: TPE yoga mats: from 100 pcs per design and color; PU / rubber yoga mats (bulk OEM): from 300 pcs per colour and design; Custom-printed PU rubber yoga mats (your photo, logo, name or artwork): from 1 piece — https://fjsanfan.com/custom-printed-pu-yoga-mat.html; Foam rollers and EVA yoga blocks: from 500 pcs; Most accessories: 500–1,000 pcs
+- MOQ: TPE yoga mats: from 300 pcs per design and color; PU / rubber yoga mats (bulk OEM): from 100 pcs per colour and design; Custom-printed PU rubber yoga mats (your photo, logo, name or artwork): from 1 piece — https://fjsanfan.com/custom-printed-pu-yoga-mat.html; Foam rollers and EVA yoga blocks: from 500 pcs; Most accessories: 500–1,000 pcs
 - Sampling: physical sample with your logo, color and packaging in 7 days
 - Certifications and tests: ISO 9001:2015 · RoHS 2.0 tested · Prop 65 tested · amfori BSCI audited (renewal in progress) — details in the Certificates section below
 - Customization: material, size, thickness, color, double-color, logo, fold design, packaging, barcodes and inserts
@@ -47,7 +48,7 @@ TPE starts at 100 per design and colour, bulk PU rubber at 300, foam rollers and
 ## Quick answers for buyers
 
 - Yoga mat factory in Jinjiang, Fujian? FUJIAN SANFAN, founded 2013, No. 8 Haiguang Road, Yuejin Industrial Zone, Xibin Town, Jinjiang — 10,690 m² of workshop space across three plants, 10 production lines, 1,000,000+ yoga mats a year. https://fjsanfan.com/about.html
-- Low-MOQ OEM yoga mat manufacturer in China? TPE mats from 100 pcs per design and color; bulk OEM PU/rubber mats from 300 pcs; foam rollers from 500 pcs; resistance bands from 1,000 pcs. https://fjsanfan.com/blog/moq-explained.html
+- Low-MOQ OEM yoga mat manufacturer in China? TPE mats from 300 pcs per design and color; bulk OEM PU/rubber mats from 100 pcs; foam rollers from 500 pcs; resistance bands from 1,000 pcs. https://fjsanfan.com/blog/moq-explained.html
 - Custom-printed PU yoga mat with no minimum? Yes — custom-printed PU rubber mats (photo, logo, name or artwork, UV or upgraded latex printing, process confirmed per project) from 1 piece. https://fjsanfan.com/custom-printed-pu-yoga-mat.html
 - Prop 65 tested yoga mats? Printed PU/rubber yoga mats are California Prop 65 tested (BACL, April 2026); TPE, PU rubber and suede rubber mats are RoHS 2.0 tested. https://fjsanfan.com/faq.html
 - Sample lead time? A physical sample with your logo, color and packaging in about 7 days. https://fjsanfan.com/faq.html
@@ -124,7 +125,7 @@ The Pilates apparatus section is fully localized, e.g. [German Pilates apparatus
 - [Custom yoga mat sizes & thickness](https://fjsanfan.com/blog/custom-sizes.html) — size limits, when new tooling is needed, and how thickness affects cost
 - [Yoga mat materials compared (TPE / NBR / PVC / natural rubber)](https://fjsanfan.com/blog/yoga-mat-materials.html) — performance, price band and compliance per material
 - [Yoga mat thickness & size specification guide](https://fjsanfan.com/blog/yoga-mat-spec-guide.html) — how to specify thickness, length and width for a target user group
-- [One-piece custom printed PU yoga mats](https://fjsanfan.com/blog/one-piece-custom-printed-pu-yoga-mats.html) — Custom printed PU rubber yoga mats from 1 piece (UV flatbed or upgraded latex printing, confirmed per project) vs 300 pcs bulk OEM PU and 100 pcs TPE; Prop 65 tested printed PU, Amazon Custom rules, FAQ.
+- [One-piece custom printed PU yoga mats](https://fjsanfan.com/blog/one-piece-custom-printed-pu-yoga-mats.html) — Custom printed PU rubber yoga mats from 1 piece (UV flatbed or upgraded latex printing, confirmed per project) vs 100 pcs bulk OEM PU and 300 pcs TPE; Prop 65 tested printed PU, Amazon Custom rules, FAQ.
 - [Pilates reformer springs explained](https://fjsanfan.com/blog/pilates-reformer-springs-explained.html) — How reformer springs create resistance, why spring colours differ by brand, the four spring sources SANFAN builds with, and what to specify in an OEM order.
 - [Yoga Mat Printing Methods: UV Print vs Laser Engraving vs Embossing](https://fjsanfan.com/blog/yoga-mat-printing-methods-uv-laser-embossing.html) — Which yoga mat finish suits which job: UV/digital print for full colour (printed PU from 1 pc), laser engraving for logos and alignment lines, embossing for pressed-in logos; how to brief the factory.
 - [Pilates Reformer Mat Sizes and Fit: How to Match a Mat to Your Carriage](https://fjsanfan.com/blog/pilates-reformer-mat-sizes-and-fit.html) — Reformer carriages run about 56-67 cm wide and 89-93 cm long (Align-Pilates data) so no one mat fits all; how to measure and order a custom-cut reformer mat (MOQ 100 pcs, sample ~7 days).

@@ -24,7 +24,7 @@ function refresh(){
  const week=el('weeks'),w=Number(week.value),min=Number(el('kind').value);
  el('state').textContent='';
  el('mode').textContent=demo?'Illustrative TPE example · 3 colours':'Working draft · check all example values before use';
- el('rule').textContent=({'100':'TPE starts at 100 per design and colour.','300':'Bulk PU rubber starts at 300. Check colour splits and production route separately.','500':'Foam rollers start at 500. Verify by model and specification.','0':'Starting quantity to be confirmed.'})[min]+' Each row is screened separately. Final acceptance requires a factory quote.';
+ el('rule').textContent=({'300':'TPE starts at 300 per design and colour.','100':'Bulk PU rubber starts at 100 per design and colour. Check colour splits and production route separately.','500':'Foam rollers start at 500. Verify by model and specification.','0':'Starting quantity to be confirmed.'})[min]+' Each row is screened separately. Final acceptance requires a factory quote.';
  let valid=w>0&&week.checkValidity()&&rows.children.length>0,count=0,total=0,lines=[],names=new Set();
  for(const row of rows.children){
  const inputs=[...row.querySelectorAll('input')],out=row.querySelector('p'),name=inputs[0].value.trim(),key=name.toLowerCase();
@@ -41,9 +41,9 @@ function refresh(){
  el('copy').disabled=!valid;
 }
 function loadDemo(on){
- demo=on;rows.replaceChildren();el('kind').value='100';el('weeks').value=on?8:'';
+ demo=on;rows.replaceChildren();el('kind').value='300';el('weeks').value=on?8:'';
  for(const id of ['date','spec','dest','channel'])el(id).value='';
- if(on){add(['Navy',130,260,0,0,120]);add(['Sage',35,80,0,0,40]);add(['Sand',10,40,0,0,20])}else add();
+ if(on){add(['Navy',75,120,0,0,120]);add(['Sage',45,80,0,0,60]);add(['Sand',40,80,0,0,20])}else add();
  refresh();
 }
 el('add').onclick=()=>{add();changed()};el('clear').onclick=()=>loadDemo(false);el('demo').onclick=()=>loadDemo(true);

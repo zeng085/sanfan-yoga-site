@@ -37,7 +37,7 @@ FACTS = (f'{COMPANY}成立于 2013 年，位于{ADDRESS}。'
          '三座自有工厂的厂房总面积为 10,690 平方米，员工 85 人。两座工厂专做 TPE 垫，一座生产 PU 和橡胶垫。'
          '三座工厂共配备 6 台发泡机、10 条生产线，瑜伽垫年产能 100 万张以上。')
 FACTORY_QA = [('三梵在哪里生产瑜伽垫？', FACTS)]
-TERMS = ('常规批量贴牌按每款每色计算，TPE 瑜伽垫 100 张起，PU 橡胶垫 300 张起。'
+TERMS = ('常规批量贴牌按每款每色计算，TPE 瑜伽垫 300 张起，PU 橡胶垫 100 张起。'
          '标准 PU 橡胶垫来图印刷 1 张起，常规项目实物打样约 7 天，具体以图稿、材料及工艺确认为准。')
 FEATURED = {'ym1', 'ym2', 'ym3', 'ym4', 'ym5', 'ym6', 'ym7', 'rb1',
             'oil-painting-style-yoga-mat', 'pu-rubber-yoga-mat-with-alignment-lines',
@@ -296,7 +296,7 @@ def printed():
                'yellow-meadow':'花田 · 标志留白','rose-alignment':'玫瑰粉 · 中轴定位',
                'orange-alignment':'橙色曼陀罗 · 图案对称','plum-alignment':'梅紫色 · 线条反差'}
     body += section('成品实拍',grid(f'<figure><a href="/assets/img/custom-print/{key}.webp">{image("assets/img/custom-print/"+key+".webp",caption)}</a><figcaption>{caption}</figcaption></figure>' for key,caption in samples.items()),'print-gallery-title')
-    body += section('一件定制与批量贴牌怎样报价？','<p>一件起印适用于标准 PU 橡胶垫。批量贴牌通常每款每色 300 件起。报价前请注明尺寸、数量、印刷范围及收货城市。可先加微信发送原图，注明图案方向和印刷范围。</p><div class="cn-actions">'+
+    body += section('一件定制与批量贴牌怎样报价？','<p>一件起印适用于标准 PU 橡胶垫。批量贴牌通常每款每色 100 件起。报价前请注明尺寸、数量、印刷范围及收货城市。可先加微信发送原图，注明图案方向和印刷范围。</p><div class="cn-actions">'+
                     link(CONTACT+'?product=yoga&item=PU印花瑜伽垫','微信定制询价','btn btn-primary')+
                     '<template lang="en"><a href="mailto:sales@fjsanfan.com">Email</a></template>'+link('blog/one-piece-custom-printed-pu-yoga-mats.html','实样验收指南 →')+'</div>', 'printed-sample-quote')
     body += section('印花常见问题',faq(questions[:3]))
@@ -346,8 +346,8 @@ def information():
 # Translate published table values, keeping dimensions and units intact.
 terms = {
     '500 pcs, in line with our eva yoga blocks · confirmed per size at quotation': '参考 500 件，按尺寸核实',
-    'tpe: 100 pcs per design and colour · nbr / eva: on request': 'TPE 每款每色 100 件，NBR / EVA 另询',
-    'tpe: 100 pcs per design per colour; pvc: confirmed at quote': 'TPE 每款每色 100 件，PVC 另询',
+    'tpe: 300 pcs per design and colour · nbr / eva: on request': 'TPE 每款每色 300 件，NBR / EVA 另询',
+    'tpe: 300 pcs per design per colour; pvc: confirmed at quote': 'TPE 每款每色 300 件，PVC 另询',
     'per design and colour':'每款每色', 'pcs':'件', 'confirmed at quote':'询价确认', 'on request':'另询',
     'natural rubber base, pu top':'天然橡胶底，PU 面层', 'natural rubber':'天然橡胶', 'rubber':'橡胶',
     'polyester cotton':'涤棉','polyester-cotton':'涤棉','polyester':'涤纶','sponge':'海绵','nylon taffeta':'尼丝纺',
@@ -430,10 +430,10 @@ def catalog():
                 if group == 'bands':
                     qty = '常规弹力带通常 1,000 件起，具体按材质、阻力档位和每套条数另询。'
                 elif slug == 'pu-rubber-yoga-mats':
-                    qty = '常规批量贴牌每款每色 300 张起。标准 PU 橡胶垫来图印刷 1 张起，特殊尺寸或开模需单独确认。'
+                    qty = '常规批量贴牌每款每色 100 张起。标准 PU 橡胶垫来图印刷 1 张起，特殊尺寸或开模需单独确认。'
                 else:
                     assert slug == 'tpe-yoga-mats'
-                    qty = '常规 TPE 瑜伽垫每款每色 100 张起。特殊规格和混色订单需另行核实。'
+                    qty = '常规 TPE 瑜伽垫每款每色 300 张起。特殊规格和混色订单需另行核实。'
                 body += section('采购常见问题', faq([
                     (e(title) + '批量贴牌多少件起订？', qty),
                     ('这款产品询价时要核对什么？', e(advice))]))

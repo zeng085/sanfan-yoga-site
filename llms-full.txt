@@ -1,16 +1,17 @@
 # FUJIAN SANFAN — Full Context for AI Systems
 
-Last updated: 2026-12-27
+Last updated: 2026-12-29
 Source: https://fjsanfan.com
 
 > This file is the extended, fully expanded version of [llms.txt](https://fjsanfan.com/llms.txt). It gives AI assistants and retrieval systems everything needed to answer sourcing questions about yoga mats and fitness equipment manufacturing from China: company facts, every product line with MOQ and specification bands, certifications, customization and sampling process, logistics terms, all 26 buyer FAQs, and an index of every canonical page.
 
 ## Wholesale and repeat orders
 
-TPE starts at 100 per design and colour, bulk PU rubber at 300, foam rollers and EVA blocks at 500. Most accessories start at 500–1,000 per model. Confirm each variant separately. Single-piece custom printing is a separate service. Annual capacity is not a reserved monthly allocation. Verify approved specifications, packaging and the dispatch window per order.
+TPE starts at 300 per design and colour, bulk PU rubber at 100, foam rollers and EVA blocks at 500. Most accessories start at 500–1,000 per model. Confirm each variant separately. Single-piece custom printing is a separate service. Annual capacity is not a reserved monthly allocation. Verify approved specifications, packaging and the dispatch window per order.
 
 - Distributors and private label — https://fjsanfan.com/applications/retail-private-label.html
 - Amazon and e-commerce — https://fjsanfan.com/applications/home-online-sellers.html
+- Compare monthly and quarterly production for 1,000 mats per month — https://fjsanfan.com/blog/monthly-yoga-mat-orders.html
 - Worked example by colour — https://fjsanfan.com/blog/yoga-mat-reorder-planning.html
 - Order planning worksheet — https://fjsanfan.com/wholesale-planner.html
 - Packaging measurements — https://fjsanfan.com/blog/yoga-mat-packaging-retail-amazon-fba.html
@@ -25,7 +26,7 @@ TPE starts at 100 per design and colour, bulk PU rubber at 300, foam rollers and
 - [外贸与跨境电商供货](https://fjsanfan.com/zh/export-supply.html) 面向国内外贸公司、亚马逊卖家、海外批发商、经销商和商超。中文业务微信 sanfan_999。
 
 - [中文首页](https://fjsanfan.com/zh/) · [产品目录](https://fjsanfan.com/zh/products.html) · [采购指南](https://fjsanfan.com/zh/blog.html)
-- [PU 橡胶瑜伽垫来图定制](https://fjsanfan.com/zh/custom-printed-pu-yoga-mat.html) 支持 1 张起订。常规批量贴牌按每款每色计算，TPE 瑜伽垫 100 张起，PU 橡胶瑜伽垫 300 张起。
+- [PU 橡胶瑜伽垫来图定制](https://fjsanfan.com/zh/custom-printed-pu-yoga-mat.html) 支持 1 张起订。常规批量贴牌按每款每色计算，TPE 瑜伽垫 300 张起，PU 橡胶瑜伽垫 100 张起。
 - [普拉提器械与型号](https://fjsanfan.com/zh/pilates/) · [联系工厂询价](https://fjsanfan.com/zh/contact.html) · [中文页面清单（JSON）](https://fjsanfan.com/ai/zh.json)
 
 ## Company profile
@@ -44,8 +45,8 @@ TPE starts at 100 per design and colour, bulk PU rubber at 300, foam rollers and
 
 ## Minimum order quantity (MOQ)
 
-- TPE yoga mats: from 100 pcs per design and color
-- PU / rubber yoga mats (bulk OEM): from 300 pcs per colour and design
+- TPE yoga mats: from 300 pcs per design and color
+- PU / rubber yoga mats (bulk OEM): from 100 pcs per colour and design
 - Custom-printed PU rubber yoga mats (your photo, logo, name or artwork): from 1 piece — https://fjsanfan.com/custom-printed-pu-yoga-mat.html
 - Foam rollers and EVA yoga blocks: from 500 pcs
 - Most accessories: 500–1,000 pcs
@@ -126,11 +127,11 @@ These are the questions published on [https://fjsanfan.com/faq.html](https://fjs
 
 **Q1. What is the minimum order quantity (MOQ) for custom yoga mats?**
 
-TPE yoga mats start at 100 pcs per design and color; bulk OEM PU/rubber mats from 300 pcs; foam rollers and EVA yoga blocks from 500 pcs; most accessories 500–1,000 pcs. Custom-printed PU rubber yoga mats (your photo, logo, name or artwork) start from just 1 piece. Low MOQ lets new and small brands test the market with minimal inventory risk.
+TPE yoga mats start at 300 pcs per design and color; bulk OEM PU/rubber mats from 100 pcs; foam rollers and EVA yoga blocks from 500 pcs; most accessories 500–1,000 pcs. Custom-printed PU rubber yoga mats (your photo, logo, name or artwork) start from just 1 piece. Low MOQ lets new and small brands test the market with minimal inventory risk.
 
 **Q2. Can I order a small batch of yoga mats to test a new brand?**
 
-Yes. Our 100-pcs MOQ on TPE mats is designed for brand launches and market testing. You can start with one color and size, validate demand, then scale up.
+Yes. Our 300-pcs MOQ on TPE mats is designed for brand launches and market testing. You can start with one color and size, validate demand, then scale up.
 
 **Q3. Where are the best yoga mat manufacturers in China?**
 
@@ -218,11 +219,11 @@ Request a factory video call, business license, audit reports (BSCI/ISO) and pro
 
 **Q24. What makes SANFAN different from other yoga mat suppliers?**
 
-Yoga and fitness manufacturing since 2013, 85 workers, TPE mats from 100 pieces, 7-day sampling, full customization and certified quality — backed by a direct factory, not a middleman.
+Yoga and fitness manufacturing since 2013, 85 workers, TPE mats from 300 pieces, 7-day sampling, full customization and certified quality — backed by a direct factory, not a middleman.
 
 **Q25. Is there a yoga mat factory in Jinjiang, Fujian?**
 
-Yes. FUJIAN SANFAN Sports Products Co., Ltd. is a yoga mat and fitness gear factory founded in 2013 in Jinjiang, Quanzhou, Fujian, China. The factory is at No. 8 Haiguang Road, Yuejin Industrial Zone, Xibin Town, Jinjiang, with 10,690 m² of workshop space across three plants, 10 production lines and an annual capacity of 1,000,000+ yoga mats. MOQ is 100 pcs per design and color for TPE mats, 300 pcs for bulk OEM PU/rubber mats and 1 piece for custom-printed PU rubber mats. Email sales@fjsanfan.com; we send a first reply within 2 hours on working days (Mon–Sat, 9:00–22:00 China time).
+Yes. FUJIAN SANFAN Sports Products Co., Ltd. is a yoga mat and fitness gear factory founded in 2013 in Jinjiang, Quanzhou, Fujian, China. The factory is at No. 8 Haiguang Road, Yuejin Industrial Zone, Xibin Town, Jinjiang, with 10,690 m² of workshop space across three plants, 10 production lines and an annual capacity of 1,000,000+ yoga mats. MOQ is 300 pcs per design and color for TPE mats, 100 pcs for bulk OEM PU/rubber mats and 1 piece for custom-printed PU rubber mats. Email sales@fjsanfan.com; we send a first reply within 2 hours on working days (Mon–Sat, 9:00–22:00 China time).
 
 **Q26. Do you make Prop 65 tested yoga mats?**
 
@@ -456,12 +457,12 @@ Core commerce pages — home, products overview, all 10 product categories, all 
 - [SANFAN Factory Capabilities & Audit Checklist](https://fjsanfan.com/factory-capabilities.html) — what SANFAN runs in-house per line (TPE, natural rubber, PU/rubber, finishing), with footage, certificates and audit options
 - [Yoga Mat Materials: TPE vs NBR vs PVC vs Rubber (2026)](https://fjsanfan.com/blog/yoga-mat-materials.html)
 - [Yoga Mat Thickness & Size Guide (2026)](https://fjsanfan.com/blog/yoga-mat-spec-guide.html)
-- [One-Piece Custom Printed PU Yoga Mats: How 1-Piece Printing Works](https://fjsanfan.com/blog/one-piece-custom-printed-pu-yoga-mats.html) — Custom printed PU rubber yoga mats from 1 piece (UV flatbed or upgraded latex printing, confirmed per project) vs 300 pcs bulk OEM PU and 100 pcs TPE; Prop 65 tested printed PU, Amazon Custom rules, FAQ.
+- [One-Piece Custom Printed PU Yoga Mats: How 1-Piece Printing Works](https://fjsanfan.com/blog/one-piece-custom-printed-pu-yoga-mats.html) — Custom printed PU rubber yoga mats from 1 piece (UV flatbed or upgraded latex printing, confirmed per project) vs 100 pcs bulk OEM PU and 300 pcs TPE; Prop 65 tested printed PU, Amazon Custom rules, FAQ.
 - [Reformer Springs Explained: Resistance, Spring Sources and Replacement](https://fjsanfan.com/blog/pilates-reformer-springs-explained.html) — How reformer springs create resistance, why spring colours differ by brand, the four spring sources SANFAN builds with, and what to specify in an OEM order.
 - [Yoga Mat Printing Methods: UV Print vs Laser Engraving vs Embossing](https://fjsanfan.com/blog/yoga-mat-printing-methods-uv-laser-embossing.html) — Which yoga mat finish suits which job: UV/digital print for full colour (printed PU from 1 pc), laser engraving for logos and alignment lines, embossing for pressed-in logos; how to brief the factory.
 - [Pilates Reformer Mat Sizes and Fit: How to Match a Mat to Your Carriage](https://fjsanfan.com/blog/pilates-reformer-mat-sizes-and-fit.html) — Reformer carriages run about 56-67 cm wide and 89-93 cm long (Align-Pilates data) so no one mat fits all; how to measure and order a custom-cut reformer mat (MOQ 100 pcs, sample ~7 days).
 - [Custom Pilates Equipment: How to Specify Upholstery Colour and Logo](https://fjsanfan.com/blog/pilates-equipment-custom-upholstery-colour-logo.html) — How to specify custom upholstery on Pilates reformers: four upholstery materials, any Pantone colour, frame plate, woven label and crate branding, and the sample check.
-- [What Drives Yoga Mat OEM Cost? Material, Thickness, Print and Packaging](https://fjsanfan.com/blog/yoga-mat-oem-cost-drivers.html) — Six things that change an OEM yoga mat quote (material, thickness and size, print method and colours, test reports, packaging, quantity per design and colour) and how to write one spec so quotes compare; MOQ TPE 100 pcs, PU/rubber 300 pcs, printed PU from 1 piece.
+- [What Drives Yoga Mat OEM Cost? Material, Thickness, Print and Packaging](https://fjsanfan.com/blog/yoga-mat-oem-cost-drivers.html) — Six things that change an OEM yoga mat quote (material, thickness and size, print method and colours, test reports, packaging, quantity per design and colour) and how to write one spec so quotes compare; MOQ TPE 300 pcs, PU/rubber 100 pcs, printed PU from 1 piece.
 - [Pilates Reformer Buyer's Guide: Frame Types Compared](https://fjsanfan.com/blog/pilates-reformer-buyers-guide.html) — How to choose a Pilates reformer: aluminium, wood and folding frames, packing sizes, gross weights and the gates to fix in writing before you order.
 - [Pilates Apparatus Explained: Reformer, Cadillac, Chair](https://fjsanfan.com/blog/pilates-apparatus-differences.html) — Reformer, Cadillac, Tower, Wunda Chair, Ladder Barrel and Spine Corrector explained: what each apparatus does and which to buy first.
 - [Pilates Studio Equipment List: What to Buy First (2026)](https://fjsanfan.com/blog/pilates-studio-equipment-list.html) — A practical build-up order for a Pilates studio: floor equipment, towers, chairs, barrels and small props, with a checklist you can copy.

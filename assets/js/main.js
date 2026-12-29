@@ -39,7 +39,7 @@ const I18N = {
     'str.sub': 'A flexible supply chain engineered for private-label success.',
     'str1.t': 'Proven Track Record', 'str1.d': 'Since 2013 we have supplied yoga and fitness brands across North America, Europe and Australia — 85 workers, 1,000,000+ mats/year, stable reorders.',
     'str2.t': 'Quality You Can Verify', 'str2.d': 'In-house QC with batch traceability, an ISO 9001:2015-certified quality system, RoHS 2.0 and Prop 65 tested mats, and an amfori BSCI audit (2025, renewal in progress). Not just a promise — documented.',
-    'str3.t': 'Low MOQ, Fast Lead Time', 'str3.d': 'TPE mats from 100 pcs and 7-day sampling with flexible production. Test the market, then scale without heavy inventory risk.',
+    'str3.t': 'Low MOQ, Fast Lead Time', 'str3.d': 'TPE mats from 300 pcs and 7-day sampling with flexible production. Test the market, then scale without heavy inventory risk.',
     'str4.t': 'Full Customization', 'str4.d': 'Material, size, thickness, color, double-color, logo, fold and packaging — engineered to your exact spec.',
 
     // Factory at a glance
@@ -141,9 +141,9 @@ const I18N = {
     // Spec overview
     'spec.title': 'Specification Overview',
     'spec.sub': 'Popular sizes and MOQs at a glance. Custom sizes, colors and packaging available on request.',
-    'spec1.t': 'TPE Yoga Mat', 'spec1.d': '1830×610 / 1830×800 / 1850×900 / 2000×1000 / 1850×1220 mm (48")\nThickness 4–12 mm (5/32"–1/2")\nMOQ 100 pcs',
-    'spec2.t': 'Wide / Double TPE Mat', 'spec2.d': '80 cm (31") / 122 cm (48") widths\nEco double-layer TPE\nMOQ 100 pcs',
-    'spec3.t': 'PU / Rubber Mat', 'spec3.d': 'Natural rubber base + PU anti-slip top\n1830×610 / 1850×800 mm (31")\nMOQ on request',
+    'spec1.t': 'TPE Yoga Mat', 'spec1.d': '1830×610 / 1830×800 / 1850×900 / 2000×1000 / 1850×1220 mm (48")\nThickness 4–12 mm (5/32"–1/2")\nMOQ 300 pcs',
+    'spec2.t': 'Wide / Double TPE Mat', 'spec2.d': '80 cm (31") / 122 cm (48") widths\nEco double-layer TPE\nMOQ 300 pcs',
+    'spec3.t': 'PU / Rubber Mat', 'spec3.d': 'Natural rubber base + PU anti-slip top\n1830×610 / 1850×800 mm (31")\nBulk MOQ 100 pcs',
     'spec4.t': 'Balance Trainer', 'spec4.d': 'Half-ball balance trainer\nAnti-slip base\nCustom colors\nMOQ on request',
     'spec5.t': 'Aerial Yoga Hammock', 'spec5.d': 'High-strength aerial silk\nCeiling mount kit available\nCustom colors & sizes\nMOQ on request',
     'spec6.t': 'Yoga Wheel', 'spec6.d': 'ABS core + TPE cushion\n33 / 38 cm (15") diameters\nCustom colors\nMOQ on request',
@@ -220,9 +220,9 @@ const I18N = {
     'faq.cat4': 'Lead Time & Shipping',
     'faq.cat5': 'Why Fujian SANFAN',
     'faq.q1': 'What is the minimum order quantity (MOQ) for custom yoga mats?',
-    'faq.a1': 'TPE yoga mats start at 100 pcs per design and color; bulk OEM PU/rubber mats from 300 pcs; foam rollers and EVA yoga blocks from 500 pcs; most accessories 500–1,000 pcs. Custom-printed PU rubber yoga mats (your photo, logo, name or artwork) start from just 1 piece. Low MOQ lets new and small brands test the market with minimal inventory risk.',
+    'faq.a1': 'TPE yoga mats start at 300 pcs per design and color; bulk OEM PU/rubber mats from 100 pcs; foam rollers and EVA yoga blocks from 500 pcs; most accessories 500–1,000 pcs. Custom-printed PU rubber yoga mats (your photo, logo, name or artwork) start from just 1 piece. Low MOQ lets new and small brands test the market with minimal inventory risk.',
     'faq.q2': 'Can I order a small batch of yoga mats to test a new brand?',
-    'faq.a2': 'Yes. Our 100-pcs MOQ on TPE mats is designed for brand launches and market testing. You can start with one color and size, validate demand, then scale up.',
+    'faq.a2': 'Yes. Our 300-pcs MOQ on TPE mats is designed for brand launches and market testing. You can start with one color and size, validate demand, then scale up.',
     'faq.q3': 'Where are the best yoga mat manufacturers in China?',
     'faq.a3': "China's main yoga and fitness gear clusters are in Fujian (Jinjiang/Quanzhou), Zhejiang and Guangdong. Fujian, where SANFAN is based, is known for integrated sports-goods supply chains, fast sampling and export experience.",
     'faq.q4': 'How do I find a reliable OEM yoga mat factory in China?',
@@ -266,7 +266,7 @@ const I18N = {
     'faq.q23': 'How do I verify a supplier is a real factory, not a trading company?',
     'faq.a23': 'Request a factory video call, business license, audit reports (BSCI/ISO) and production photos. SANFAN welcomes scheduled factory tours (in person or virtual) and shares verifiable credentials.',
     'faq.q24': 'What makes SANFAN different from other yoga mat suppliers?',
-    'faq.a24': 'Yoga and fitness manufacturing since 2013, 85 workers, TPE mats from 100 pieces, 7-day sampling, full customization and certified quality — backed by a direct factory, not a middleman.',
+    'faq.a24': 'Yoga and fitness manufacturing since 2013, 85 workers, TPE mats from 300 pieces, 7-day sampling, full customization and certified quality — backed by a direct factory, not a middleman.',
   },
 
   zh: {
@@ -286,7 +286,7 @@ const I18N = {
 
     'hero.eyebrow': '瑜伽 & 健身器材 OEM / ODM 制造工厂',
     'hero.title': '福建三梵 — 你的瑜伽与健身器材直供工厂',
-    'hero.lead': '自 2013 年起，三梵是领先的瑜伽垫、空中瑜伽吊床、瑜伽道具、瑜伽柱、弹力带及健身器材 OEM/ODM 制造商。85 名熟练工人，瑜伽垫年产能 100 万张以上，24 小时服务团队。TPE 垫 100 片起订，常规打样约 7 天。',
+    'hero.lead': '自 2013 年起，三梵是领先的瑜伽垫、空中瑜伽吊床、瑜伽道具、瑜伽柱、弹力带及健身器材 OEM/ODM 制造商。85 名熟练工人，瑜伽垫年产能 100 万张以上，24 小时服务团队。TPE 垫 300 片起订，常规打样约 7 天。',
     'hero.cta1': '立即询价', 'hero.cta2': '浏览产品',
     'hero.stat1.n': '2013', 'hero.stat1.l': '成立年份',
     'hero.stat2.n': '85', 'hero.stat2.l': '熟练工人',
@@ -298,7 +298,7 @@ const I18N = {
     'str.sub': '为贴牌成功而生的柔性供应链。',
     'str1.t': '有实绩的工厂', 'str1.d': '自 2013 年起为北美、欧洲、澳洲的瑜伽与健身品牌供货——85 名员工、瑜伽垫年产能 100 万张以上，复购稳定。',
     'str2.t': '可验证的品质', 'str2.d': '厂内 QC 加批次追溯，ISO 9001:2015 质量体系认证，瑜伽垫通过 RoHS 2.0 与 Prop 65 检测，amfori BSCI 审核（2025 年，换证中）。不是空话，有凭证。',
-    'str3.t': '低起订、快交期', 'str3.d': 'TPE 垫 100 片起、7 天打样、生产灵活。先试市场，再放量，库存风险小。',
+    'str3.t': '低起订、快交期', 'str3.d': 'TPE 垫 300 片起、7 天打样、生产灵活。先试市场，再放量，库存风险小。',
     'str4.t': '全定制', 'str4.d': '材质、尺寸、厚度、颜色、双色、logo、折叠方式与包装——按你的规格实现。',
 
     'factory.title': '工厂一览',
@@ -392,9 +392,9 @@ const I18N = {
 
     'spec.title': '规格一览',
     'spec.sub': '常见尺寸与起订量速查。支持定制尺寸、颜色与包装。',
-    'spec1.t': 'TPE 瑜伽垫', 'spec1.d': '1830×610 / 1830×800 / 1850×900 / 2000×1000 / 1850×1220 mm\n厚度 4–12 mm\n起订量 100 片',
-    'spec2.t': '加宽 / 双人 TPE 垫', 'spec2.d': '80 cm / 122 cm 宽度\n环保双层 TPE\n起订量 100 片',
-    'spec3.t': 'PU / 橡胶垫', 'spec3.d': '天然橡胶底 + PU 防滑面\n1830×610 / 1850×800 mm\n起订量 面议',
+    'spec1.t': 'TPE 瑜伽垫', 'spec1.d': '1830×610 / 1830×800 / 1850×900 / 2000×1000 / 1850×1220 mm\n厚度 4–12 mm\n起订量 300 片',
+    'spec2.t': '加宽 / 双人 TPE 垫', 'spec2.d': '80 cm / 122 cm 宽度\n环保双层 TPE\n起订量 300 片',
+    'spec3.t': 'PU / 橡胶垫', 'spec3.d': '天然橡胶底 + PU 防滑面\n1830×610 / 1850×800 mm\n批量起订量 100 片',
     'spec4.t': '平衡训练器', 'spec4.d': '半圆平衡球\n防滑底座\n颜色可定制\n起订量 面议',
     'spec5.t': '空中瑜伽吊床', 'spec5.d': '高强度空中丝绸\n可配天花板挂件\n颜色尺寸可定制\n起订量 面议',
     'spec6.t': '瑜伽轮', 'spec6.d': 'ABS 内芯 + TPE 缓冲\n直径 33 / 38 cm\n颜色可定制\n起订量 面议',
@@ -467,9 +467,9 @@ const I18N = {
     'faq.cat4': '交期与物流',
     'faq.cat5': '为何选择福建三梵',
     'faq.q1': '定制瑜伽垫的最小起订量（MOQ）是多少？',
-    'faq.a1': 'TPE 瑜伽垫每款每色 100 片起订；瑜伽柱、EVA 瑜伽砖 500 片起；多数配件 500–1,000 片。低起订量让新品牌和小团队以最小库存风险试水市场。',
+    'faq.a1': 'TPE 瑜伽垫每款每色 300 片起订，批量 PU 橡胶垫每款每色 100 片起订，标准 PU 橡胶垫来图印刷 1 片起订；瑜伽柱、EVA 瑜伽砖 500 片起；多数配件 500–1,000 片。低起订量让新品牌和小团队以最小库存风险试水市场。',
     'faq.q2': '可以小批量下单瑜伽垫来测试新品牌吗？',
-    'faq.a2': '可以。TPE 垫 100 片起订正是为品牌上线和市场测试设计。你可先做一个颜色、一个尺寸验证需求，再逐步放量。',
+    'faq.a2': '可以。TPE 垫 300 片起订正是为品牌上线和市场测试设计。你可先做一个颜色、一个尺寸验证需求，再逐步放量。',
     'faq.q3': '中国最好的瑜伽垫工厂在哪里？',
     'faq.a3': '中国瑜伽及健身器材主要产业集群在福建（晋江/泉州）、浙江和广东。三梵所在的福建以完整的体育用品供应链、快速打样和出口经验著称。',
     'faq.q4': '如何找到靠谱的中国瑜伽垫 OEM 工厂？',
@@ -513,7 +513,7 @@ const I18N = {
     'faq.q23': '如何辨别供应商是真实工厂而非贸易商？',
     'faq.a23': '要求工厂视频连线、营业执照、审核报告（BSCI/ISO）与生产实景。三梵欢迎预约验厂（实地或线上），并出具可验证资质。',
     'faq.q24': '三梵和其他瑜伽垫供应商有什么不同？',
-    'faq.a24': '自 2013 年起专注瑜伽与健身器材、85 名员工、TPE 垫 100 片起订、7 天打样、全定制与认证品质——背后是源头工厂，而非中间商。',
+    'faq.a24': '自 2013 年起专注瑜伽与健身器材、85 名员工、TPE 垫 300 片起订、7 天打样、全定制与认证品质——背后是源头工厂，而非中间商。',
   }
 };
 window.I18N = I18N;
