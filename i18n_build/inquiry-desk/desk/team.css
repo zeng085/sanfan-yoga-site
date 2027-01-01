@@ -1,0 +1,55 @@
+.locked>header,.locked>main{display:none}
+.login{min-height:100dvh;display:grid;place-items:center;padding:20px;background:#edf1f6}
+.door{width:min(920px,100%);display:grid;grid-template-columns:1.05fr 1fr;box-shadow:0 20px 60px #12223b16;border-radius:20px;overflow:hidden;background:white}
+.factory{display:flex;flex-direction:column;justify-content:space-between;color:white;background:radial-gradient(ellipse at 90% 15%,#379f91,transparent 60%),linear-gradient(155deg,#174d51,#102032);padding:40px}
+.loginbrand{display:flex;align-items:center;gap:11px;font-size:16px;font-weight:750;letter-spacing:.08em}
+.loginbrand img{width:47px;height:41px;padding:5px;background:white;object-fit:contain;border-radius:9px}
+.factory h1{font-size:32px;margin:9px 0}.factory p{color:#e0e6ee}.factory small{letter-spacing:.16em;font-weight:bold;color:#e8eaf0}
+.credentials{padding:40px 44px;min-height:490px;display:flex;flex-direction:column;gap:34px;justify-content:space-between}
+.credentials>div,.staffBar,.staffRow,.audit,.syncbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.credentials select,.staffPanel select{width:auto;height:34px;border-radius:7px;padding:0 8px;appearance:auto}
+.credentials h2{font-size:23px;margin-bottom:23px}
+.credentials label{margin-top:16px}
+.credentials input,.staffPanel input{border:1px solid #d7dfe9;border-radius:8px;padding:10px 12px;background:white;font-size:15px}
+#loginError,#teamError{font-size:13px;color:var(--red);margin-top:10px}
+.credentials .primary{height:43px}.credentials small,.staffBar,.audit,.staffRow small{color:var(--muted);font-size:12px}
+.staffPanel{padding:24px}.teamPanel{width:min(710px,94vw)}
+.staffBar{margin:18px 0}.staffRow,.audit{padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap;font-size:13px}
+.staffRow div{flex:1;min-width:95px;overflow-wrap:anywhere}.staffRow small{display:block}
+.staffRow button{font-size:12px}.staffPanel code{background:var(--pale);display:block;padding:15px;margin:12px 0;overflow-wrap:anywhere;user-select:all}
+#newStaff{padding:0;display:grid;grid-template-columns:1.3fr 1fr auto auto;gap:8px;align-items:center}
+#newStaff h3{grid-column:1/-1}.staffPanel input{font-size:13px}
+.syncbar{margin-left:auto;gap:12px;color:#556477;font-size:13px}
+.syncbar small{font-size:12px}.syncbar .live{color:#067453}.syncbar .warn{color:#b6202c}
+.shared .barend{gap:13px}.shared .barend .person{font-size:13px}
+.shared .select:has(select:disabled) svg:last-child{display:none}
+.shared select:disabled{opacity:1;cursor:default;color:#4b596e;background:#f3f5f7}
+.shared.rep input[data-mark]{visibility:hidden}
+.shared.rep .m1{display:none}
+.shared.rep #metrics{grid-template-columns:repeat(3,1fr)}
+.shared.rep #owner{display:none}
+.shared.rep #filters .select:has(#owner){display:none}
+.shared.rep [data-do='tab:mine']{display:none}
+.shared.busy .workspace{pointer-events:none;opacity:.7}
+@media(max-width:900px){.credentials,.factory{padding:28px}.shared.rep #filters{grid-template-columns:1fr 1fr 36px}.shared .barend .person{font-size:12px}}
+@media(max-width:760px){
+ .door{grid-template-columns:1fr;max-width:445px}.login{padding:14px}.factory{padding:21px 24px}.factory h1{font-size:22px;margin:20px 0 0}.factory p,.factory small{display:none}
+ .credentials{min-height:380px;gap:18px;padding:21px 24px}.credentials h2{font-size:19px;margin-bottom:12px}.credentials input{font-size:16px}
+ .shared .barend{gap:7px}.shared .barend .person{max-width:74px;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.shared .barend .person i,.shared .brand div,.shared .when{display:none}
+ .shared .heading{flex-wrap:wrap;gap:8px}.syncbar small{font-size:11px}.syncbar{font-size:12px;gap:7px;flex-wrap:wrap}
+ .shared.rep #metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.shared.rep .metric i{display:none}.shared.rep .metric span{font-size:12px}
+ .shared.rep .metric strong{font-size:18px}.staffPanel{padding:15px}.staffRow{gap:10px}.staffRow div{flex-basis:50%}#newStaff{grid-template-columns:1fr 1fr}
+}
+#verify p,.privacyHint,#stepUp p{font-size:13px;color:var(--muted)}
+#verify h2{margin-bottom:12px}
+#verify #loginError{color:var(--red)}
+#verify [name=otp]{letter-spacing:.3em;font-size:20px}
+#backLogin{margin-top:12px}
+#enroll{text-align:center;font-size:12px;overflow-wrap:anywhere}
+#enroll svg{max-width:100%;height:auto;display:block;margin:auto}
+#enroll summary{cursor:pointer;color:#335582}
+#copies small{font:11px/1.6 monospace;overflow-wrap:anywhere;width:100%}
+#stepUp{padding:0}
+.shared .contacts .link{font-size:12px}
+.shared .syncbar{flex-wrap:wrap}
+@media(max-width:760px){.shared .syncbar{margin-left:0}.shared .heading{justify-content:space-between}.shared .door{min-width:0}.shared .credentials{min-width:0}.shared .staffBar{flex-wrap:wrap}.shared .audit{gap:6px}.shared .staffRow{row-gap:7px}}
